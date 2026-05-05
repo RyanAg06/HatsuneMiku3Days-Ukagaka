@@ -1,0 +1,25 @@
+camera00
+{
+    default.angvlim, 85.0, -85.0
+
+    // Grande
+    camparam00.ang, -15, -15.0
+    camparam00.len, 35.0
+    camparam00.tpos, 0.0, 11.0, 0.0
+    camparam00.naf, 5.0, 300
+    camparam00.fov, 50.0
+
+    // Mediana
+    camparam01.ang, -15, -15.0
+    camparam01.len, 62.0
+    camparam01.tpos, 0.0, 11.0, 0.0
+    camparam01.naf, 5.0, 300
+    camparam01.fov, 50.0
+
+    // Chica
+    camparam02.ang, -15, -15.0
+    camparam02.len, 90.0
+    camparam02.tpos, 0.0, 11.0, 0.0
+    camparam02.naf, 5.0, 300
+    camparam02.fov, 50.0
+}

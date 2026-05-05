@@ -1,0 +1,40 @@
+///////// Archivo Plantilla de Fantasma
+///////// Diccionario de aplicaciones generales/dorif/kinoko
+///////// escrito por umeici.
+
+//**** Aplicaciones generales *************************************************************
+
+//---- Inicio -----------------------------------------------------------------------------
+OnApplicationBoot
+{
+	"\0\s[0]\![raise,On_Lip]Iniciando %reference0.\![raise,On_Lip]\e"
+}
+
+//---- Finalizacion -----------------------------------------------------------------------------
+OnApplicationClose
+{
+	"\0\s[0]\![raise,On_Lip]Cerrando %reference0.\![raise,On_Lip]\e"
+}
+
+//---- Apertura de archivo -----------------------------------------------------------------
+OnApplicationFileOpen
+{
+	"\0\s[0]\![raise,On_Lip]He abierto %reference1.\![raise,On_Lip]\e"
+}
+
+//---- Bateria baja -----------------------------------------------------------------
+OnBatteryLow
+{
+	Y.CS(11)
+	"\0\s[11]\![raise,On_Lip]Se ha detectado bateria baja. %username, tenga cuidado.\![raise,On_Lip]\e"
+}
+
+//---- Recursos del sistema bajos -----------------------------------------------------------
+OnCPULoadLow
+{
+	Y.CS(0)
+	"\0\s[0]\![raise,On_Lip]Se han detectado recursos del sistema bajos.\![raise,On_Lip]\9\n/
+	\![raise,On_CS,8]\![raise,On_Lip]?Oh!\w3 Sera por mi procesamiento pesado?\![raise,On_Lip]\w3・\w3・\w3・\w3？\e"
+}
+
+

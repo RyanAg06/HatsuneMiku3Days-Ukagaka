@@ -1,0 +1,442 @@
+///////// Archivo Plantilla de Fantasma
+///////// Diccionario de varios eventos
+///////// escrito por umeici.
+
+//**** Instalacion relacionada *****************************************************************
+
+//---- Mensaje durante la instalacion -------------------------------------------------------
+OnInstallBegin
+{
+	Y.CS(0)
+	"\0\s[0]Instalando en este momento.\e"
+}
+
+//---- Mensaje de instalacion completada -------------------------------------------------------
+OnInstallComplete
+{
+	Y.CS(17)
+	"\0\s[17]"
+	--
+	if reference0 == "shell"
+	{
+		"Shell"
+	}
+	elseif reference0 == "ghost"
+	{
+		"Fantasma"
+	}
+	elseif reference0 == "balloon"
+	{
+		"Globo"
+	}
+	elseif reference0 == "plugin"
+	{
+		"Plugin"
+	}
+	--
+	"La instalacion de '%reference1' se ha completado correctamente.\e"
+}
+
+//---- Mensaje de fallo en la instalacion -------------------------------------------------------
+OnInstallFailure
+{
+	Y.CS(11)
+	"\0\s[11]\![raise,On_Lip]La instalacion ha fallado.\![raise,On_Lip]\w9\n\n\![raise,On_Lip]La razon parece ser %reference0\![raise,On_Lip]\w3・\w3・\w3・。\e"
+}
+
+//---- Rechazo de instalacion (era un archivo para otro fantasma) -------------------------
+OnInstallRefuse
+{
+}
+
+
+//**** Desaparicion relacionada *************************************************************************
+
+//---- Instruccion de desaparicion -------------------------------------------------------------------------
+OnVanishSelecting
+{
+	Y.CS(20)
+	"\0\s[20]\![raise,On_Lip]Entonces\![raise,On_Lip]\w3・\w3・\w3・\![raise,On_Lip]es hora de despedirnos.\![raise,On_Lip]\e"
+}
+
+//---- Inicio de desaparicion -------------------------------------------------------------------------
+OnVanishSelected
+{
+	Y.CS(0)
+	"\0\s[0]\![raise,On_Lip]Entendido.\![raise,On_Lip]\w5/
+		\![raise,On_CS,17]\s[17]\![raise,On_Lip]Gracias por todo hasta ahora.\![raise,On_Lip]\w6\![raise,On_Lip]Nos vemos en algun lugar.\![raise,On_Lip]\w9\w9\![embed,OnUnload,0]\e"
+}
+
+//---- Cancelacion de desaparicion -------------------------------------------------------------------------
+OnVanishCancel
+{
+	Y.CS(17)
+	"\0\s[17]\![raise,On_Lip]Gracias. Podre quedarme un poco mas al lado del %username\![raise,On_Lip]\w3・\w3・\w3・。\e"
+}
+
+//---- Otro fantasma desaparecio y cambio a mi -----------------------------------------
+OnVanished
+{
+	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "create", sakurahwnd, SHIORI3FW.ShellPath, 0, 0, "vanished")
+}
+
+
+//**** Verificacion de correo *******************************************************************
+
+//---- Inicio de verificacion de correo ---------------------------------------------------------------
+OnBIFFBegin
+{
+	Y.CS(0)
+	"\0\s[0]\![raise,On_Lip]Voy a verificar si hay cartas.\![raise,On_Lip]\e"
+}
+
+//---- Verificacion de correo exitosa ---------------------------------------------------------------
+OnBIFFComplete
+{
+	if reference0 == 0
+	{
+		//---- No habia correo
+		Y.CS(26)
+		"\0\s[26]\![raise,On_Lip]Parece que no hay cartas.\![raise,On_Lip]\e"
+	}
+	else
+	{
+		//---- Habia correo
+		Y.CS(17)
+		"\0\s[17]\![raise,On_Lip]%username parece que hay %reference0 cartas.\![raise,On_Lip]\e"
+	}
+}
+
+//---- Fallo en verificacion de correo ---------------------------------------------------------------
+OnBIFFFailure
+{
+	if reference0 == "timeout"
+	{
+		//---- Timeout
+		Y.CS(36)
+		"\0\s[36]\![raise,On_Lip]Parece que hubo un timeout. Que paso?\![raise,On_Lip]\e"
+	}
+	elseif reference0 == "kick"
+	{
+		//---- Expulsado
+		Y.CS(8)
+		"\0\s[8]Que?!\w6\n\![raise,On_Lip]Fui expulsado del servidor\![raise,On_Lip]\w3・\w3・\w3・\w3。\e"
+	}
+	elseif reference0 == "defect"
+	{
+		//---- Error de configuracion
+		Y.CS(26)
+		"\0\s[26]\![raise,On_Lip]Umm... parece que la configuracion del servidor es incorrecta.\n%username por favor verifique la configuracion nuevamente.\![raise,On_Lip]\e"
+	}
+	else
+	{
+		//---- Causa desconocida
+		Y.CS(14)
+		"\0\s[14]\![raise,On_Lip]Fallo por causa desconocida\![raise,On_Lip]\w3・\w3・\w3・\w3。\e"
+	}
+}
+
+
+//**** Actualizacion de red *****************************************************************
+
+//---- Inicio de actualizacion de red -------------------------------------------------------------
+OnUpdateBegin
+{
+	Y.CS(20)
+	"\0\s[20]\![raise,On_Lip]Iniciando actualizacion de red.\![raise,On_Lip]\w9\n/
+	\![raise,On_Lip]Por proteccion del visualizador me retirare temporalmente.\![raise,On_Lip]\w9\w6\![embed,OnAllReset,0]\w9\e"
+}
+
+//---- Preparacion de actualizacion de red completada ---------------------------------------------------------
+OnUpdateReady
+{
+	"\0Iniciando descarga de archivos.\e"
+}
+
+//---- Finalizacion de actualizacion de red -------------------------------------------------------------
+OnUpdateComplete
+{
+	if reference0 == "none"
+	{
+		//---- No habia archivos para actualizar
+		"\0\s[0]Despues de verificar parece que no hay archivos para actualizar.\w9\w9\n"
+	}
+	else
+	{
+		//---- La actualizacion se completo realmente
+		"\0\s[0]La actualizacion de red se completo con exito.\w9\w9\n"
+	}
+	--
+	"Restaurando el visualizador. Por favor espere un momento.\![raise,OnUpdateEndProc]\e"
+}
+
+//---- Fallo en actualizacion de red -------------------------------------------------------------
+OnUpdateFailure
+{
+	if reference0 == "timeout"
+	{
+		//---- Timeout
+		"\0\s[0]Se agoto el tiempo de espera."
+	}
+	elseif reference0 == "md5 miss"
+	{
+		//---- El valor MD5 no coincidio
+		"\0\s[0]El valor MD5 parece ser diferente."
+	}
+	else
+	{
+		//---- Fallo por otras razones
+		"\0\s[0]Parece ser %reference0."
+	}
+	--
+	"\n\nLa actualizacion de red fallo\w3・\w3・\w3・\w3。\w9\w9/
+	\cRestaurando el visualizador. Por favor espere un momento.\![raise,OnUpdateEndProc]\e"
+
+	OnUpdateEndProc
+}
+
+//--- Procesamiento de finalizacion de actualizacion de red ------------------------------------------------------
+OnUpdateEndProc
+{
+	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "create", sakurahwnd, SHIORI3FW.ShellPath, 0, 0, "update")
+}
+
+//---- Inicio de descarga de actualizacion de red ------------------------------------------------
+OnUpdate.OnDownloadBegin
+{
+	"\0\s[0]Descargando archivo '%reference0'.\e"
+}
+
+//---- Inicio de verificacion MD5 de actualizacion de red ---------------------------------------------------
+OnUpdate.OnMD5CompareBegin
+{
+	"\0\s[0]Iniciando verificacion de valor MD5.\e"
+}
+
+//---- Coincidencia MD5 de actualizacion de red -------------------------------------------------------
+OnUpdate.OnMD5CompareComplete
+{
+	"\0\s[0]Se confirmo la coincidencia del valor MD5.\e"
+}
+
+//---- No coincidencia MD5 de actualizacion de red -----------------------------------------------------
+OnUpdate.OnMD5CompareFailure
+{
+	"\0\s[0]Se confirmo la no coincidencia del valor MD5.\e"
+}
+
+//**** Headline Sense ***************************************************************
+
+//---- Inicio de Headline Sense -----------------------------------------------------------
+OnHeadlinesenseBegin
+{
+	Y.CS(0)
+	"\0\s[0]\![raise,On_Lip]Obteniendo headlines de %reference0.\![raise,On_Lip]\e"
+}
+
+//---- Lectura de headlines -------------------------------------------------------------
+OnHeadlinesense.OnFind
+{
+	//---- Primera frase
+	if reference2 == "First" || reference2 == "First and Last"
+	{
+		//---- Primera pagina
+		Y.CS(0)
+		"\0\b2\s[0]\![raise,On_Lip]Estos son los headlines de %reference0.\![raise,On_Lip]"
+	}
+	elseif reference2 == "Next"
+	{
+		//---- Pagina intermedia
+		Y.CS(0)
+		"\0\b2\s[0]\![raise,On_Lip]Continuacion de los headlines de %reference0.\![raise,On_Lip]"
+	}
+	elseif reference2 == "Last"
+	{
+		//---- ultima pagina
+		Y.CS(0)
+		"\0\b2\s[0]\![raise,On_Lip]Estos son los ultimos headlines de %reference0.\![raise,On_Lip]"
+	}
+	--
+	//---- Cuerpo del headline
+	"\n\n%reference3\n\n"
+	--
+	//---- Opciones
+	if reference2 == "First" || reference2 == "Next"
+	{
+		//---- Si hay siguiente pagina
+		"\q0[][Siguiente pagina]/
+		\q1[%reference1][Ir al sitio]/
+		\q2[HEADLINECANCEL][Cancelar]\e"
+	}
+	else
+	{
+		//---- Si no hay siguiente pagina
+		"\q0[%reference1][Ir al sitio]/
+		\q1[HEADLINECANCEL][Cancelar]\e"
+	}
+}
+
+//---- No hubo actualizacion de headlines -------------------------------------------------------
+OnHeadlinesenseComplete
+{
+	Y.CS(0)
+	"\0\s[0]\![raise,On_Lip]Parece que no hay actualizaciones en %reference0.\![raise,On_Lip]\e"
+}
+
+//---- Fallo en Headline Sense -----------------------------------------------------------
+OnHeadlinesenseFailure
+{
+	Y.CS(11)
+	"\0\s[11]\![raise,On_Lip]Fallo el Headline Sense.\![raise,On_Lip]\n\n\![raise,On_Lip]La razon parece ser"
+	--
+	if reference0 == "can't download"
+	{
+		"fallo en la descarga.\![raise,On_Lip]"
+	}
+	elseif reference0 == "can't analyze"
+	{
+		"fallo en el analisis de headlines.\![raise,On_Lip]"
+	}
+	else
+	{
+		"\![raise,On_Lip]\w3・\w3・\w3・\w3\![raise,On_Lip]desconocida\![raise,On_Lip]\w3・\w3・\w3・\w3。"
+	}
+	--
+	"\e"
+}
+
+//---- Manejo de clic en enlace -------------------------------------------------------------
+OnAnchorSelectEx
+{
+	"\C\![set,choicetimeout,-1]\![set,balloontimeout,-1]\j[%reference1]\e"
+}
+
+//**** Creacion de archivos *****************************************************************
+
+//---- Inicio de creacion de updates2.dau -------------------------------------------------------------
+OnUpdatedataCreating
+{
+	Y.CS(0)
+	"\0\s[0]\![raise,On_Lip]Creando archivo de datos de actualizacion.\![raise,On_Lip]\e"
+}
+
+//---- Finalizacion de creacion de updates2.dau -------------------------------------------------------------
+OnUpdatedataCreated
+{
+	Y.CS(0)
+	"\0\s[0]\![raise,On_Lip]Se ha completado la creacion del archivo de datos de actualizacion.\![raise,On_Lip]\e"
+}
+
+//---- Inicio de creacion de NAR ----------------------------------------------------------------------
+OnNarCreating
+{
+	Y.CS(0)
+	"\0\s[0]\![raise,On_Lip]Creando archivo nar.\![raise,On_Lip]\e"
+}
+
+//---- Finalizacion de creacion de NAR ----------------------------------------------------------------------
+OnNarCreated
+{
+	Y.CS(0)
+	"\0\s[0]\![raise,On_Lip]He creado el archivo nar '%reference1' para '%reference0'!\![raise,On_Lip]\e"
+}
+
+//**** Sincronizacion de reloj *********************************************************************
+//**** Basado en el diccionario de mika (http://homepage2.nifty.com/ko-ki/). Gracias > ko-ki
+
+//---- Inicio de sincronizacion de reloj ------------------------------------------------------------------
+OnSNTPBegin
+{
+	Y.CS(0)
+	"\0\s[0]\![raise,On_Lip]Voy a sincronizar el reloj, conectando a %reference0.\![raise,On_Lip]\e"
+}
+
+//---- exito en obtencion de hora, inicio de comparacion ----------------------------------------------------------
+OnSNTPCompare
+{
+	Y.CS(0)
+	"\0\s[0]\![raise,On_Lip]/
+	Hora real %reference1[0]/%reference1[1]/%reference1[2] %reference1[3]:%reference1[4]:%reference1[5]\w2\n/
+	Hora PC %reference2[0]/%reference2[1]/%reference2[2] %reference2[3]:%reference2[4]:%reference2[5]\w2\n/
+	\![raise,On_Lip]\n"
+	--
+	if reference3 == 0
+	{
+		"\w9\![raise,On_Lip]Oh, esta perfectamente sincronizado.\![raise,On_Lip]\e"
+	}
+	else
+	{
+		"\0\n\s[0]\![raise,On_Lip]Hay una diferencia de %reference3 segundos.\![raise,On_Lip]\n\n/
+		\q0[OnSNTPEXECUTE][Sincronizar hora]/
+		\q1[OnSNTPCANCEL][Dejar como esta]\e"
+	}
+}
+
+//---- Ejecucion de sincronizacion de reloj ------------------------------------------------------------------
+OnSNTPEXECUTE
+{
+	Y.CS(0)
+	"\0\s[0]\![raise,On_Lip]He sincronizado la hora.\![raise,On_Lip]\6\e"
+}
+
+//---- Cancelacion de sincronizacion de reloj ------------------------------------------------------------------
+OnSNTPCANCEL
+{
+	Y.CS(26)
+	"\0\s[26]\![raise,On_Lip]Cancelando.\![raise,On_Lip]\e"
+}
+
+//---- Fallo en sincronizacion de reloj ------------------------------------------------------------------
+OnSNTPFailure
+{
+	Y.CS(14)
+	"\0\s[14]\![raise,On_Lip]Fallo la sincronizacion del reloj\![raise,On_Lip]…。\e"
+}
+
+//**** Otros *************************************************************************
+
+//---- Cambio de resolucion de pantalla -----------------------------------------------------------
+OnDisplayChange
+{
+	//---- Obtener informacion sobre resolucion y profundidad de color de la pantalla
+	//---- Mantener por si se necesita, aunque no se sabe si se usara
+	displaybpp    = reference0
+	displaywidth  = reference1
+	displayheight = reference2
+}
+
+//---- Arrastrar URL ----------------------------------------------------------------------
+//---- Tambien se llama cuando se inicia la instalacion de un fantasma desde el instalador de fantasmas CROW ----
+OnURLDropping
+{
+	Y.CS(0)
+	"\0\s[0]\![raise,On_Lip]Obteniendo datos de %reference0.\![raise,On_Lip]\e"
+}
+
+//---- Detectar MATERIA al inicio ----------------------------------------------------------
+OnEmbryoExist
+{
+	Y.CS(0)
+	"\0\s[0]\![raise,On_Lip]Ya esta ejecutandose 'Ukagaka'.\![raise,On_Lip]\e"
+}
+
+//---- Detectar Nekodorif al inicio -----------------------------------------------------------
+OnNekodorifExist
+{
+	Y.CS(8)
+	"\0\s[8]Ah!\w5 Nekodorif esta\w3・\w3・\w3・!!\e"
+}
+
+//---- Inicio de protector de pantalla -------------------------------------------------------
+OnScreenSaverStart
+{
+	Y.CS(0)
+	"\0\s[0]\![raise,On_Lip]El protector de pantalla ha comenzado!\![raise,On_Lip]\e"
+}
+
+//---- Fin de protector de pantalla -------------------------------------------------------
+OnScreenSaverEnd
+{
+	Y.CS(17)
+	"\0\s[17]\![raise,On_Lip]Bienvenido de vuelta, %username.\![raise,On_Lip]\e"
+}

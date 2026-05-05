@@ -1,0 +1,9 @@
+//---- Lectura del nombre de la cancion ---------------------------------------------------------------------
+OnMusicPlay
+{
+	if reference1 == ''{
+		"\0\s[0]\![raise,On_Lip]La cancion que esta sonando es\![raise,On_Lip]....\n\![raise,On_Lip]%reference0.\![raise,On_Lip]\w9\w9\s[32]\e"
+	}else{
+		"\0\s[0]\![raise,On_Lip]La cancion que esta sonando es\![raise,On_Lip]....\n\![raise,On_Lip]%reference1 - %reference0.\![raise,On_Lip]\w9\w9\s[32]\e"
+	}
+}

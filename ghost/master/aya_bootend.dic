@@ -1,0 +1,339 @@
+
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnFirstBoot
+OnFirstBoot
+{
+	//---- Inicializacion de variables
+	username         = "Usuario"
+	stroke           = 0	// Para deteccion de caricias
+	dailystrokes     = 0	// Contador de caricias diarias
+	mikireflag       = 0	// Para procesamiento de corte
+	communicateratio = 10	// Tasa de inicio de comunicacion [%]
+	meganeflag		 = 0	// Bandera de gafas
+	bodycloth        = 0    // Conjunto de Ropa (Shell)
+	danceflag		 = 0	// Bandera para ver si esta bailando
+	topmost			 = 0	// Bandera de mostrar siempre al frente
+	cameraflag		 = 0	// Bandera de Camara
+	sizemiku 		 = 0	// Tamano de Miku
+	lightmanual		 = 0	// Mostrar manual de luz
+	attitude	     = 80   // Nivel de felicidad
+	trust        	 = 0    // Confianza 
+	debugmenu		 = 0    // Modo Debug
+	lastday		     = day  // Obtener dia actual
+	timeplayed       = 0    // Tiempo que la Miku esta en tu escritorio 
+	input_mode       = "name" // Bandera para ver que editar
+	state            = "shy"  // Estado de Miku
+
+	// Verificar contador Vanish para determinar si es realmente el primer inicio
+	if reference0 == 0
+	{
+	}
+	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "create", sakurahwnd, SHIORI3FW.ShellPath, 0, 0, "firstboot")
+}
+
+// Redireccion de OnFirstBoot
+On_FB
+{
+	Y.CSAS("uka3d_suf",43)
+	"\0\s[43]/
+	Visualizador\w2 ・\w2 ・\w2 ・\w3Normal\w5\n/
+	Protocolo de comunicacion\w2 ・\w2 ・\w2 ・\w3Abierto\w5\n/
+	Programa principal\w2 ・\w2 ・\w2 ・\w3Todo verde\w9\w3\n/
+	\n\n/
+	Iniciando sistema\![wait,syncobject,uka3d_suf,10000]\w9\w9\w9\c/
+	\![raise,On_CSAS,uka3d_suf,39]Hola mucho gusto mi nombre es Hatsune Miku. \![wait,syncobject,uka3d_suf,5000]\n\n/
+	\![raise,On_Lip]Soy un programa de IA desarrollado como sistema de soporte UI para VOCALOID \w3『Hatsune Miku』.\![raise,On_Lip]\w9\w9\w9\w9\c/
+	\![raise,On_CS,20]\s[20]\![raise,On_Lip]El proyecto de desarrollo fue cancelado en el camino \![raise,On_Lip]\w3\![raise,On_Lip]y como IA quedo incompleta y nunca sali a la luz.\![raise,On_Lip]\w9\w9\n\n/
+	\![raise,On_Lip]No tengo muchas funciones como IA \![raise,On_Lip]\w5\![raise,On_Lip]ni siquiera puedo cantar\![raise,On_Lip]\w3・\w3・\w3・\w3.\w9\w9\w9\n\n/
+	\![raise,On_CS,0]\![raise,On_Lip]Si me lo permites \![raise,On_Lip]\w5\![raise,On_Lip]me gustaria quedarme en el escritorio\![raise,On_CS,17] aunque sea por un momento\![raise,On_Lip]\w3\![raise,On_Lip] seria feliz!\![raise,On_Lip]\w3・\w3・\w3・\w3.\n/
+	\e"
+}
+
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnBoot
+OnBoot
+{
+	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "create", sakurahwnd, SHIORI3FW.ShellPath, 0, 0, 0 )
+}
+
+// https://seesaawiki.jp/uka3d/d/Event#Boot
+On3DBoot
+{
+	mikuMothion = -1
+	aitalkthrough = 0
+	lipflag = 0
+	_session_start = lastboot
+
+
+
+	// Generar estado de animo aleatorio cada dia
+	if lastday != day
+	{
+		lastday = day
+		dailystrokes = 0
+		GenerateStateMiku()
+	}
+
+
+	
+	// Cambio de Shell
+	if bodycloth >= 0 && bodycloth <= 5
+	{
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "character", "set", bodycloth)
+	}
+	else
+	{
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "character", "set", 0)
+	}
+
+
+
+
+
+	// Cambio de accesorios
+	if meganeflag == 1
+	{	
+		// Si tiene ropa Sakura quitarlos
+		if bodycloth >= 0 && bodycloth <= 5
+		{
+			FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "acce", "set", 0, 1)
+		}
+		else
+		{
+			FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "acce", "set", 0, 0)
+			meganeflag = 0
+		}
+	}
+
+
+
+
+
+	// Modo Debug
+	if debugmenu == 1
+	{
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "debuginfo", "true" )
+	}
+	else
+	{
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "debuginfo", "false" )
+	}
+
+
+
+
+
+	// Control de Camara
+	if cameraflag == 1
+	{
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "camera", "true" )
+	}
+	else
+	{
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "camera", "false" )
+	}
+
+
+
+
+
+	// Configurar Tamano de Miku
+	if sizemiku >= 0 && sizemiku <= 2
+	{
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll","camera","set","num",sizemiku,0)
+	}
+	else
+	{
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll","camera","set","num",0,0)
+	}
+
+
+
+
+
+	// Modo siempre enfrente
+	if topmost == 1
+	{
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "topmost", "true" )
+	}
+	else
+	{
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "topmost", "false" )
+	}
+
+
+	
+	// Inicio de primer arranque
+	if reference0 == 'firstboot'
+	{
+		On_FB
+	}
+	elseif reference0 == 'change'
+	{
+		_timeslot = GetTimeSlot
+		if _timeslot == "Madrugada" || _timeslot == "Manana"
+		{ 
+			Y.CS(39)
+			"\0\s[39]Buenos dias, %username.\e"
+		}
+		elseif _timeslot == "Mediodia" || _timeslot == "Dia"
+		{
+			Y.CS(39)
+			"\0\s[39]Buenas tardes, %username.\e"
+		}
+		else
+		{
+			Y.CS(39)
+			"\0\s[39]Buenas noches, %username.\e"
+		}
+	}
+	elseif reference0 == 'update'
+	{
+		Y.CS(0)
+		"\0\s[0]\![raise,On_Lip]He vuelto normalmente.\![raise,On_Lip]\e"
+	}
+	elseif reference0 == 'shellchange'
+	{
+		Y.CS(5)
+		"\0\s[5]\![raise,On_Lip]Me he cambiado. Me queda bien?\![raise,On_Lip]\w3・\s3・\w3・\w3\e"
+	}
+	elseif reference0 == 'vanished'
+	{
+		Y.CS(36)
+		"\0\s[36]\![raise,On_Lip]Otra vez,\![raise,On_Lip]\w3\![raise,On_Lip]otra era ha pasado\![raise,On_Lip]\w3・\w3・\w3・\w3.\e"
+	}
+	else
+	{
+		_timeslot = GetTimeSlot
+
+		if _timeslot == "Madrugada"
+		{
+			"\0\![raise,On_CS,35]\s[36]\w9\w6Mmm~\w3・\w3・\w3・\w3・\w3・\w3・\w6\w9?Ah! \w9\w9\w9\n/
+			\![wait,syncobject,uka3d_suf,39]\![raise,On_CS,39]\s[39]Buenos dias, %username!\e"
+		}
+		elseif _timeslot == "Manana"
+		{
+			// Inicio en la Manana
+			Y.CSAS("uka3d_suf", 39)
+			"\0\s[39]Buenos dias, %username.\n\![wait,syncobject,uka3d_suf,5000]/
+			\![raise,On_CS,17]\s[17]\![raise,On_Lip]Espero que hoy sea un buen dia prometo no distraerte・\w3・\w3・\w3 demasiado\![raise,On_Lip]\e"
+		}
+		elseif _timeslot == "Mediodia"
+		{
+			// Inicio al mediodia
+			Y.CSAS("uka3d_suf", 39)
+			"\0\s[39]Buenas tardes, %username. \![raise,On_Lip]Ya almorzaste?\![raise,On_Lip]\e"
+		}
+		elseif _timeslot == "Dia"
+		{
+			// Inicio durante el dia
+			Y.CSAS("uka3d_suf", 39)
+			"\0\s[39]Buenas tardes, %username.\n\n\![wait,syncobject,uka3d_suf,5000]/
+			\![raise,On_CS,17]\s[17]\![raise,On_Lip]Va bien tu trabajo?\![raise,On_Lip]\e"
+		}
+		elseif _timeslot == "Noche"
+		{
+			// Inicio en la noche
+			Y.CSAS("uka3d_suf", 39)
+			"\0\s[39]Buenas noches, %username. \![raise,On_Lip]Ya cenaste?\![raise,On_Lip]\n\![wait,syncobject,uka3d_suf,5000]/
+			\![raise,On_CS,17]\s[17]\![raise,On_Lip]Aunque estes ocupado, por favor come algo.\![raise,On_Lip]\e"
+		}
+		else
+		{
+			// Inicio en la madrugada
+			Y.CSAS("uka3d_suf", 39)
+			"\0\s[39]Buenas noches, %username.\n\![wait,syncobject,uka3d_suf,5000]/
+			\![raise,On_CS,36]\s[36]Sigues trabajando?\e"
+		}
+	}
+}
+
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnClose
+OnClose
+{
+	// Obtener momento del dia
+	_timeslot = GetTimeSlot
+
+
+
+	// Verificar si estaba bailando, detener musica y baile
+	if danceflag == 1
+	{
+		danceflag = 0
+		Y.CS(99)
+		"\s[99]\![sound,stop]"
+	}
+
+	// Animacion de Adios
+	Y.CSAS("uka3d_suf", 4)
+	"\0\s[4]"
+
+
+
+	// Mandar mensaje segun el momento del dia
+	--
+	if _timeslot == "Manana" || _timeslot == "Madrugada"
+	{
+		"\![raise,On_Lip]Te vas? Ten cuidado al salir~.\![raise,On_Lip]"
+	}
+	elseif _timeslot == "Mediodia" || _timeslot == "Dia"
+	{
+		"\![raise,On_Lip]Gracias por tu trabajo.\![raise,On_Lip]"
+		"\![raise,On_Lip]Si, nos vemos despues.\![raise,On_Lip]"
+	}
+	else
+	{
+		"\![raise,On_Lip]Gracias por trabajar hasta tarde.\![raise,On_Lip]\w6\n\![raise,On_Lip]Buenas noches.\![raise,On_Lip]"
+	}
+	--
+
+
+
+	// Desaparecer
+	"\![wait,syncobject,uka3d_suf,10000]\w9\w9\![embed,OnUnload,0]\-\e"
+}
+
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnWindowStateRestore
+OnWindowStateRestore
+{
+	Y.CS(0)
+	"\0\s[0]\![raise,On_Lip]He vuelto desde los huecos de la memoria!\![raise,On_Lip]\e"
+}
+
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnGhostChanging 
+OnGhostChanging
+{
+	"\0"
+	--
+	if reference1 == "manual"
+	{
+		// Cambio manual
+		Y.CSAS("uka3d_suf", 4)
+		"\s[4]\![raise,On_Lip]Por favor, saluda a %reference0 de mi parte.\![raise,On_Lip]\![wait,syncobject,uka3d_suf,10000]\w5"
+	}
+	else
+	{
+		// Cambio automatico
+		Y.CS(17)
+		"\s[17]\![raise,On_Lip]Bueno, %reference0 quiere aparecer, asi que me retiro.\![raise,On_Lip]\w9\w9\w9"
+	}
+	--
+	"\![embed,OnUnload,0]\w1\-\e"
+}
+
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnGhostChanged
+OnGhostChanged
+{
+	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "create", sakurahwnd, SHIORI3FW.ShellPath, 0, 0, "change" )
+}
+
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnShellChanging
+OnShellChanging
+{
+	Y.CS(5)
+	"\0\s[5]\![raise,On_Lip]Voy a cambiarme un momento.\![raise,On_Lip]\w9\w9\![embed,OnAllReset,0]\w9\e"
+}
+
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnShellChanged
+OnShellChanged
+{
+	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "create", sakurahwnd, SHIORI3FW.ShellPath, 0, 0, "shellchange" )
+}

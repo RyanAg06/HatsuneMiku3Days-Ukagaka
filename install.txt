@@ -1,0 +1,7 @@
+charset,Shift_JIS
+type,ghost
+name,MIKUÇ≥ÇÒDay's
+directory,miku3days
+
+balloon.directory,miku3days_b
+balloon.source.directory,miku3days_b

@@ -1,0 +1,82 @@
+///////////////////////////
+// 		Reaccion a caricias 
+///////////////////////////
+
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnMouseMove
+OnMouseMove
+{
+	// Verificar pasa el mouse por el cuerpo principal
+	if reference3 == 0
+	{
+		// Caricia en el cuerpo principal
+		if reference4 != ""
+		{
+			// Algo esta siendo acariciado
+			stroke++
+
+			// Si la cantidad de caricias alcanza cierto nivel, se considera "acariciado"
+			if stroke >= 64
+			{
+				if reference4 == "Head"
+				{
+					"\0Head\e"
+				}
+				elseif reference4 == "Back"
+				{
+					"\0back\e"
+				}
+				elseif reference4 == "Bust"
+				{
+					"\0Busto\e"
+				}
+				elseif reference4 == "Leg"
+				{
+					"\0Leg\e"
+				}
+				stroke = 0
+			}
+		}
+
+		// Ninguna parte definida esta siendo acariciada
+		else
+		{
+			stroke = 0
+		}
+	}
+}
+
+/////////////////////////
+// 		Reaccion a toques
+/////////////////////////
+
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnMouseClick
+OnMouseDoubleClick
+{
+	// Verificar reference3 para determinar si es el cuerpo principal
+	if reference3 == 0
+	{
+		case reference4
+		{
+			when "Face" {"\0Face\e"}
+			when "Back" {}
+			when "Bust" {}
+			when "Leg" {}
+			default
+			{
+				if danceflag == 0
+				{
+					OpenMainMenu
+				}
+				else
+				{
+					menucount = 0
+					--
+					"\0Menu de Baile\n"
+					--
+					"%(DispMenu)\![*]\q[%(MenuItemHalf('Detener Baile')),STOPDANCE]/
+					%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
+				}
+			}
+		}
+	}
+}

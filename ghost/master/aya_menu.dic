@@ -1,0 +1,872 @@
+
+// VIDEO DE IDEA DE COMO QUIERO QUE SEA
+// https://www.nicovideo.jp/watch/sm37395801 ?
+
+
+
+
+// No encontre la documentacion :/
+On_balloon_tooltip
+{
+	_f = "ToolTip_" + reference1
+	_r0 = RE_REPLACE(reference0,'[ @]+$','')
+
+	// Checar si es una pagina web
+	if SUBSTR(reference1,0,7) == "http://" ||  SUBSTR(reference1,0,8) == "https://"
+	{
+		"Abrir URL en el navegador: " + reference1
+	}
+	
+	// Verificar si existe la funcion
+	if ISFUNC(_f)
+	{
+		_tx = EVAL(_f + '(reference1)')
+		if _tx != ''
+		{
+			if SUBSTR(_tx,0,1) == '!'
+			{
+				SUBSTR(_tx,1,STRLEN(_tx)-1)
+			}
+			else
+			{
+				"¡%(_r0)¡\n%(_tx)"
+			}
+		}
+	}
+}
+MenuItem
+{
+	if is_small_balloon
+	{
+		_argv[0]
+	}
+	else
+	{
+		E.MakeLongText(_argv[0],46)
+	}
+}
+MenuItemHalf
+{
+	if is_small_balloon
+	{
+		_argv[0]
+	}
+	else
+	{
+		E.MakeLongText(_argv[0],22)
+	}
+}
+DispMenu
+{
+	if is_small_balloon
+	{
+		"\n"
+	}
+	else
+	{
+		if menucount % 2 == 0
+		{
+			"\n\_l[4]"
+		}
+		else
+		{
+			"\_l[152]"
+		}	
+		menucount += 1
+	}
+}
+
+
+
+
+
+
+
+
+
+// MENU PRINCIPAL
+OpenMainMenu
+{
+    menucount = 0
+	--
+	"\0\f[color,#275a58]Hola %username_san"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Interactuar')),OpenInteractMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Armario')),OpenClosetMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Ver Logros')),OpenAchievementsMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Estado de Miku')),MIKUSTATE]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Opciones')),OpenOptionsMenu]"
+	--
+	if debugmenu == 1
+	{
+		"%(DispMenu)\![*]\q[%(MenuItemHalf('Menu Debug')),OpenDebugMenu]"
+	}
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Cancelar')),CANCEL]\e"
+}
+OnChoiceSelect_CANCEL
+{
+	Y.CS(36)
+	"\0\s[36]Eh?\e"
+}
+
+
+
+
+
+// INTERACTUAR
+ToolTip_OpenInteractMenu {"Menu de acciones"}
+ToolTip_TALK {"Que me cuentas?"}
+ToolTip_STROKE {"Acariciar cabeza"}
+ToolTip_OpenTouchMenu {"Tocar a Miku"}
+ToolTip_OpenGamesMenu {"Jugar algun minijuego"}
+ToolTip_OpenDanceMenu {"Baila junto con Miku :D"}
+ToolTip_WATCH {"Mira fijamente a Miku a ver como Reacciona"}
+ToolTip_SLEEP {"Miku se siente cansada, Dormir?"}
+OnChoiceSelect_OpenInteractMenu
+{
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Menu de Interaccion \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Conversar')),TALK]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Acariciar')),STROKE]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Tocar')),OpenTouchMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Jugar Minijuego')),OpenGamesMenu]"
+	--
+	if bodycloth == 1
+	{
+		"%(DispMenu)\![*]\q[%(MenuItemHalf('Bailar')),OpenDanceMenu]"
+	}
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Observar')),WATCH]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Dormir')),SLEEP]\e"
+}
+OnChoiceSelect_STROKE
+{
+	if dailystrokes >= 8 && dailystrokes <= 10
+	{
+		"\0Esto empieza a ser molesto \w3. \w3. \w3.\e"
+	}
+	elseif dailystrokes >= 11
+	{
+		"\0Mmmm \w3. \w3. \w3Podrias dejar de hacerlo, por favor \e"
+		attitude -= 2
+	}
+	else
+	{
+		"\0Creo que me empiezo a sentir mejor\e"
+		attitude += 2
+		dailystrokes ++
+	}
+}
+
+
+
+
+
+ToolTip_TOUCHHAIR {"Tocar su lindo cabello"}
+ToolTip_TOUCHHEAD {"Tocar su cabecita"}
+ToolTip_TOUCHBUST {"Nose que hace esto aqui..."}
+ToolTip_TOUCHHAND {"TOUCHHAND"}
+OnChoiceSelect_OpenTouchMenu
+{
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Menu Tocar\![raise,On_Lip].\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Cabello')),TOUCHHAIR]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Cabeza')),TOUCHHEAD]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Busto')),TOUCHBUST]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Mano')),TOUCHHAND]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Pierna')),TOUCHLEG]\e"
+}
+OnChoiceSelect_TOUCHHAIR
+{
+	if state == "angry"
+	{
+		--
+		"\0Texto cabello molesta 1\e"
+		"\0Texto cabello molesta 2\e"
+		"\0Texto cabello molesta 3\e"
+		--
+	}
+	elseif state == "sad"
+	{
+		--
+		"\0Texto cabello triste 1\e"
+		"\0Texto cabello triste 2\e"
+		"\0Texto cabello triste 3\e"
+		--
+	}
+	elseif state == "happy"
+	{
+		--
+		"\0Texto cabello feliz 1\e"
+		"\0Texto cabello feliz 2\e"
+		"\0Texto cabello feliz 3\e"
+		--
+	}
+	elseif state == "shy"
+	{
+		--
+		"\0Texto cabello timida 1\e"
+		"\0Texto cabello timida 2\e"
+		"\0Texto cabello timida 3\e"
+		--
+	}
+}
+OnChoiceSelect_TOUCHHEAD
+{
+	if state == "angry"
+	{
+		--
+		"\0Texto cabeza molesta 1\e"
+		"\0Texto cabeza molesta 2\e"
+		"\0Texto cabeza molesta 3\e"
+		--
+	}
+	elseif state == "sad"
+	{
+		--
+		"\0Texto cabeza triste 1\e"
+		"\0Texto cabeza triste 2\e"
+		"\0Texto cabeza triste 3\e"
+		--
+	}
+	elseif state == "happy"
+	{
+		--
+		"\0Texto cabeza feliz 1\e"
+		"\0Texto cabeza feliz 2\e"
+		"\0Texto cabeza feliz 3\e"
+		--
+	}
+	elseif state == "shy"
+	{
+		--
+		"\0Texto cabeza timida 1\e"
+		"\0Texto cabeza timida 2\e"
+		"\0Texto cabeza timida 3\e"
+		--
+	}
+}
+OnChoiceSelect_TOUCHBUST
+{
+	if trust <= 40
+	{
+		--
+		"\0Texto busto confianza baja 1\e"
+		"\0Texto busto confianza baja 2\e"
+		"\0Texto busto confianza baja 3\e"
+		--
+	}
+	elseif trust > 40
+	{
+		if state == "happy"
+		{
+			--
+			"\0Texto busto confianza alta y feliz 1\e"
+			"\0Texto busto confianza alta y feliz 2\e"
+			"\0Texto busto confianza alta y feliz 3\e"
+			--
+		}
+		else
+		{
+			--
+			"\0Texto busto confianza alta y enojada o triste 1\e"
+			"\0Texto busto confianza alta y enojada o triste 2\e"
+			"\0Texto busto confianza alta y enojada o triste 3\e"
+			--
+		}
+	}
+}
+OnChoiceSelect_TOUCHHAND
+{
+	if state == "angry"
+	{
+		--
+		"\0Texto mano molesta 1\e"
+		"\0Texto mano molesta 2\e"
+		"\0Texto mano molesta 3\e"
+		--
+	}
+	elseif state == "sad"
+	{
+		--
+		"\0Texto mano triste 1\e"
+		"\0Texto mano triste 2\e"
+		"\0Texto mano triste 3\e"
+		--
+	}
+	elseif state == "happy"
+	{
+		--
+		"\0Texto mano feliz 1\e"
+		"\0Texto mano feliz 2\e"
+		"\0Texto mano feliz 3\e"
+		--
+	}
+	elseif state == "shy"
+	{
+		--
+		"\0Texto mano timida 1\e"
+		"\0Texto mano timida 2\e"
+		"\0Texto mano timida 3\e"
+		--
+	}
+}
+OnChoiceSelect_TOUCHLEG
+{
+	if state == "angry"
+	{
+		--
+		"\0Texto leg molesta 1\e"
+		"\0Texto leg molesta 2\e"
+		"\0Texto leg molesta 3\e"
+		--
+	}
+	elseif state == "sad"
+	{
+		--
+		"\0Texto leg triste 1\e"
+		"\0Texto leg triste 2\e"
+		"\0Texto leg triste 3\e"
+		--
+	}
+	elseif state == "happy"
+	{
+		--
+		"\0Texto leg feliz 1\e"
+		"\0Texto leg feliz 2\e"
+		"\0Texto leg feliz 3\e"
+		--
+	}
+	elseif state == "shy"
+	{
+		--
+		"\0Texto leg timida 1\e"
+		"\0Texto leg timida 2\e"
+		"\0Texto leg timida 3\e"
+		--
+	}
+}
+// OnChoiceSelect_OpenGamesMenu
+// {
+// 	menucount = 0
+// 	--
+// 	"\0\![raise,On_Lip]Menu Juegos\![raise,On_Lip].\n"
+// 	--
+// 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Adivina el Numero')),OpenGame0]/
+// 	%(DispMenu)\![*]\q[%(MenuItemHalf('Piedra Papel Tijera')),OpenGame1]/
+// 	%(DispMenu)\![*]\q[%(MenuItemHalf('Tirar Moneda')),OpenGame2]/
+// 	%(DispMenu)\![*]\q[%(MenuItemHalf('El Ahorcado')),OpenGame3]\e"
+// }
+OnChoiceSelect_OpenDanceMenu
+{
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Menu de Baile \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Dejar que Miku decida...')),DANCE(99)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Levan Polka')),DANCE(50)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('My Time')),DANCE(51)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Gwiyomi Dance')),DANCE(52)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Gangnam Style')),DANCE(53)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Billie Jean')),DANCE(54)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('La Macarena')),DANCE(55)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Say So')),DANCE(56)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Dancin')),DANCE(57)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Nico Nico Nii')),DANCE(58)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Triple Baka')),DANCE(59)]\e"
+}
+OnChoiceSelect_DANCE
+{
+	_option = TOINT(SUBSTR("%reference0",6,7))
+	danceflag = 1
+
+	// Elegir cancion aleatoria
+	if _option == 99
+	{
+		_option = 50 + RAND(10)
+	}
+
+	// Reproducir animacion y musica 
+	Y.CS(_option)
+	_song = "song" + _option + ".wav"
+	"\0\![sound,play,sound/%(_song),--sound-only=true,--window=false]\s[%_option]\e"
+}
+OnChoiceSelect_STOPDANCE
+{
+	danceflag = 0
+	Y.CS(99)
+	"\s[99]\![sound,stop]\e"
+}
+OnSoundStop
+{
+	danceflag = 0
+	Y.CS(99)
+	"\s[99]Finalizo cancion\e"
+}
+
+
+
+
+
+
+
+
+
+// Estado Miku
+OnChoiceSelect_MIKUSTATE
+{
+	menucount = 0
+	"\0Estado de Miku\n\n/
+	Confianza: %trust\n/
+	Actitud: %attitude\n/
+	Estado de Animo: %state\n/
+	Veces acariciado: \n/
+	Conversaciones: \n/
+	Horas transcurridas: \n"
+	--
+	if trust <= 10
+	{
+		"Mensaje confianza 0-10"
+	}
+	elseif trust > 10 && trust <= 20
+	{
+		"Mensaje confianza 10-20"
+	}
+	elseif trust > 20 && trust <= 30
+	{
+		"Miku empieza a verte como un buen amigo"
+	}
+	elseif trust > 30 && trust <= 40
+	{
+		"Mensaje confianza 30-40"
+	}
+	elseif trust > 40 && trust <= 50
+	{
+		"Mensaje confianza 40-50"
+	}
+	elseif trust > 50 && trust <= 60
+	{
+		"Mensaje confianza 50-60"
+	}
+	elseif trust > 60 && trust <= 70
+	{
+		"Mensaje confianza 60-70"
+	}
+	elseif trust > 70 && trust <= 80
+	{
+		"Mensaje confianza 70-80"
+	}
+	elseif trust > 80 && trust <= 90
+	{
+		"Mensaje confianza 80-90"
+	}
+	elseif trust > 90
+	{
+		"Miku te ve como alguien muy especial"
+	}
+	--
+	"\e"
+}
+
+
+
+
+
+
+
+
+
+// ARMARIO
+ToolTip_OpenClosetMenu
+{
+	"Cambiar apariencia de Miku"
+}
+OnChoiceSelect_OpenClosetMenu
+{
+	menucount = 0
+
+	// Cambio de mensaje para cambio de lentes
+	_megane_text = ""
+	if meganeflag
+	{
+		_megane_text = "Quitar Lentes"
+	}
+	else
+	{
+		_megane_text = "Colocar Lentes"
+	}
+	--
+	"\0\![raise,On_Lip]Bienvenido a mi armario \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar de ropa')),OpenClothMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf(_megane_text)),CHANGE_ACCESORY]\e"
+}
+
+OnChoiceSelect_OpenClothMenu
+{
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Que deberia ponerme? \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Dejar que Miku Decida...')),CLOTH(99)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Default Miku')),CLOTH(00)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('White Miku')),CLOTH(01)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Winter Miku')),CLOTH(02)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Summer Miku')),CLOTH(03)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Rolling Miku')),CLOTH(04)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('School Miku')),CLOTH(05)]\e"
+}
+OnChoiceSelect_CLOTH
+{
+	_option = TOINT(SUBSTR("%reference0",6,7))
+
+	// Evaluar parametro
+	if _option == 99
+	{
+		// No repetir de ropa al generar numero
+		_nowcloth = bodycloth
+		while _nowcloth == bodycloth
+		{
+			bodycloth = RAND(6)
+		}
+	}
+	else
+	{
+		bodycloth = _option
+	}
+
+	// Evaluar bodycloth
+	if bodycloth >= 0 && bodycloth <= 5
+	{
+		"\![raise,On_CC,%bodycloth]\![raise,On_AC,0,%meganeflag]\c\![raise,On_CS,5]\e"
+	}
+	else
+	{
+		meganeflag = 0
+		"\![raise,On_CC,%bodycloth]\![raise,On_AC,0,0]\c\![raise,On_CS,5]\e"
+	}
+}
+OnChoiceSelect_CHANGE_ACCESORY
+{
+	// Ropa Sakura no tiene accesorios, si selecciona no hacer nada
+	if meganeflag == 0
+	{
+		"\![raise,On_AC,0,1]\e"
+		meganeflag = 1
+	}
+	else
+	{
+		"\![raise,On_AC,0,0]\e"
+		meganeflag = 0
+	}
+}
+
+
+
+
+
+
+
+// OPCIONES
+ToolTip_OpenOptionsMenu {"Ajustes de Miku"}
+ToolTip_CHANGETOPMOST {"Mostrar a Miku siempre enfrente o mostrar normalmente"}
+ToolTip_CHANGENAME {"Cambia el nombre en que Miku se dirige a ti"}
+ToolTip_OpenTalkIntervalMenu {"Cambia la frecuencia en la que Miku dice algo"}
+ToolTip_CHANGECAMERA {"Cambia el angulo, distancia o tamano de Miku de manera temporal"}
+ToolTip_CAMERAMANUAL {"Consultar el manual de controles para la camara"}
+ToolTip_OpenSizeMenu {"Cambia el tamano de Miku en caso que sea muy grande"}
+ToolTip_CHANGEDEBUG {"Al activarlo podras cambiar variables, logros y probar otras funciones de desarrollador"}
+ToolTip_RESETMIKU {"Comenzaras de nuevo, necesario para ganar logros despues de activar Debug"}
+OnChoiceSelect_OpenOptionsMenu
+{
+	_topmost_text = ""
+	_debug_text = ""
+
+	// Mensaje Topmost
+	if topmost == 1
+	{
+		_topmost_text = "Desactivar Enfrente"
+	}
+	else
+	{
+		_topmost_text = "Activar Enfrente"
+	}
+
+	// Mensaje Debug
+	if debugmenu == 1
+	{
+		_debug_text = "Desactivar Debug"
+	}
+	else
+	{
+		_debug_text = "Activar Debug"
+	}
+
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Menu de configuracion \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf(_topmost_text)),CHANGETOPMOST]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar Nombre')),CHANGENAME]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Frecuencia de Habla')),OpenTalkIntervalMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Control de Camara')),CHANGECAMERA]"
+	--
+	if cameraflag == 1
+	{
+		"%(DispMenu)\![*]\q[%(MenuItemHalf('Manual de Camara')),CAMERAMANUAL]"
+	}
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar tamano de Miku')),OpenSizeMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf(_debug_text)),CHANGEDEBUG]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Reestablecer Miku')),RESETMIKU]\e"
+}
+OnChoiceSelect_CHANGENAME
+{
+	input_mode = "name"
+	"\0Como te llamas?\![open,inputbox,OnUserInput]\e"
+}
+OnChoiceSelect_OpenTalkIntervalMenu
+{
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Menu de configuracion \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Silencio')),TALK(0000)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('1 Minuto')),TALK(0060)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('5 Minutos')),TALK(0300)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('15 Minutos')),TALK(0900)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('30 Minutos')),TALK(1800)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('1 Hora')),TALK(3600)]\e"
+}
+OnChoiceSelect_TALK
+{
+	aitalkinterval = TOINT(SUBSTR("%reference0",5,9))
+	_talk_time = aitalkinterval / 60
+
+	if _talk_time == 0
+	{
+		"\0\![raise,On_Lip]De acuerdo, me quedare en silencio \![raise,On_Lip]\e"
+	}
+	else
+	{
+		"\0\![raise,On_Lip]Frecuancia de habla cambiado a %_talk_time min \![raise,On_Lip]\e"
+	}
+}
+OnChoiceSelect_CHANGETOPMOST
+{
+	if topmost == 0
+	{
+		topmost = 1
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "topmost", "true" )
+		"\0\![raise,On_Lip]Correcto, me mostrare siempre enfrente \![raise,On_Lip].\e"
+	}
+	else
+	{
+		topmost = 0
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "topmost", "false" )
+		"\0\![raise,On_Lip]Esta bien, me ocultare para no distraerte \![raise,On_Lip].\e"
+	}
+}
+OnChoiceSelect_CHANGECAMERA
+{
+	menucount = 0
+
+	// Activar/Desactivar control de camara
+	if cameraflag == 1
+	{
+		cameraflag = 0
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "camera", "false" )
+		"\0\![raise,On_Lip]He desactivado el control de camara.\![raise,On_Lip]\e"
+	}
+	else
+	{
+		cameraflag = 1
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "camera", "true" )
+		"\0\![raise,On_Lip]He activado el control de camara.\![raise,On_Lip]\n"
+		--
+		"%(DispMenu)\![*]\q[%(MenuItemHalf('Ver manual de camara')),CAMERAMANUAL]\e"
+		--
+	}
+}
+OnChoiceSelect_CAMERAMANUAL
+{
+	menucount = 0
+	"\0¡Manual de control de camara\n/
+	\_l[10]Puedes activar/desactivar el control.\n\n/
+	yTeclas de control de camaraz\n/
+	›Teclas ª«©¨/Rotacion de camara\n/
+	\_l[10]Rota la camara alrededor del punto de mira.\n\n/
+	›Alt+ª«/Cambio de altura de punto de mira y camara\n/
+	\_l[10]Cambia la altura del punto de mira y la camara juntos.\n\n/
+	›Alt+©¨/Cambio de distancia de camara\n/
+	\_l[10]Cambia la distancia de la camara desde el punto de mira.\n\n/
+	›Ctrl+ª«/Cambio de valor Far\n/
+	\_l[10]Cambia la distancia maxima de renderizado.\n\n/
+	›Ctrl+©¨/Cambio de valor Near\n/
+	\_l[10]Cambia la distancia minima de renderizado.\n\n/
+	›Shift+ª«/Cambio de angulo de vision\n/
+	\_l[10]Cambia el angulo de vision vertical.\n\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),CANCEL]\e"
+	--
+}
+OnChoiceSelect_OpenSizeMenu
+{
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Selecicona el tamano para tu Miku \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Chiquita')),SIZE(2)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Mediana')),SIZE(1)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Grande')),SIZE(0)]\e"
+}
+OnChoiceSelect_SIZE
+{
+	sizemiku = TOINT(SUBSTR("%reference0",5,1))
+	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll","camera","set","num",sizemiku,500)
+}
+OnChoiceSelect_CHANGEDEBUG
+{
+	if debugmenu == 1
+	{
+		debugmenu = 0
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "debuginfo", "change" )
+		"\0\![raise,On_Lip]He desactivado el modo Debug \![raise,On_Lip]\e"
+	}
+	else
+	{
+		input_mode = "debug"
+		"\0Estas seguro de activarlo?, se desactivaran los Logros!\nEscribe YES para activarlo o presiona X para cancelar \![open,inputbox,OnUserInput]\e"
+	}
+}
+OnChoiceSelect_RESETMIKU
+{
+	input_mode = "resetmiku"
+	"\0Estas seguro que quieres borrar todos los datos? \nEscribe YES para confirmar o presiona X para cancelar \![open,inputbox,OnUserInput]\e"
+}
+OnUserInput
+{
+	if input_mode == "name"
+	{
+		username = reference0
+		"\0Hola %username, encantada!\e"
+	}
+	elseif input_mode == "debug"
+	{
+
+		_input = reference0
+		if _input == "YES" || _input == "yes" || _input == "Yes"
+		{
+			debugmenu = 1
+			FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "debuginfo", "change" )
+		}
+		else
+		{
+			"\0\![raise,On_Lip]Creo no te entendi bien \![raise,On_Lip]\e"
+		}
+	}
+	elseif input_mode == "resetmiku"
+	{
+		_input = reference0
+		if _input == "YES" || _input == "yes" || _input == "Yes"
+		{  
+			FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "allreset")
+			OnFirstBoot
+			"\0\cEliminando datos por favor espere \w3. \w3. \w3.\e"
+		}
+		else
+		{
+			"\0\![raise,On_Lip]Creo no te entendi bien \![raise,On_Lip]\e"
+		}
+	}
+}
+
+
+
+
+
+
+// DEBUG
+ToolTip_DEBUGINFO {"Mostrar info debug"}
+ToolTip_OpenMotionTester {"Prueba todas las animaciones disponibles"}
+ToolTip_OpenAchievementsDebugMenu {"Activa o desactiva los logros"}
+ToolTip_OpenVariablesMenu {"Cambia todas las variables del sistema"}
+OnChoiceSelect_OpenDebugMenu
+{
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Menu Debug \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Probar Animaciones')),OpenMotionTester]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Gestionar Logros')),OpenAchievementsDebugMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Gestionar Variables')),OpenVariablesMenu]\e"
+}
+OnChoiceSelect_OpenMotionTester
+{
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Prueba de Animaciones \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Estatica')),PLAYMOTHION(00)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Estiramiento')),PLAYMOTHION(01)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Acariciar')),PLAYMOTHION(02)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Golpear Cabeza')),PLAYMOTHION(03)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Adios')),PLAYMOTHION(04)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Avergonzada')),PLAYMOTHION(05)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Sorprendida')),PLAYMOTHION(08)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Ansiosa')),PLAYMOTHION(11)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Deprimida')),PLAYMOTHION(14)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Sonrisa')),PLAYMOTHION(17)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Ojos Cerrados')),PLAYMOTHION(20)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Enojada')),PLAYMOTHION(23)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Sonrisa Burlona')),PLAYMOTHION(26)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Apartar Mirada')),PLAYMOTHION(29)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Cantando')),PLAYMOTHION(32)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Bostezar')),PLAYMOTHION(35)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Confundida')),PLAYMOTHION(36)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Reverencia')),PLAYMOTHION(39)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Arreglar Cabello')),PLAYMOTHION(40)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Agitar Cabello')),PLAYMOTHION(41)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Balancear en espera')),PLAYMOTHION(42)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Inicio Invocacion')),PLAYMOTHION(43)]"
+	--
+	if bodycloth == 1
+	{
+		"%(DispMenu)\![*]\q[%(MenuItemHalf('Levan Polkka')),PLAYMOTHION(50)]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('My Time')),PLAYMOTHION(51)]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Gwiyomi')),PLAYMOTHION(52)]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Gangnam Style')),PLAYMOTHION(53)]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Billie Jean')),PLAYMOTHION(54)]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('La Macarena')),PLAYMOTHION(55)]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Say So')),PLAYMOTHION(56)]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Dancin')),PLAYMOTHION(57)]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Nico Nico Nii')),PLAYMOTHION(58)]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Triple Baka')),PLAYMOTHION(59)]"
+	}
+	--
+	"\e"
+}
+OnChoiceSelect_PLAYMOTHION
+{
+	_mothion = TOINT(SUBSTR("%reference0",12,13))
+	
+	Y.CS(_mothion)
+	OnChoiceSelect_OpenMotionTester()
+}
+
+
+
+
+
+
+
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnChoiceSelect
+OnChoiceSelect
+{
+	EVAL("OnChoiceSelect_%(reference0)")
+}

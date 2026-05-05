@@ -1,0 +1,24 @@
+charset,Shift_JIS
+
+craftman,yasi
+craftmanw,yasi
+craftmanurl,http://www.mydimension.jp/
+homeurl,http://www.mydimension.jp/ukagaka/update/miku3days/
+
+name,MIKU3Day's
+type,ghost
+
+sakura.name,MIKU
+sakura.name2,É~ÉN
+kero.name,
+
+seriko.alignmenttodesktop,free
+sstp.allowunspecifiedsend,1
+
+don't need bind,1
+
+balloon,miku3days_b
+
+icon,miku3d_icon.ico
+
+shiori,yaya.dll

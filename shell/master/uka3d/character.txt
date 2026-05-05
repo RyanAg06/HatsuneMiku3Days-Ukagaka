@@ -1,0 +1,1578 @@
+
+// Miku Default
+character00
+{
+    // Configuracion basica
+    physics,1,1.0
+    filename,default/miku.pmd
+    camera,0
+
+    // Animacion Estatica
+    mothion0.animation,0,1,1
+    mothion0.morph0,param,16,15
+    mothion0.morph0,key,0,0.0
+    mothion0.morph0,key,3,1.0
+    mothion0.morph0,key,8,0.0
+
+    // Estiramiento
+    mothion1.animation,1,0,0,200
+    mothion1.nextmothion,0
+
+    // Acariciar
+    mothion2.animation,2,0,0,100
+    mothion2.nextmothion,0
+
+    // Dolor en la cara
+    mothion3.animation,3,0,0,100
+    mothion3.lipsync,shape,-1
+    mothion3.nextmothion,0
+
+    // Adios
+    mothion4.animation,4,0,0,100
+    mothion4.lipsync,shape,-1
+    mothion4.nextmothion,0
+
+    // Avergonzada
+    mothion5.animation,5,0,0,300
+    mothion5.lipsync,shape,25,0.6
+    mothion5.lipsync,shape,26,0.8
+    mothion5.lipsync,shape,28,0.5
+    mothion5.nextmothion,6
+
+    mothion6.animation,6,1,1
+    mothion6.morph0,param,16,30
+    mothion6.morph0,key,0,0.0
+    mothion6.morph0,key,3,1.0
+    mothion6.morph0,key,8,0.0
+    mothion6.lipsync,shape,25,0.4
+    mothion6.lipsync,shape,26,0.6
+    mothion6.lipsync,shape,28,0.3
+
+    mothion7.animation,7,0,0,300
+    mothion7.lipsync,shape,25,0.6
+    mothion7.lipsync,shape,26,0.8
+    mothion7.lipsync,shape,28,0.5
+    mothion7.nextmothion,0
+
+    // Sorprendida
+    mothion8.animation,8,0,0,300
+    mothion8.nextmothion,9
+    mothion8.lipsync,shape,-1
+
+    mothion9.animation,9,1,1
+    mothion9.morph0,param,16,30
+    mothion9.morph0,key,0,0.0
+    mothion9.morph0,key,3,1.0
+    mothion9.morph0,key,5,0.0
+    mothion9.lipsync,shape,25,0.4
+    mothion9.lipsync,shape,26,0.6
+    mothion9.lipsync,shape,28,0.3
+
+    mothion10.animation,10,0,0,300
+    mothion10.lipsync,shape,25,0.6
+    mothion10.lipsync,shape,26,0.8
+    mothion10.lipsync,shape,28,0.5
+    mothion10.nextmothion,0
+
+    // Ansiosa
+    mothion11.animation,11,0,0,300
+    mothion11.lipsync,shape,25,0.15
+    mothion11.lipsync,shape,26,0.15
+    mothion11.nextmothion,12
+
+    mothion12.animation,12,1,1
+    mothion12.morph0,param,16,30
+    mothion12.morph0,key,0,0.0
+    mothion12.morph0,key,3,1.0
+    mothion12.morph0,key,8,0.0
+    mothion12.lipsync,shape,25,0.15
+    mothion12.lipsync,shape,26,0.15
+
+    mothion13.animation,13,0,0,300
+    mothion13.lipsync,shape,25,0.3
+    mothion13.lipsync,shape,26,0.3
+    mothion13.nextmothion,0
+
+    // Deprimida
+    mothion14.animation,14,0,0,300
+    mothion14.lipsync,shape,25,0.4
+    mothion14.lipsync,shape,28,0.3
+    mothion14.nextmothion,15
+
+    mothion15.animation,15,1,1
+    mothion15.morph0,param,16,20
+    mothion15.morph0,key,0,0.0
+    mothion15.morph0,key,3,1.0
+    mothion15.morph0,key,8,0.0
+    mothion15.lipsync,shape,25,0.3
+    mothion15.lipsync,shape,28,0.2
+
+    mothion16.animation,16,0,0,300
+    mothion16.lipsync,shape,25,0.5
+    mothion16.lipsync,shape,26,0.2
+    mothion16.lipsync,shape,28,0.4
+    mothion16.nextmothion,0
+
+    // Sonrisa
+    mothion17.animation,17,0,0,300
+    mothion17.nextmothion,18
+
+    mothion18.animation,18,1,0
+
+    mothion19.animation,19,0,0,300
+    mothion19.nextmothion,0
+
+    // Ojos cerrados
+    mothion20.animation,20,0,0,300
+    mothion20.nextmothion,21
+
+    mothion21.animation,21,1,0
+
+    mothion22.animation,22,0,0,300
+    mothion22.nextmothion,0
+
+    // Enojada
+    mothion23.animation,23,0,0,300
+    mothion23.lipsync,shape,-1
+    mothion23.nextmothion,24
+
+    mothion24.animation,24,1,0
+    mothion24.lipsync,shape,25,0.2
+    mothion24.lipsync,shape,28,0.3
+
+    mothion25.animation,25,0,0,300
+    mothion25.nextmothion,0
+
+    // Sonrisa burlona
+    mothion26.animation,26,0,0,300
+    mothion26.lipsync,shape,25,0.4
+    mothion26.lipsync,shape,28,0.4
+    mothion26.nextmothion,27
+
+    mothion27.animation,27,1,0
+    mothion27.lipsync,shape,25,0.25
+    mothion27.lipsync,shape,28,0.2
+
+    mothion28.animation,28,0,0,300
+    mothion28.lipsync,shape,25,0.4
+    mothion28.lipsync,shape,28,0.4
+    mothion28.nextmothion,0
+
+    // Apartar Mirada
+    mothion29.animation,29,0,0,300
+    mothion29.lipsync,shape,-1
+    mothion29.nextmothion,30
+
+    mothion30.animation,30,1,0
+    mothion30.lipsync,shape,25,0.2
+    mothion30.lipsync,shape,28,0.3
+
+    mothion31.animation,31,0,0,300
+    mothion31.lipsync,shape,25,0.2
+    mothion31.lipsync,shape,28,0.3
+    mothion31.nextmothion,0
+
+    // Cantando
+    mothion32.animation,32,0,0,300
+    mothion32.lipsync,-1
+    mothion32.nextmothion,33
+
+    mothion33.animation,33,1,1
+    mothion33.morph0,param,16,25
+    mothion33.morph0,key,0,0.0
+    mothion33.morph0,key,3,1.0
+    mothion33.morph0,key,8,0.0
+    mothion33.lipsync,-1
+
+    mothion34.animation,34,0,0,300
+    mothion34.lipsync,-1
+    mothion34.nextmothion,0
+
+    // Bostezo
+    mothion35.animation,35,0,0,200
+    mothion35.nextmothion,0
+
+    // Confundida
+    mothion36.animation,36,0,0,300
+    mothion36.lipsync,shape,26,0.25
+    mothion36.lipsync,shape,27,0.2
+    mothion36.nextmothion,37
+
+    mothion37.animation,37,1,1
+    mothion37.morph0,param,16,30
+    mothion37.morph0,key,0,0.0
+    mothion37.morph0,key,3,1.0
+    mothion37.morph0,key,5,0.0
+    mothion37.lipsync,shape,26,0.15
+    mothion37.lipsync,shape,27,0.1
+
+    mothion38.animation,38,0,0,300
+    mothion38.lipsync,shape,26,0.55
+    mothion38.lipsync,shape,27,0.5
+    mothion38.nextmothion,0
+
+    // Reverencia
+    mothion39.animation,39,0,0
+    mothion39.nextmothion,0
+
+    // Arreglar cabello izquierdo
+    mothion40.animation,40,0,0,200
+    mothion40.nextmothion,0
+
+    // Arreglar cabello agitando
+    mothion41.animation,41,0,0,200
+    mothion41.nextmothion,0
+
+    // Balanceo en espera
+    mothion42.animation,42,0,0,200
+    mothion42.nextmothion,0
+
+    // Inicio de invocacion
+    mothion43.animation,43,0,0
+    mothion43.nextmothion,0
+
+    // Configuracion de accesorios
+    accessories.num,2
+    accessories0.shape,0,37
+    accessories1.shape,0,2
+
+    // Configuracion de seguimiento de camara
+    constraint.mmdeyes,13,23,0
+
+    // Configuracion de deteccion de colisiones
+    collision,9,Leg
+    collision,29,Bust
+    collision,17,Face
+    collision,22,Face
+    collision,24,Face
+    collision,6,Head
+    collision,13,Head
+    collision,14,Head
+    collision,30,Back
+
+    lipsync,shape,25,0.8
+    lipsync,shape,26,0.8
+    lipsync,shape,28,0.8
+
+}
+
+// Miku camisa blanca
+character01
+{
+    // Configuracion basica
+    physics,1,1.0
+    filename,white/miku.pmd
+    camera,0
+
+    // Animacion Estatica
+    mothion0.animation,0,1,1
+    mothion0.morph0,param,16,15
+    mothion0.morph0,key,0,0.0
+    mothion0.morph0,key,3,1.0
+    mothion0.morph0,key,8,0.0
+
+    // Estiramiento
+    mothion1.animation,1,0,0,200
+    mothion1.nextmothion,0
+
+    // Acariciar
+    mothion2.animation,2,0,0,100
+    mothion2.nextmothion,0
+
+    // Dolor en la cara
+    mothion3.animation,3,0,0,100
+    mothion3.lipsync,shape,-1
+    mothion3.nextmothion,0
+
+    // Adios
+    mothion4.animation,4,0,0,100
+    mothion4.lipsync,shape,-1
+    mothion4.nextmothion,0
+
+    // Avergonzada
+    mothion5.animation,5,0,0,300
+    mothion5.lipsync,shape,25,0.6
+    mothion5.lipsync,shape,26,0.8
+    mothion5.lipsync,shape,28,0.5
+    mothion5.nextmothion,6
+
+    mothion6.animation,6,1,1
+    mothion6.morph0,param,16,30
+    mothion6.morph0,key,0,0.0
+    mothion6.morph0,key,3,1.0
+    mothion6.morph0,key,8,0.0
+    mothion6.lipsync,shape,25,0.4
+    mothion6.lipsync,shape,26,0.6
+    mothion6.lipsync,shape,28,0.3
+
+    mothion7.animation,7,0,0,300
+    mothion7.lipsync,shape,25,0.6
+    mothion7.lipsync,shape,26,0.8
+    mothion7.lipsync,shape,28,0.5
+    mothion7.nextmothion,0
+
+    // Sorprendida
+    mothion8.animation,8,0,0,300
+    mothion8.nextmothion,9
+    mothion8.lipsync,shape,-1
+
+    mothion9.animation,9,1,1
+    mothion9.morph0,param,16,30
+    mothion9.morph0,key,0,0.0
+    mothion9.morph0,key,3,1.0
+    mothion9.morph0,key,5,0.0
+    mothion9.lipsync,shape,25,0.4
+    mothion9.lipsync,shape,26,0.6
+    mothion9.lipsync,shape,28,0.3
+
+    mothion10.animation,10,0,0,300
+    mothion10.lipsync,shape,25,0.6
+    mothion10.lipsync,shape,26,0.8
+    mothion10.lipsync,shape,28,0.5
+    mothion10.nextmothion,0
+
+    // Ansiosa
+    mothion11.animation,11,0,0,300
+    mothion11.lipsync,shape,25,0.15
+    mothion11.lipsync,shape,26,0.15
+    mothion11.nextmothion,12
+
+    mothion12.animation,12,1,1
+    mothion12.morph0,param,16,30
+    mothion12.morph0,key,0,0.0
+    mothion12.morph0,key,3,1.0
+    mothion12.morph0,key,8,0.0
+    mothion12.lipsync,shape,25,0.15
+    mothion12.lipsync,shape,26,0.15
+
+    mothion13.animation,13,0,0,300
+    mothion13.lipsync,shape,25,0.3
+    mothion13.lipsync,shape,26,0.3
+    mothion13.nextmothion,0
+
+    // Deprimida
+    mothion14.animation,14,0,0,300
+    mothion14.lipsync,shape,25,0.4
+    mothion14.lipsync,shape,28,0.3
+    mothion14.nextmothion,15
+
+    mothion15.animation,15,1,1
+    mothion15.morph0,param,16,20
+    mothion15.morph0,key,0,0.0
+    mothion15.morph0,key,3,1.0
+    mothion15.morph0,key,8,0.0
+    mothion15.lipsync,shape,25,0.3
+    mothion15.lipsync,shape,28,0.2
+
+    mothion16.animation,16,0,0,300
+    mothion16.lipsync,shape,25,0.5
+    mothion16.lipsync,shape,26,0.2
+    mothion16.lipsync,shape,28,0.4
+    mothion16.nextmothion,0
+
+    // Sonrisa
+    mothion17.animation,17,0,0,300
+    mothion17.nextmothion,18
+
+    mothion18.animation,18,1,0
+
+    mothion19.animation,19,0,0,300
+    mothion19.nextmothion,0
+
+    // Ojos cerrados
+    mothion20.animation,20,0,0,300
+    mothion20.nextmothion,21
+
+    mothion21.animation,21,1,0
+
+    mothion22.animation,22,0,0,300
+    mothion22.nextmothion,0
+
+    // Enojada
+    mothion23.animation,23,0,0,300
+    mothion23.lipsync,shape,-1
+    mothion23.nextmothion,24
+
+    mothion24.animation,24,1,0
+    mothion24.lipsync,shape,25,0.2
+    mothion24.lipsync,shape,28,0.3
+
+    mothion25.animation,25,0,0,300
+    mothion25.nextmothion,0
+
+    // Sonrisa burlona
+    mothion26.animation,26,0,0,300
+    mothion26.lipsync,shape,25,0.4
+    mothion26.lipsync,shape,28,0.4
+    mothion26.nextmothion,27
+
+    mothion27.animation,27,1,0
+    mothion27.lipsync,shape,25,0.25
+    mothion27.lipsync,shape,28,0.2
+
+    mothion28.animation,28,0,0,300
+    mothion28.lipsync,shape,25,0.4
+    mothion28.lipsync,shape,28,0.4
+    mothion28.nextmothion,0
+
+    // Apartar Mirada
+    mothion29.animation,29,0,0,300
+    mothion29.lipsync,shape,-1
+    mothion29.nextmothion,30
+
+    mothion30.animation,30,1,0
+    mothion30.lipsync,shape,25,0.2
+    mothion30.lipsync,shape,28,0.3
+
+    mothion31.animation,31,0,0,300
+    mothion31.lipsync,shape,25,0.2
+    mothion31.lipsync,shape,28,0.3
+    mothion31.nextmothion,0
+
+    // Cantando
+    mothion32.animation,32,0,0,300
+    mothion32.lipsync,-1
+    mothion32.nextmothion,33
+
+    mothion33.animation,33,1,1
+    mothion33.morph0,param,16,25
+    mothion33.morph0,key,0,0.0
+    mothion33.morph0,key,3,1.0
+    mothion33.morph0,key,8,0.0
+    mothion33.lipsync,-1
+
+    mothion34.animation,34,0,0,300
+    mothion34.lipsync,-1
+    mothion34.nextmothion,0
+
+    // Bostezo
+    mothion35.animation,35,0,0,200
+    mothion35.nextmothion,0
+
+    // Confundida
+    mothion36.animation,36,0,0,300
+    mothion36.lipsync,shape,26,0.25
+    mothion36.lipsync,shape,27,0.2
+    mothion36.nextmothion,37
+
+    mothion37.animation,37,1,1
+    mothion37.morph0,param,16,30
+    mothion37.morph0,key,0,0.0
+    mothion37.morph0,key,3,1.0
+    mothion37.morph0,key,5,0.0
+    mothion37.lipsync,shape,26,0.15
+    mothion37.lipsync,shape,27,0.1
+
+    mothion38.animation,38,0,0,300
+    mothion38.lipsync,shape,26,0.55
+    mothion38.lipsync,shape,27,0.5
+    mothion38.nextmothion,0
+
+    // Reverencia
+    mothion39.animation,39,0,0
+    mothion39.nextmothion,0
+
+    // Arreglar cabello izquierdo
+    mothion40.animation,40,0,0,200
+    mothion40.nextmothion,0
+
+    // Arreglar cabello agitando
+    mothion41.animation,41,0,0,200
+    mothion41.nextmothion,0
+
+    // Balanceo en espera
+    mothion42.animation,42,0,0,200
+    mothion42.nextmothion,0
+
+    // Inicio de invocacion
+    mothion43.animation,43,0,0
+    mothion43.nextmothion,0
+
+    // Levan Polkka
+    mothion50.animation,44,0,0,1000
+    mothion50.nextmothion,99
+
+    // My Time
+    mothion51.animation,45,0,0,1000
+    mothion51.nextmothion,99
+
+    // Gwiyomi
+    mothion52.animation,46,0,0,1000
+    mothion52.nextmothion,99
+
+    // Gangnam Style
+    mothion53.animation,47,0,0,1000
+    mothion53.nextmothion,99
+
+    // Billie Jean
+    mothion54.animation,48,0,0,1000
+    mothion54.nextmothion,99
+
+    // La Macarena
+    mothion55.animation,49,0,0,1000
+    mothion55.nextmothion,99
+
+    // Say So
+    mothion56.animation,50,0,0,1000
+    mothion56.nextmothion,99
+
+    // Dancin
+    mothion57.animation,51,0,0,1000
+    mothion57.nextmothion,99
+
+    // Suavizar animacion Estatica
+    mothion99.animation,52,0,0,1000
+    mothion99.nextmothion,0
+
+    // Nico Nico Nii
+    mothion58.animation,53,0,0,1000
+    mothion58.nextmothion,99
+
+    // Triple Baka
+    mothion59.animation,54,0,0,1000
+    mothion59.nextmothion,99
+
+    // Configuracion de accesorios
+    accessories.num,2
+    accessories0.shape,0,37
+    accessories1.shape,0,2
+
+    // Configuracion de seguimiento de camara
+    constraint.mmdeyes,13,23,0
+
+    // Configuracion de deteccion de colisiones
+    collision,9,Leg
+    collision,29,Bust
+    collision,17,Face
+    collision,22,Face
+    collision,24,Face
+    collision,6,Head
+    collision,13,Head
+    collision,14,Head
+    collision,30,Back
+
+    lipsync,shape,25,0.8
+    lipsync,shape,26,0.8
+    lipsync,shape,28,0.8
+
+}
+
+// Miku Invierno
+character02
+{
+    // Configuracion basica
+    physics,1,1.0
+    filename,winter/miku.pmd
+    camera,0
+
+    // Animacion Estatica
+    mothion0.animation,0,1,1
+    mothion0.morph0,param,16,15
+    mothion0.morph0,key,0,0.0
+    mothion0.morph0,key,3,1.0
+    mothion0.morph0,key,8,0.0
+
+    // Estiramiento
+    mothion1.animation,1,0,0,200
+    mothion1.nextmothion,0
+
+    // Acariciar
+    mothion2.animation,2,0,0,100
+    mothion2.nextmothion,0
+
+    // Dolor en la cara
+    mothion3.animation,3,0,0,100
+    mothion3.lipsync,shape,-1
+    mothion3.nextmothion,0
+
+    // Adios
+    mothion4.animation,4,0,0,100
+    mothion4.lipsync,shape,-1
+    mothion4.nextmothion,0
+
+    // Avergonzada
+    mothion5.animation,5,0,0,300
+    mothion5.lipsync,shape,25,0.6
+    mothion5.lipsync,shape,26,0.8
+    mothion5.lipsync,shape,28,0.5
+    mothion5.nextmothion,6
+
+    mothion6.animation,6,1,1
+    mothion6.morph0,param,16,30
+    mothion6.morph0,key,0,0.0
+    mothion6.morph0,key,3,1.0
+    mothion6.morph0,key,8,0.0
+    mothion6.lipsync,shape,25,0.4
+    mothion6.lipsync,shape,26,0.6
+    mothion6.lipsync,shape,28,0.3
+
+    mothion7.animation,7,0,0,300
+    mothion7.lipsync,shape,25,0.6
+    mothion7.lipsync,shape,26,0.8
+    mothion7.lipsync,shape,28,0.5
+    mothion7.nextmothion,0
+
+    // Sorprendida
+    mothion8.animation,8,0,0,300
+    mothion8.nextmothion,9
+    mothion8.lipsync,shape,-1
+
+    mothion9.animation,9,1,1
+    mothion9.morph0,param,16,30
+    mothion9.morph0,key,0,0.0
+    mothion9.morph0,key,3,1.0
+    mothion9.morph0,key,5,0.0
+    mothion9.lipsync,shape,25,0.4
+    mothion9.lipsync,shape,26,0.6
+    mothion9.lipsync,shape,28,0.3
+
+    mothion10.animation,10,0,0,300
+    mothion10.lipsync,shape,25,0.6
+    mothion10.lipsync,shape,26,0.8
+    mothion10.lipsync,shape,28,0.5
+    mothion10.nextmothion,0
+
+    // Ansiosa
+    mothion11.animation,11,0,0,300
+    mothion11.lipsync,shape,25,0.15
+    mothion11.lipsync,shape,26,0.15
+    mothion11.nextmothion,12
+
+    mothion12.animation,12,1,1
+    mothion12.morph0,param,16,30
+    mothion12.morph0,key,0,0.0
+    mothion12.morph0,key,3,1.0
+    mothion12.morph0,key,8,0.0
+    mothion12.lipsync,shape,25,0.15
+    mothion12.lipsync,shape,26,0.15
+
+    mothion13.animation,13,0,0,300
+    mothion13.lipsync,shape,25,0.3
+    mothion13.lipsync,shape,26,0.3
+    mothion13.nextmothion,0
+
+    // Deprimida
+    mothion14.animation,14,0,0,300
+    mothion14.lipsync,shape,25,0.4
+    mothion14.lipsync,shape,28,0.3
+    mothion14.nextmothion,15
+
+    mothion15.animation,15,1,1
+    mothion15.morph0,param,16,20
+    mothion15.morph0,key,0,0.0
+    mothion15.morph0,key,3,1.0
+    mothion15.morph0,key,8,0.0
+    mothion15.lipsync,shape,25,0.3
+    mothion15.lipsync,shape,28,0.2
+
+    mothion16.animation,16,0,0,300
+    mothion16.lipsync,shape,25,0.5
+    mothion16.lipsync,shape,26,0.2
+    mothion16.lipsync,shape,28,0.4
+    mothion16.nextmothion,0
+
+    // Sonrisa
+    mothion17.animation,17,0,0,300
+    mothion17.nextmothion,18
+
+    mothion18.animation,18,1,0
+
+    mothion19.animation,19,0,0,300
+    mothion19.nextmothion,0
+
+    // Ojos cerrados
+    mothion20.animation,20,0,0,300
+    mothion20.nextmothion,21
+
+    mothion21.animation,21,1,0
+
+    mothion22.animation,22,0,0,300
+    mothion22.nextmothion,0
+
+    // Enojada
+    mothion23.animation,23,0,0,300
+    mothion23.lipsync,shape,-1
+    mothion23.nextmothion,24
+
+    mothion24.animation,24,1,0
+    mothion24.lipsync,shape,25,0.2
+    mothion24.lipsync,shape,28,0.3
+
+    mothion25.animation,25,0,0,300
+    mothion25.nextmothion,0
+
+    // Sonrisa burlona
+    mothion26.animation,26,0,0,300
+    mothion26.lipsync,shape,25,0.4
+    mothion26.lipsync,shape,28,0.4
+    mothion26.nextmothion,27
+
+    mothion27.animation,27,1,0
+    mothion27.lipsync,shape,25,0.25
+    mothion27.lipsync,shape,28,0.2
+
+    mothion28.animation,28,0,0,300
+    mothion28.lipsync,shape,25,0.4
+    mothion28.lipsync,shape,28,0.4
+    mothion28.nextmothion,0
+
+    // Apartar Mirada
+    mothion29.animation,29,0,0,300
+    mothion29.lipsync,shape,-1
+    mothion29.nextmothion,30
+
+    mothion30.animation,30,1,0
+    mothion30.lipsync,shape,25,0.2
+    mothion30.lipsync,shape,28,0.3
+
+    mothion31.animation,31,0,0,300
+    mothion31.lipsync,shape,25,0.2
+    mothion31.lipsync,shape,28,0.3
+    mothion31.nextmothion,0
+
+    // Cantando
+    mothion32.animation,32,0,0,300
+    mothion32.lipsync,-1
+    mothion32.nextmothion,33
+
+    mothion33.animation,33,1,1
+    mothion33.morph0,param,16,25
+    mothion33.morph0,key,0,0.0
+    mothion33.morph0,key,3,1.0
+    mothion33.morph0,key,8,0.0
+    mothion33.lipsync,-1
+
+    mothion34.animation,34,0,0,300
+    mothion34.lipsync,-1
+    mothion34.nextmothion,0
+
+    // Bostezo
+    mothion35.animation,35,0,0,200
+    mothion35.nextmothion,0
+
+    // Confundida
+    mothion36.animation,36,0,0,300
+    mothion36.lipsync,shape,26,0.25
+    mothion36.lipsync,shape,27,0.2
+    mothion36.nextmothion,37
+
+    mothion37.animation,37,1,1
+    mothion37.morph0,param,16,30
+    mothion37.morph0,key,0,0.0
+    mothion37.morph0,key,3,1.0
+    mothion37.morph0,key,5,0.0
+    mothion37.lipsync,shape,26,0.15
+    mothion37.lipsync,shape,27,0.1
+
+    mothion38.animation,38,0,0,300
+    mothion38.lipsync,shape,26,0.55
+    mothion38.lipsync,shape,27,0.5
+    mothion38.nextmothion,0
+
+    // Reverencia
+    mothion39.animation,39,0,0
+    mothion39.nextmothion,0
+
+    // Arreglar cabello izquierdo
+    mothion40.animation,40,0,0,200
+    mothion40.nextmothion,0
+
+    // Arreglar cabello agitando
+    mothion41.animation,41,0,0,200
+    mothion41.nextmothion,0
+
+    // Balanceo en espera
+    mothion42.animation,42,0,0,200
+    mothion42.nextmothion,0
+
+    // Inicio de invocacion
+    mothion43.animation,43,0,0
+    mothion43.nextmothion,0
+
+    // Configuracion de accesorios
+    accessories.num,2
+    accessories0.shape,0,40
+    accessories1.shape,0,1
+
+    // Configuracion de seguimiento de camara
+    constraint.mmdeyes,13,23,0
+
+    // Configuracion de deteccion de colisiones
+    collision,5,Face
+    collision,22,Face
+    collision,24,Face
+    collision,26,Face
+    collision,27,Face
+    collision,29,Face
+    collision,4,Head
+    collision,11,Head
+    collision,12,Head
+
+    lipsync,shape,28,0.8
+    lipsync,shape,29,0.8
+    lipsync,shape,31,0.8
+
+}
+
+// Miku Verano
+character03
+{
+    // Configuracion basica
+    physics,1,1.0
+    filename,summer/miku.pmd
+    camera,0
+
+    // Animacion Estatica
+    mothion0.animation,0,1,1
+    mothion0.morph0,param,16,15
+    mothion0.morph0,key,0,0.0
+    mothion0.morph0,key,3,1.0
+    mothion0.morph0,key,8,0.0
+
+    // Estiramiento
+    mothion1.animation,1,0,0,200
+    mothion1.nextmothion,0
+
+    // Acariciar
+    mothion2.animation,2,0,0,100
+    mothion2.nextmothion,0
+
+    // Dolor en la cara
+    mothion3.animation,3,0,0,100
+    mothion3.lipsync,shape,-1
+    mothion3.nextmothion,0
+
+    // Adios
+    mothion4.animation,4,0,0,100
+    mothion4.lipsync,shape,-1
+    mothion4.nextmothion,0
+
+    // Avergonzada
+    mothion5.animation,5,0,0,300
+    mothion5.lipsync,shape,25,0.6
+    mothion5.lipsync,shape,26,0.8
+    mothion5.lipsync,shape,28,0.5
+    mothion5.nextmothion,6
+
+    mothion6.animation,6,1,1
+    mothion6.morph0,param,16,30
+    mothion6.morph0,key,0,0.0
+    mothion6.morph0,key,3,1.0
+    mothion6.morph0,key,8,0.0
+    mothion6.lipsync,shape,25,0.4
+    mothion6.lipsync,shape,26,0.6
+    mothion6.lipsync,shape,28,0.3
+
+    mothion7.animation,7,0,0,300
+    mothion7.lipsync,shape,25,0.6
+    mothion7.lipsync,shape,26,0.8
+    mothion7.lipsync,shape,28,0.5
+    mothion7.nextmothion,0
+
+    // Sorprendida
+    mothion8.animation,8,0,0,300
+    mothion8.nextmothion,9
+    mothion8.lipsync,shape,-1
+
+    mothion9.animation,9,1,1
+    mothion9.morph0,param,16,30
+    mothion9.morph0,key,0,0.0
+    mothion9.morph0,key,3,1.0
+    mothion9.morph0,key,5,0.0
+    mothion9.lipsync,shape,25,0.4
+    mothion9.lipsync,shape,26,0.6
+    mothion9.lipsync,shape,28,0.3
+
+    mothion10.animation,10,0,0,300
+    mothion10.lipsync,shape,25,0.6
+    mothion10.lipsync,shape,26,0.8
+    mothion10.lipsync,shape,28,0.5
+    mothion10.nextmothion,0
+
+    // Ansiosa
+    mothion11.animation,11,0,0,300
+    mothion11.lipsync,shape,25,0.15
+    mothion11.lipsync,shape,26,0.15
+    mothion11.nextmothion,12
+
+    mothion12.animation,12,1,1
+    mothion12.morph0,param,16,30
+    mothion12.morph0,key,0,0.0
+    mothion12.morph0,key,3,1.0
+    mothion12.morph0,key,8,0.0
+    mothion12.lipsync,shape,25,0.15
+    mothion12.lipsync,shape,26,0.15
+
+    mothion13.animation,13,0,0,300
+    mothion13.lipsync,shape,25,0.3
+    mothion13.lipsync,shape,26,0.3
+    mothion13.nextmothion,0
+
+    // Deprimida
+    mothion14.animation,14,0,0,300
+    mothion14.lipsync,shape,25,0.4
+    mothion14.lipsync,shape,28,0.3
+    mothion14.nextmothion,15
+
+    mothion15.animation,15,1,1
+    mothion15.morph0,param,16,20
+    mothion15.morph0,key,0,0.0
+    mothion15.morph0,key,3,1.0
+    mothion15.morph0,key,8,0.0
+    mothion15.lipsync,shape,25,0.3
+    mothion15.lipsync,shape,28,0.2
+
+    mothion16.animation,16,0,0,300
+    mothion16.lipsync,shape,25,0.5
+    mothion16.lipsync,shape,26,0.2
+    mothion16.lipsync,shape,28,0.4
+    mothion16.nextmothion,0
+
+    // Sonrisa
+    mothion17.animation,17,0,0,300
+    mothion17.nextmothion,18
+
+    mothion18.animation,18,1,0
+
+    mothion19.animation,19,0,0,300
+    mothion19.nextmothion,0
+
+    // Ojos cerrados
+    mothion20.animation,20,0,0,300
+    mothion20.nextmothion,21
+
+    mothion21.animation,21,1,0
+
+    mothion22.animation,22,0,0,300
+    mothion22.nextmothion,0
+
+    // Enojada
+    mothion23.animation,23,0,0,300
+    mothion23.lipsync,shape,-1
+    mothion23.nextmothion,24
+
+    mothion24.animation,24,1,0
+    mothion24.lipsync,shape,25,0.2
+    mothion24.lipsync,shape,28,0.3
+
+    mothion25.animation,25,0,0,300
+    mothion25.nextmothion,0
+
+    // Sonrisa burlona
+    mothion26.animation,26,0,0,300
+    mothion26.lipsync,shape,25,0.4
+    mothion26.lipsync,shape,28,0.4
+    mothion26.nextmothion,27
+
+    mothion27.animation,27,1,0
+    mothion27.lipsync,shape,25,0.25
+    mothion27.lipsync,shape,28,0.2
+
+    mothion28.animation,28,0,0,300
+    mothion28.lipsync,shape,25,0.4
+    mothion28.lipsync,shape,28,0.4
+    mothion28.nextmothion,0
+
+    // Apartar Mirada
+    mothion29.animation,29,0,0,300
+    mothion29.lipsync,shape,-1
+    mothion29.nextmothion,30
+
+    mothion30.animation,30,1,0
+    mothion30.lipsync,shape,25,0.2
+    mothion30.lipsync,shape,28,0.3
+
+    mothion31.animation,31,0,0,300
+    mothion31.lipsync,shape,25,0.2
+    mothion31.lipsync,shape,28,0.3
+    mothion31.nextmothion,0
+
+    // Cantando
+    mothion32.animation,32,0,0,300
+    mothion32.lipsync,-1
+    mothion32.nextmothion,33
+
+    mothion33.animation,33,1,1
+    mothion33.morph0,param,16,25
+    mothion33.morph0,key,0,0.0
+    mothion33.morph0,key,3,1.0
+    mothion33.morph0,key,8,0.0
+    mothion33.lipsync,-1
+
+    mothion34.animation,34,0,0,300
+    mothion34.lipsync,-1
+    mothion34.nextmothion,0
+
+    // Bostezo
+    mothion35.animation,35,0,0,200
+    mothion35.nextmothion,0
+
+    // Confundida
+    mothion36.animation,36,0,0,300
+    mothion36.lipsync,shape,26,0.25
+    mothion36.lipsync,shape,27,0.2
+    mothion36.nextmothion,37
+
+    mothion37.animation,37,1,1
+    mothion37.morph0,param,16,30
+    mothion37.morph0,key,0,0.0
+    mothion37.morph0,key,3,1.0
+    mothion37.morph0,key,5,0.0
+    mothion37.lipsync,shape,26,0.15
+    mothion37.lipsync,shape,27,0.1
+
+    mothion38.animation,38,0,0,300
+    mothion38.lipsync,shape,26,0.55
+    mothion38.lipsync,shape,27,0.5
+    mothion38.nextmothion,0
+
+    // Reverencia
+    mothion39.animation,39,0,0
+    mothion39.nextmothion,0
+
+    // Arreglar cabello izquierdo
+    mothion40.animation,40,0,0,200
+    mothion40.nextmothion,0
+
+    // Arreglar cabello agitando
+    mothion41.animation,41,0,0,200
+    mothion41.nextmothion,0
+
+    // Balanceo en espera
+    mothion42.animation,42,0,0,200
+    mothion42.nextmothion,0
+
+    // Inicio de invocacion
+    mothion43.animation,43,0,0
+    mothion43.nextmothion,0
+
+    // Configuracion de accesorios
+    accessories.num,2
+    accessories0.shape,0,38
+    accessories1.shape,0,0
+
+    // Configuracion de seguimiento de camara
+    constraint.mmdeyes,13,23,0
+
+    // Configuracion de deteccion de colisiones
+    collision,6,Face
+    collision,22,Face
+    collision,24,Face
+    collision,26,Face
+    collision,27,Face
+    collision,29,Face
+    collision,4,Head
+    collision,11,Head
+    collision,12,Head
+
+    lipsync,shape,26,0.8
+    lipsync,shape,27,0.8
+    lipsync,shape,29,0.8
+
+}
+
+// Rolling miku
+character04
+{
+    // Configuracion basica
+    physics,1,1.0
+    filename,rolling/miku.pmx
+    camera,0
+
+    // Animacion Estatica
+    mothion0.animation,0,1,1
+    mothion0.morph0,param,16,15
+    mothion0.morph0,key,0,0.0
+    mothion0.morph0,key,3,1.0
+    mothion0.morph0,key,8,0.0
+
+    // Estiramiento
+    mothion1.animation,1,0,0,200
+    mothion1.nextmothion,0
+
+    // Acariciar
+    mothion2.animation,2,0,0,100
+    mothion2.nextmothion,0
+
+    // Dolor en la cara
+    mothion3.animation,3,0,0,100
+    mothion3.lipsync,shape,-1
+    mothion3.nextmothion,0
+
+    // Adios
+    mothion4.animation,4,0,0,100
+    mothion4.lipsync,shape,-1
+    mothion4.nextmothion,0
+
+    // Avergonzada
+    mothion5.animation,5,0,0,300
+    mothion5.lipsync,shape,25,0.6
+    mothion5.lipsync,shape,26,0.8
+    mothion5.lipsync,shape,28,0.5
+    mothion5.nextmothion,6
+
+    mothion6.animation,6,1,1
+    mothion6.morph0,param,16,30
+    mothion6.morph0,key,0,0.0
+    mothion6.morph0,key,3,1.0
+    mothion6.morph0,key,8,0.0
+    mothion6.lipsync,shape,25,0.4
+    mothion6.lipsync,shape,26,0.6
+    mothion6.lipsync,shape,28,0.3
+
+    mothion7.animation,7,0,0,300
+    mothion7.lipsync,shape,25,0.6
+    mothion7.lipsync,shape,26,0.8
+    mothion7.lipsync,shape,28,0.5
+    mothion7.nextmothion,0
+
+    // Sorprendida
+    mothion8.animation,8,0,0,300
+    mothion8.nextmothion,9
+    mothion8.lipsync,shape,-1
+
+    mothion9.animation,9,1,1
+    mothion9.morph0,param,16,30
+    mothion9.morph0,key,0,0.0
+    mothion9.morph0,key,3,1.0
+    mothion9.morph0,key,5,0.0
+    mothion9.lipsync,shape,25,0.4
+    mothion9.lipsync,shape,26,0.6
+    mothion9.lipsync,shape,28,0.3
+
+    mothion10.animation,10,0,0,300
+    mothion10.lipsync,shape,25,0.6
+    mothion10.lipsync,shape,26,0.8
+    mothion10.lipsync,shape,28,0.5
+    mothion10.nextmothion,0
+
+    // Ansiosa
+    mothion11.animation,11,0,0,300
+    mothion11.lipsync,shape,25,0.15
+    mothion11.lipsync,shape,26,0.15
+    mothion11.nextmothion,12
+
+    mothion12.animation,12,1,1
+    mothion12.morph0,param,16,30
+    mothion12.morph0,key,0,0.0
+    mothion12.morph0,key,3,1.0
+    mothion12.morph0,key,8,0.0
+    mothion12.lipsync,shape,25,0.15
+    mothion12.lipsync,shape,26,0.15
+
+    mothion13.animation,13,0,0,300
+    mothion13.lipsync,shape,25,0.3
+    mothion13.lipsync,shape,26,0.3
+    mothion13.nextmothion,0
+
+    // Deprimida
+    mothion14.animation,14,0,0,300
+    mothion14.lipsync,shape,25,0.4
+    mothion14.lipsync,shape,28,0.3
+    mothion14.nextmothion,15
+
+    mothion15.animation,15,1,1
+    mothion15.morph0,param,16,20
+    mothion15.morph0,key,0,0.0
+    mothion15.morph0,key,3,1.0
+    mothion15.morph0,key,8,0.0
+    mothion15.lipsync,shape,25,0.3
+    mothion15.lipsync,shape,28,0.2
+
+    mothion16.animation,16,0,0,300
+    mothion16.lipsync,shape,25,0.5
+    mothion16.lipsync,shape,26,0.2
+    mothion16.lipsync,shape,28,0.4
+    mothion16.nextmothion,0
+
+    // Sonrisa
+    mothion17.animation,17,0,0,300
+    mothion17.nextmothion,18
+
+    mothion18.animation,18,1,0
+
+    mothion19.animation,19,0,0,300
+    mothion19.nextmothion,0
+
+    // Ojos cerrados
+    mothion20.animation,20,0,0,300
+    mothion20.nextmothion,21
+
+    mothion21.animation,21,1,0
+
+    mothion22.animation,22,0,0,300
+    mothion22.nextmothion,0
+
+    // Enojada
+    mothion23.animation,23,0,0,300
+    mothion23.lipsync,shape,-1
+    mothion23.nextmothion,24
+
+    mothion24.animation,24,1,0
+    mothion24.lipsync,shape,25,0.2
+    mothion24.lipsync,shape,28,0.3
+
+    mothion25.animation,25,0,0,300
+    mothion25.nextmothion,0
+
+    // Sonrisa burlona
+    mothion26.animation,26,0,0,300
+    mothion26.lipsync,shape,25,0.4
+    mothion26.lipsync,shape,28,0.4
+    mothion26.nextmothion,27
+
+    mothion27.animation,27,1,0
+    mothion27.lipsync,shape,25,0.25
+    mothion27.lipsync,shape,28,0.2
+
+    mothion28.animation,28,0,0,300
+    mothion28.lipsync,shape,25,0.4
+    mothion28.lipsync,shape,28,0.4
+    mothion28.nextmothion,0
+
+    // Apartar Mirada
+    mothion29.animation,29,0,0,300
+    mothion29.lipsync,shape,-1
+    mothion29.nextmothion,30
+
+    mothion30.animation,30,1,0
+    mothion30.lipsync,shape,25,0.2
+    mothion30.lipsync,shape,28,0.3
+
+    mothion31.animation,31,0,0,300
+    mothion31.lipsync,shape,25,0.2
+    mothion31.lipsync,shape,28,0.3
+    mothion31.nextmothion,0
+
+    // Cantando
+    mothion32.animation,32,0,0,300
+    mothion32.lipsync,-1
+    mothion32.nextmothion,33
+
+    mothion33.animation,33,1,1
+    mothion33.morph0,param,16,25
+    mothion33.morph0,key,0,0.0
+    mothion33.morph0,key,3,1.0
+    mothion33.morph0,key,8,0.0
+    mothion33.lipsync,-1
+
+    mothion34.animation,34,0,0,300
+    mothion34.lipsync,-1
+    mothion34.nextmothion,0
+
+    // Bostezo
+    mothion35.animation,35,0,0,200
+    mothion35.nextmothion,0
+
+    // Confundida
+    mothion36.animation,36,0,0,300
+    mothion36.lipsync,shape,26,0.25
+    mothion36.lipsync,shape,27,0.2
+    mothion36.nextmothion,37
+
+    mothion37.animation,37,1,1
+    mothion37.morph0,param,16,30
+    mothion37.morph0,key,0,0.0
+    mothion37.morph0,key,3,1.0
+    mothion37.morph0,key,5,0.0
+    mothion37.lipsync,shape,26,0.15
+    mothion37.lipsync,shape,27,0.1
+
+    mothion38.animation,38,0,0,300
+    mothion38.lipsync,shape,26,0.55
+    mothion38.lipsync,shape,27,0.5
+    mothion38.nextmothion,0
+
+    // Reverencia
+    mothion39.animation,39,0,0
+    mothion39.nextmothion,0
+
+    // Arreglar cabello izquierdo
+    mothion40.animation,40,0,0,200
+    mothion40.nextmothion,0
+
+    // Arreglar cabello agitando
+    mothion41.animation,41,0,0,200
+    mothion41.nextmothion,0
+
+    // Balanceo en espera
+    mothion42.animation,42,0,0,200
+    mothion42.nextmothion,0
+
+    // Inicio de invocacion
+    mothion43.animation,43,0,0
+    mothion43.nextmothion,0
+
+    // Configuracion de accesorios
+    accessories.num,2
+    accessories0.shape,0,37
+    accessories1.shape,0,0
+
+    // Configuracion de seguimiento de camara
+    constraint.mmdeyes,13,23,0
+
+    // Configuracion de deteccion de colisiones
+    collision,11,Face
+    collision,13,Face
+    collision,43,Head
+    collision,4,Face
+    collision,3,Head
+
+    lipsync,shape,26,0.8
+    lipsync,shape,27,0.8
+    lipsync,shape,29,0.8
+
+}
+
+// School Miku
+character05
+{
+    // Configuracion basica
+    physics,1,1.0
+    filename,school/miku.pmx
+    camera,0
+
+    // Animacion Estatica
+    mothion0.animation,0,1,1
+    mothion0.morph0,param,16,15
+    mothion0.morph0,key,0,0.0
+    mothion0.morph0,key,3,1.0
+    mothion0.morph0,key,8,0.0
+
+    // Estiramiento
+    mothion1.animation,1,0,0,200
+    mothion1.nextmothion,0
+
+    // Acariciar
+    mothion2.animation,2,0,0,100
+    mothion2.nextmothion,0
+
+    // Dolor en la cara
+    mothion3.animation,3,0,0,100
+    mothion3.lipsync,shape,-1
+    mothion3.nextmothion,0
+
+    // Adios
+    mothion4.animation,4,0,0,100
+    mothion4.lipsync,shape,-1
+    mothion4.nextmothion,0
+
+    // Avergonzada
+    mothion5.animation,5,0,0,300
+    mothion5.lipsync,shape,25,0.6
+    mothion5.lipsync,shape,26,0.8
+    mothion5.lipsync,shape,28,0.5
+    mothion5.nextmothion,6
+
+    mothion6.animation,6,1,1
+    mothion6.morph0,param,16,30
+    mothion6.morph0,key,0,0.0
+    mothion6.morph0,key,3,1.0
+    mothion6.morph0,key,8,0.0
+    mothion6.lipsync,shape,25,0.4
+    mothion6.lipsync,shape,26,0.6
+    mothion6.lipsync,shape,28,0.3
+
+    mothion7.animation,7,0,0,300
+    mothion7.lipsync,shape,25,0.6
+    mothion7.lipsync,shape,26,0.8
+    mothion7.lipsync,shape,28,0.5
+    mothion7.nextmothion,0
+
+    // Sorprendida
+    mothion8.animation,8,0,0,300
+    mothion8.nextmothion,9
+    mothion8.lipsync,shape,-1
+
+    mothion9.animation,9,1,1
+    mothion9.morph0,param,16,30
+    mothion9.morph0,key,0,0.0
+    mothion9.morph0,key,3,1.0
+    mothion9.morph0,key,5,0.0
+    mothion9.lipsync,shape,25,0.4
+    mothion9.lipsync,shape,26,0.6
+    mothion9.lipsync,shape,28,0.3
+
+    mothion10.animation,10,0,0,300
+    mothion10.lipsync,shape,25,0.6
+    mothion10.lipsync,shape,26,0.8
+    mothion10.lipsync,shape,28,0.5
+    mothion10.nextmothion,0
+
+    // Ansiosa
+    mothion11.animation,11,0,0,300
+    mothion11.lipsync,shape,25,0.15
+    mothion11.lipsync,shape,26,0.15
+    mothion11.nextmothion,12
+
+    mothion12.animation,12,1,1
+    mothion12.morph0,param,16,30
+    mothion12.morph0,key,0,0.0
+    mothion12.morph0,key,3,1.0
+    mothion12.morph0,key,8,0.0
+    mothion12.lipsync,shape,25,0.15
+    mothion12.lipsync,shape,26,0.15
+
+    mothion13.animation,13,0,0,300
+    mothion13.lipsync,shape,25,0.3
+    mothion13.lipsync,shape,26,0.3
+    mothion13.nextmothion,0
+
+    // Deprimida
+    mothion14.animation,14,0,0,300
+    mothion14.lipsync,shape,25,0.4
+    mothion14.lipsync,shape,28,0.3
+    mothion14.nextmothion,15
+
+    mothion15.animation,15,1,1
+    mothion15.morph0,param,16,20
+    mothion15.morph0,key,0,0.0
+    mothion15.morph0,key,3,1.0
+    mothion15.morph0,key,8,0.0
+    mothion15.lipsync,shape,25,0.3
+    mothion15.lipsync,shape,28,0.2
+
+    mothion16.animation,16,0,0,300
+    mothion16.lipsync,shape,25,0.5
+    mothion16.lipsync,shape,26,0.2
+    mothion16.lipsync,shape,28,0.4
+    mothion16.nextmothion,0
+
+    // Sonrisa
+    mothion17.animation,17,0,0,300
+    mothion17.nextmothion,18
+
+    mothion18.animation,18,1,0
+
+    mothion19.animation,19,0,0,300
+    mothion19.nextmothion,0
+
+    // Ojos cerrados
+    mothion20.animation,20,0,0,300
+    mothion20.nextmothion,21
+
+    mothion21.animation,21,1,0
+
+    mothion22.animation,22,0,0,300
+    mothion22.nextmothion,0
+
+    // Enojada
+    mothion23.animation,23,0,0,300
+    mothion23.lipsync,shape,-1
+    mothion23.nextmothion,24
+
+    mothion24.animation,24,1,0
+    mothion24.lipsync,shape,25,0.2
+    mothion24.lipsync,shape,28,0.3
+
+    mothion25.animation,25,0,0,300
+    mothion25.nextmothion,0
+
+    // Sonrisa burlona
+    mothion26.animation,26,0,0,300
+    mothion26.lipsync,shape,25,0.4
+    mothion26.lipsync,shape,28,0.4
+    mothion26.nextmothion,27
+
+    mothion27.animation,27,1,0
+    mothion27.lipsync,shape,25,0.25
+    mothion27.lipsync,shape,28,0.2
+
+    mothion28.animation,28,0,0,300
+    mothion28.lipsync,shape,25,0.4
+    mothion28.lipsync,shape,28,0.4
+    mothion28.nextmothion,0
+
+    // Apartar Mirada
+    mothion29.animation,29,0,0,300
+    mothion29.lipsync,shape,-1
+    mothion29.nextmothion,30
+
+    mothion30.animation,30,1,0
+    mothion30.lipsync,shape,25,0.2
+    mothion30.lipsync,shape,28,0.3
+
+    mothion31.animation,31,0,0,300
+    mothion31.lipsync,shape,25,0.2
+    mothion31.lipsync,shape,28,0.3
+    mothion31.nextmothion,0
+
+    // Cantando
+    mothion32.animation,32,0,0,300
+    mothion32.lipsync,-1
+    mothion32.nextmothion,33
+
+    mothion33.animation,33,1,1
+    mothion33.morph0,param,16,25
+    mothion33.morph0,key,0,0.0
+    mothion33.morph0,key,3,1.0
+    mothion33.morph0,key,8,0.0
+    mothion33.lipsync,-1
+
+    mothion34.animation,34,0,0,300
+    mothion34.lipsync,-1
+    mothion34.nextmothion,0
+
+    // Bostezo
+    mothion35.animation,35,0,0,200
+    mothion35.nextmothion,0
+
+    // Confundida
+    mothion36.animation,36,0,0,300
+    mothion36.lipsync,shape,26,0.25
+    mothion36.lipsync,shape,27,0.2
+    mothion36.nextmothion,37
+
+    mothion37.animation,37,1,1
+    mothion37.morph0,param,16,30
+    mothion37.morph0,key,0,0.0
+    mothion37.morph0,key,3,1.0
+    mothion37.morph0,key,5,0.0
+    mothion37.lipsync,shape,26,0.15
+    mothion37.lipsync,shape,27,0.1
+
+    mothion38.animation,38,0,0,300
+    mothion38.lipsync,shape,26,0.55
+    mothion38.lipsync,shape,27,0.5
+    mothion38.nextmothion,0
+
+    // Reverencia
+    mothion39.animation,39,0,0
+    mothion39.nextmothion,0
+
+    // Arreglar cabello izquierdo
+    mothion40.animation,40,0,0,200
+    mothion40.nextmothion,0
+
+    // Arreglar cabello agitando
+    mothion41.animation,41,0,0,200
+    mothion41.nextmothion,0
+
+    // Balanceo en espera
+    mothion42.animation,42,0,0,200
+    mothion42.nextmothion,0
+
+    // Inicio de invocacion
+    mothion43.animation,43,0,0
+    mothion43.nextmothion,0
+
+    // Configuracion de accesorios
+    accessories.num,2
+    accessories0.shape,0,37
+    accessories1.shape,0,0
+
+    // Configuracion de seguimiento de camara
+    constraint.mmdeyes,13,23,0
+
+    // Configuracion de deteccion de colisiones
+    collision,11,Face
+    collision,13,Face
+    collision,43,Head
+    collision,4,Face
+    collision,3,Head
+
+    lipsync,shape,26,0.8
+    lipsync,shape,27,0.8
+    lipsync,shape,29,0.8
+
+}

@@ -1,0 +1,16 @@
+charset,Shift_JIS
+version,1
+
+group,É~ÉN
+{
+	scope,0
+
+	0,ëf
+}
+
+group,
+{
+	scope.1
+
+	10,ëf
+}

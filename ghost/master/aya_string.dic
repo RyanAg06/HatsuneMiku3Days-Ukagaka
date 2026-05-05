@@ -1,0 +1,149 @@
+///////// 文　ゴーストテンプレート
+///////// 文字列リソース辞書
+///////// written by umeici.
+
+//**** 文字列リソース *******************************************************************
+
+//---- ユーザー名 -----------------------------------------------------------------------
+On_username
+{
+	username
+}
+
+//---- ネットワーク更新の基準位置となるURL ----------------------------------------------
+On_homeurl
+{
+	// "http://www.mydimension.jp/ukagaka/update/miku3days/"
+	"https://www.mystuff-ag.vercel.app"
+}
+
+//---- ポータルサイトのボタンキャプション -----------------------------------------------
+On_portalrootbutton.caption
+{
+	"Web"
+}
+
+//---- Webサイトのリスト -----------------------------------------------------------
+On_sakura.portalsites
+{
+	"/
+	Google%CHR(1)http://www.google.co.jp/%CHR(2)/
+	Google辞書%CHR(1)http://dictionary.goo.ne.jp/%CHR(2)/
+	エキサイト 翻訳%CHR(1)http://www.excite.co.jp/world/english/%CHR(2)/
+	-%CHR(1)%CHR(2)/
+	音泉%CHR(1)http://www.onsen.ag/%CHR(2)/
+	ニコニコ動画%CHR(1)http://www.nicovideo.jp/%CHR(2)/
+	YouTube%CHR(1)http://jp.youtube.com/%CHR(2)/
+	"
+}
+
+//---- 本体側おすすめサイトのボタンキャプション -----------------------------------------
+On_recommendrootbutton.caption
+{
+	"伺か"
+}
+
+//---- 本体側おすすめサイトのリスト -----------------------------------------------------
+On_sakura.recommendsites
+{
+	"/
+	ばぐとら研究所%CHR(1)http://ssp.shillest.net/%CHR(2)/
+	CROW･SSPリファレンス%CHR(1)http://crow.aqrs.jp/reference/all/index.html%CHR(2)/
+	Disc-2%CHR(1)http://disc2.s56.xrea.com/%CHR(2)/
+	UKADOC Project%CHR(1)http://ssp.shillest.net/ukadoc/manual/index.html%CHR(2)/	
+	非公式シェル仕様書%CHR(1)http://www2.wbs.ne.jp/~dskoba/database/shell.html%CHR(2)/
+	文Wiki「文屋」%CHR(1)http://emily.shillest.net/ayaya/?FrontPage%CHR(2)/
+	-%CHR(1)%CHR(2)/
+	My Dimension%CHR(1)http://www.mydimension.jp/%CHR(2)/
+	"
+}
+
+//---- kero側おすすめサイトのボタンキャプション -----------------------------------------
+On_kero.recommendbuttoncaption
+{
+}
+
+//---- kero側おすすめサイトのリスト -----------------------------------------------------
+On_kero.recommendsites
+{
+}
+
+//---- ネットワーク更新ボタンのキャプション ---------------------------------------------
+On_updatebutton.caption
+{
+	"アップデート"
+}
+
+//---- readmeボタンのキャプション -------------------------------------------------------
+On_readmebutton.caption
+{
+	"read me..."
+}
+
+//---- 消滅指示ボタンのキャプション -----------------------------------------------------
+On_vanishbutton.caption
+{
+	"アンインストール"
+}
+
+//---- 消滅指示ボタン表示切り替え -------------------------------------------------------
+On_vanishbutton.visible
+{
+	//---- "0"で非表示、それ以外で表示
+	"1"
+}
+
+//---- 起動中の他のゴースト名取得 -------------------------------------------------------
+On_otherghostname
+{
+	// 現在起動中のゴーストのリストを作成する
+	ghostexlist = ""
+	_i = 0
+	while _i >= 0 {
+		_ghostname = EVAL("reference%_i")
+		if _ghostname != "" {
+			if _i > 0; ghostexlist += ","
+			ghostexlist += _ghostname[0]
+			_i++
+		}
+		else; _i = -1
+	}
+	ghostexcount = ARRAYSIZE(ghostexlist)
+}
+
+//---- SHIORI 関連情報 ------------------------------------------------------------------
+On_version
+{
+	GETSETTING(AYAINFO_VERSION)
+}
+
+On_craftman
+{
+	"umeici"
+}
+
+On_craftmanw
+{
+	"梅市"
+}
+
+On_name
+{
+	"AYA"
+}
+
+//---- Owned SSTP 用 uniqueid 取得 ------------------------------------------------------
+On_uniqueid
+{
+	uniqueid = reference0
+}
+
+//---- hwnd 取得 ------------------------------------------------------------------------
+On_hwnd
+{
+	sakurahwnd    = reference0[0]
+	kerohwnd      = reference0[1]
+	sakurablnhwnd = reference1[0]
+	keroblnhwnd   = reference1[1]
+}
+

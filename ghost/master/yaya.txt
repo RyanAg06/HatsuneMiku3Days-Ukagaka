@@ -1,0 +1,25 @@
+///////// Texto de plantilla Ghost
+///////// yaya.txt (Archivo de configuracion)
+///////// original written by umeici.
+///////// change by ukiya.
+
+//---- Diccionario del sistema ---------------------------------------------------------------------
+include, system_config.txt		// YAYA: Diccionario de configuracion. Debe especificarse primero.
+
+dic, aya_systemex.dic			// Procesamiento Interno
+dic, aya_string.dic			    // Diccionario de recursos de cadena
+dic, aya_aitalk.dic			    // Diccionario de conversaciones aleatorias
+dic, aya_bootend.dic			// Diccionario de jerga de arranque/apagado/conmutacion
+dic, aya_communicate.dic		// Diccionario de comunicacion
+dic, aya_mouse.dic			    // Diccionario relacionado con la entrada del raton
+dic, aya_menu.dic			    // Diccionario de procesamiento de menos
+dic, aya_aprication.dic			// Aplicacion de uso general / Deriva / Diccionario de setas
+dic, aya_etc.dic			    // Diccionarios de eventos diversos
+dic, aya_music.dic			    // Diccionario compatible con WINAMP
+
+//------------------------------------------------------------------------------
+// Cifrar archivos de guardado
+// Al activar esta opcion, se cifraran tus archivos de guardado.
+// [Precaucion] Una vez activada, aunque la desactives, los archivos permaneceran cifrados hasta que los elimines.
+//------------------------------------------------------------------------------
+// save.encode,on

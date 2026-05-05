@@ -1,0 +1,228 @@
+
+///////////////////////
+// 		Evento OnAiTalk
+///////////////////////
+
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnAITalk
+OnAiTalk
+{
+	if RAND(100) < communicateratio
+	{
+		// Hablar con otro fantasma con una probabilidad de communicateratio %
+		StartCommunicate
+	}
+	else
+	{
+		if mikireflag == 0
+		{
+			if CHAIN.IDName == ""
+			{
+				RandomTalk0
+			}
+			else
+			{
+				ChainTalk
+			}
+		}
+		else
+		{
+			// Durante el corte realizar dialogo de corte
+			MikireTalk
+		}
+	}
+}
+
+
+//////////////////////////
+//	   Animacion aleatoria
+//////////////////////////
+
+
+RandomTalk0
+{
+	// Obtener animacion actual
+	_nowSuf = mikuMothion
+
+	// Verificar si no esta haciendo una animacion
+	if _nowSuf == 0
+	{
+
+		// Generar numero aleatorio
+		_rand = 0
+		if aitalkthrough == 0
+		{
+			_rand = RAND( 100 )
+		}
+		else
+		{
+			_rand = RAND( 80 )
+			aitalkthrough = 0
+		}
+
+
+		// Reproducir animacion dependiendo del numero aleatorio
+
+		// 0 - 29
+		if _rand < 30
+		{
+
+			// Numero Par: Arreglar cabello izquierdo
+			if _rand % 2 == 0
+			{
+				Y.CS(40)
+				"\0\s[40]\e"
+			}
+
+			// Numero Impar: Arreglar cabello agitando
+			else
+			{
+				Y.CS(41)
+				"\0\s[41]\e"
+			}
+		}
+
+		// 30 - 79
+		// else
+		elseif _rand >= 30 && _rand < 80
+		{
+
+			// Obtener momento del dia
+			_timeslot = GetTimeSlot
+
+			// Bostezar si es de madrugada (11pm - 6am)
+			if _rand > 60 && _timeslot == "Madrugada"
+			{
+				Y.CS(35)
+				"\0\s[35]\e"
+			}
+
+			// Estiramiento si es de ma?ana (7am - 11am)
+			elseif _rand > 60 && _timeslot == "Manana"
+			{
+				Y.CS(1)
+				"\0\s[1]\e"
+			}
+
+			// resto del Dia
+			else
+			{
+				// Balancear de lado a lado
+				Y.CS(42)
+				"\0\s[42]\e"
+			}
+		}
+		else
+		{
+			aitalkthrough = 1
+		}
+	}
+	SHIORI3FW.ResetAiTalkInterval()
+}
+
+
+
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnSecondChange
+OnSecondChange
+{
+	// Se ejecuta cada segundo. No realizar procesamiento pesado aqui
+	// En esta plantilla solo se realiza el procesamiento de corte
+
+	if mikireflag == 1 && reference1 == 0
+	{
+		// Fin del corte
+		EndMikireTalk
+	}
+	if timerFlag == 2
+	{
+		OnTimerCounter
+	}
+	mikireflag = reference1
+}
+
+//////////////////////////////////////////
+//     Avisar al usuario si ya paso 1 hora
+//////////////////////////////////////////
+
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnMinuteChange
+OnMinuteChange
+{
+
+	// Verificar los minutos si es 0 entonces cambio de hora. En otros casos realizar superposicion
+	if minute == 0
+	{
+		// Aviso de Hora
+		"\0\![raise,On_Lip]Son las %hour12.\w9\![raise,On_Lip]"
+
+		// Mensaje adicional en horas especificas
+		--
+		if hour == 8
+		{
+			"\n\n\![raise,On_Lip]Buenos dias! no olvides tu desayuno antes de iniciar tu dia\w9\![raise,On_Lip]"
+		}
+		elseif hour == 12
+		{
+			"\n\n\![raise,On_Lip]Es hora de almorzar\![raise,On_Lip]\w5\![raise,On_Lip] aunque estas ocupado por favor come algo.\w9\![raise,On_Lip]"
+		}
+		elseif hour == 15
+		{
+			"\n\n\![raise,On_Lip]Es hora de la merienda.\w9\![raise,On_Lip]"
+		}
+		elseif hour == 18
+		{
+			"\n\n\![raise,On_Lip]Ya te tomaste tu merecido descanso? Vamos que tu puedes!\w9\![raise,On_Lip]"
+		}
+		elseif hour == 21
+		{
+			"\n\n\![raise,On_Lip]Trabajando tan tarde? No te olvides de descansar!\w9\![raise,On_Lip]"
+		}
+		--
+
+		// Fin
+		"\e"
+	}
+
+	// Minutos != 0, y si esta cortado realizar dialogo de corte
+	elseif mikireflag == 1
+	{
+		MikireTalk
+	}
+	elseif reference2 == 1 
+	{
+	}
+}
+
+//////////
+//	 Corte
+//////////
+
+// Durante el corte 
+MikireTalk
+{
+}
+
+// Fin del corte
+EndMikireTalk
+{
+}
+
+// El primer diialogo aleatorio despues del corte sera sobre el corte. Esto se implementa en cadena 
+mikirego
+{{CHAIN
+}}CHAIN
+
+////////////////////////////////////////////////
+// 		Ejecutar tras pasar 30s del ultimo globo
+////////////////////////////////////////////////
+
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnSurfaceRestore
+OnSurfaceRestore
+{
+	if danceflag != 1
+	{
+		Y.CS(0)
+		if mikuSurface != 0
+		{
+			"\0\s[0]\e"
+		}
+	}
+}
