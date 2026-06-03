@@ -54,14 +54,15 @@ DispMenu
 // MENU PRINCIPAL
 ToolTip_CANCEL {"Nada, olvidalo..."}
 ToolTip_EXIT {"Salir del menu"}
+OnChoiceSelect_OpenMainMenu {OpenMainMenu}
 OpenMainMenu
 {
     menucount = 0
 	"\0\s[0]\![raise,On_CS,0]\f[color,#275a58]"
 	--
-	"\![raise,On_Lip]Hola %username_san, que necesitas?\![raise,On_Lip]"
-	"\![raise,On_Lip]%username_san, que sucede?\![raise,On_Lip]"
-	"\![raise,On_Lip]Si? %username_san\![raise,On_Lip]"
+	"\![raise,On_Lip]Hola %username_san, que necesitas?\![raise,On_Lip]\n"
+	"\![raise,On_Lip]%username_san, que sucede?\![raise,On_Lip]\n"
+	"\![raise,On_Lip]Si? %username_san\![raise,On_Lip]\n"
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Interactuar')),OpenInteractMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Armario')),OpenClosetMenu]/
@@ -73,8 +74,9 @@ OpenMainMenu
 	{
 		"%(DispMenu)\![*]\q[%(MenuItemHalf('Menu Debug')),OpenDebugMenu]"
 	}
+	menucount = 0
 	--
-	"%(DispMenu)\![*]\q[%(MenuItemHalf('Salir')),EXIT]\e"
+	"\n\n\n%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
 OnChoiceSelect_CANCEL
 {
@@ -85,6 +87,64 @@ OnChoiceSelect_EXIT
 {
 	Y.CS(20)
 	"\0\s[20]\e"
+}
+
+
+
+
+// https://ssp.shillest.net/ukadoc/manual/list_shiori_event.html#OnUserInput
+OnUserInput
+{
+
+	// Cambiar nombre del Usuario
+	if input_mode == "name"
+	{
+		username = reference0
+		"\0Hola %username, encantada!\e"
+	}
+
+
+	// Activar Modo Debug
+	elseif input_mode == "debug"
+	{
+
+		_input = reference0
+		if _input == "YES" || _input == "yes" || _input == "Yes" || _input == "y"
+		{
+			debugmenu = 1
+			FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "debuginfo", "change" )
+			"\0\![raise,On_CS,20]\![raise,On_Lip]Asi que quieres ver como funciono? \w3. \w3. \w3. \![raise,On_CS,0]correcto \![raise,On_Lip]\e"
+		}
+		else
+		{
+			Y.CS(36)
+			"\0\s[36]\![raise,On_Lip]Creo no te entendi bien \![raise,On_Lip]\e"
+		}
+	}
+
+
+	// Resetear Miku
+	elseif input_mode == "resetmiku"
+	{
+		_input = reference0
+		if _input == "YES" || _input == "yes" || _input == "Yes"
+		{  
+			FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "allreset")
+			OnFirstBoot
+			"\0\cEliminando datos por favor espere \w3. \w3. \w3.\e"
+		}
+		else
+		{
+			"\0\![raise,On_Lip]Creo no te entendi bien \![raise,On_Lip]\e"
+		}
+	}
+
+
+	// https://ssp.shillest.net/ukadoc/manual/list_sakura_script.html#_!_sound,option_
+	elseif input_mode == "changevolume"
+	{
+		"\0\![sound,option,sound/%(song),--volume=%reference1]\e"
+	}
 }
 
 

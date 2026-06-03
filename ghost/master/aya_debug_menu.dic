@@ -13,7 +13,11 @@ OnChoiceSelect_OpenDebugMenu
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Probar Animaciones')),OpenMotionTester]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Gestionar Logros')),OpenAchievementsDebugMenu]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Gestionar Variables')),OpenVariablesMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Gestionar Variables')),OpenVariablesMenu]\n\n\n\n"
+	--
+	menucount = 0
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenMainMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
 OnChoiceSelect_OpenMotionTester
@@ -56,8 +60,10 @@ OnChoiceSelect_OpenMotionTester
 		%(DispMenu)\![*]\q[%(MenuItemHalf('Nico Nico Nii')),PLAYMOTHION(56)]/
 		%(DispMenu)\![*]\q[%(MenuItemHalf('Triple Baka')),PLAYMOTHION(57)]"
 	}
+	menucount = 0
 	--
-	"\e"
+	"\n%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenDebugMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
 OnChoiceSelect_PLAYMOTHION
 {

@@ -42,7 +42,8 @@ OnChoiceSelect_OpenOptionsMenu
 	"%(DispMenu)\![*]\q[%(MenuItemHalf(_topmost_text)),CHANGETOPMOST]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar Nombre')),CHANGENAME]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Frecuencia de Habla')),OpenTalkIntervalMenu]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Control de Camara')),CHANGECAMERA]"
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Control de Camara')),CHANGECAMERA]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Restablecer Camara')),RESETCAMERA]"
 	--
 	if cameraflag == 1
 	{
@@ -51,7 +52,11 @@ OnChoiceSelect_OpenOptionsMenu
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar tamano de Miku')),OpenSizeMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf(_debug_text)),CHANGEDEBUG]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Reestablecer Miku')),RESETMIKU]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Restablecer Miku')),RESETMIKU]\n\n"
+	--
+	menucount = 0
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenMainMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
 OnChoiceSelect_CHANGENAME
@@ -103,6 +108,10 @@ OnChoiceSelect_CHANGETOPMOST
 		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "topmost", "false" )
 		"\0\![raise,On_Lip]Esta bien, me ocultare para no distraerte \![raise,On_Lip].\e"
 	}
+}
+OnChoiceSelect_RESETCAMERA
+{
+	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "camera", "set", "num", 0, 500 )
 }
 OnChoiceSelect_CHANGECAMERA
 {
@@ -181,42 +190,4 @@ OnChoiceSelect_RESETMIKU
 {
 	input_mode = "resetmiku"
 	"\0Estas seguro que quieres borrar todos los datos? \nEscribe YES para confirmar o presiona X para cancelar \![open,inputbox,OnUserInput]\e"
-}
-OnUserInput
-{
-	if input_mode == "name"
-	{
-		username = reference0
-		"\0Hola %username, encantada!\e"
-	}
-	elseif input_mode == "debug"
-	{
-
-		_input = reference0
-		if _input == "YES" || _input == "yes" || _input == "Yes"
-		{
-			debugmenu = 1
-			FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "debuginfo", "change" )
-			"\0\![raise,On_CS,20]\![raise,On_Lip]Asi que quieres ver como funciono? \w3. \w3. \w3. \![raise,On_CS,0]correcto \![raise,On_Lip]\e"
-		}
-		else
-		{
-			Y.CS(36)
-			"\0\s[36]\![raise,On_Lip]Creo no te entendi bien \![raise,On_Lip]\e"
-		}
-	}
-	elseif input_mode == "resetmiku"
-	{
-		_input = reference0
-		if _input == "YES" || _input == "yes" || _input == "Yes"
-		{  
-			FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "allreset")
-			OnFirstBoot
-			"\0\cEliminando datos por favor espere \w3. \w3. \w3.\e"
-		}
-		else
-		{
-			"\0\![raise,On_Lip]Creo no te entendi bien \![raise,On_Lip]\e"
-		}
-	}
 }

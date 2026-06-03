@@ -95,17 +95,16 @@ RandomTalk0
 				"\0\s[35]\e"
 			}
 
-			// Estiramiento si es de ma?ana (7am - 11am)
+			// Estiramiento si es de manana (7am - 11am)
 			elseif _rand > 60 && _timeslot == "Manana"
 			{
 				Y.CS(1)
 				"\0\s[1]\e"
 			}
 
-			// resto del Dia
+			// Balancear de lado a lado (Resto del Dia)
 			else
 			{
-				// Balancear de lado a lado
 				Y.CS(42)
 				"\0\s[42]\e"
 			}

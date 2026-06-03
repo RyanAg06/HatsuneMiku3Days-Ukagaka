@@ -6,22 +6,15 @@ ToolTip_OpenClosetMenu {"Cambiar apariencia de Miku"}
 OnChoiceSelect_OpenClosetMenu
 {
 	menucount = 0
-
-	// Cambio de mensaje para cambio de lentes
-	_megane_text = ""
-	if meganeflag
-	{
-		_megane_text = "Quitar Lentes"
-	}
-	else
-	{
-		_megane_text = "Colocar Lentes"
-	}
 	--
 	"\0\![raise,On_Lip]Bienvenido a mi armario \![raise,On_Lip]\n"
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar de ropa')),OpenClothMenu]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf(_megane_text)),CHANGE_ACCESORY]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Lentes')),CHANGE_ACCESORY]\n\n\n\n\n"
+	--
+	menucount = 0
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenMainMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
 
@@ -37,7 +30,12 @@ OnChoiceSelect_OpenClothMenu
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Winter Miku')),CLOTH(02)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Summer Miku')),CLOTH(03)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Rolling Miku')),CLOTH(04)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('School Miku')),CLOTH(05)]\e"
+	%(DispMenu)\![*]\q[%(MenuItemHalf('School Miku')),CLOTH(05)]\n\n"
+	--
+	menucount = 0
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenClosetMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
 OnChoiceSelect_CLOTH
 {
@@ -71,14 +69,44 @@ OnChoiceSelect_CLOTH
 }
 OnChoiceSelect_CHANGE_ACCESORY
 {
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Que hago con las gafas? \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Poner gafas')),GLASSESON]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Quitar gafas')),GLASSESOFF]\n\n\n\n\n"
+	--
+	menucount = 0
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenClosetMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
+}
+OnChoiceSelect_GLASSESON
+{
 	if meganeflag == 0
 	{
-		"\![raise,On_AC,0,1]\e"
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "acce", "set", 0, 1 )
+		"\0\s[0]Click!\e"
+		"\0\s[0]Transformacion!\e"
 		meganeflag = 1
 	}
 	else
 	{
-		"\![raise,On_AC,0,0]\e"
+		"\0\s[0]\![raise,On_Lip]Umm\![raise,On_Lip]\w1・\w1・\w1・\w9\w6\![raise,On_Lip]Gafas gafas\![raise,On_Lip]\w3・\w3・\w3・\w3。\w9\n/
+		\s[14]\![raise,On_CS,14]\![raise,On_Lip]Lo siento \![raise,On_Lip]\w4\![raise,On_Lip]no encuentro las gafas\![raise,On_Lip]\w3・\w3・\w3・\w3。\e"
+	}
+}
+OnChoiceSelect_GLASSESOFF
+{
+	if meganeflag == 1
+	{
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "acce", "set", 0, 0 )
+		"\0\s[0]Phew...\e"
 		meganeflag = 0
+	}
+	else
+	{
+		Y.CS(26)
+		"\0\s[26]\![raise,On_Lip]M-%username...\![raise,On_Lip]\w9\w3\n\![raise,On_Lip]Quizas necesite unas gafas nuevas?\![raise,On_Lip]\e"
 	}
 }

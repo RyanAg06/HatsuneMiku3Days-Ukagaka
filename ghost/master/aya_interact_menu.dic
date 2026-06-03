@@ -30,7 +30,11 @@ OnChoiceSelect_OpenInteractMenu
 		"%(DispMenu)\![*]\q[%(MenuItemHalf('Bailar')),OpenDanceMenu]"
 	}
 	--
-	"%(DispMenu)\![*]\q[%(MenuItemHalf('Observar')),WATCH]/
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Observar')),WATCH]\n\n\n"
+	--
+	menucount = 0
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenMainMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
 OnChoiceSelect_TALK
@@ -76,7 +80,12 @@ OnChoiceSelect_OpenTouchMenu
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Cabeza')),TOUCHHEAD]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Busto')),TOUCHBUST]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Mano')),TOUCHHAND]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Pierna')),TOUCHLEG]\e"
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Pierna')),TOUCHLEG]\n\n\n"
+	--
+	menucount = 0
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenInteractMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
 OnChoiceSelect_TOUCHHAIR
 {
@@ -267,7 +276,11 @@ OnChoiceSelect_OpenGamesMenu
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Adivina el Numero')),OpenGame0]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Piedra Papel Tijera')),OpenGame1]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Tirar Moneda')),OpenGame2]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('El Ahorcado')),OpenGame3]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('El Ahorcado')),OpenGame3]\n\n\n\n"
+	--
+	menucount = 0
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenInteractMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
 OnChoiceSelect_OpenDanceMenu
@@ -276,8 +289,7 @@ OnChoiceSelect_OpenDanceMenu
 	--
 	"\0\![raise,On_Lip]Menu de Baile \![raise,On_Lip]\n"
 	--
-	"%(DispMenu)\![*]\q[%(MenuItemHalf('Dejar que Miku decida...')),DANCE(99)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Levan Polkka')),DANCE(50)]/
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Levan Polkka')),DANCE(50)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('My Time')),DANCE(51)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Gwiyomi Dance')),DANCE(52)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Gangnam Style')),DANCE(53)]/
@@ -286,6 +298,11 @@ OnChoiceSelect_OpenDanceMenu
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nico Nico Nii')),DANCE(56)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Triple Baka')),DANCE(57)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Dance of Corpse')),DANCE(58)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Freely Tomorrow')),DANCE(59)]\n"
+	--
+	menucount = 0
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenInteractMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
 OnChoiceSelect_DANCE
@@ -293,16 +310,15 @@ OnChoiceSelect_DANCE
 	_option = TOINT(SUBSTR("%reference0",6,7))
 	danceflag = 1
 
-	// Elegir cancion aleatoria
-	if _option == 99
-	{
-		_option = 50 + RAND(8)
-	}
-
 	// Reproducir animacion y musica 
 	Y.CS(_option)
-	_song = "song" + _option + ".mp3"
-	"\0\![sound,play,sound/%(_song),--sound-only=true,--window=false]\s[%_option]\e"
+	song = "song" + _option + ".mp3"
+	"\0\![sound,play,sound/%(song),--sound-only=true,--window=false]\s[%_option]\e"
+}
+OnChoiceSelect_CHANGEVOLUME
+{
+	input_mode = "changevolume"
+	"\0\![open,sliderinput,ID,-1,50,0,100]\e"
 }
 OnChoiceSelect_STOPDANCE
 {

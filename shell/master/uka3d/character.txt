@@ -272,6 +272,10 @@ character00
     mothion58.animation,53,0,0,1000
     mothion58.nextmothion,99
 
+    // Freely Tomorrow
+    mothion59.animation,54,0,0,1000
+    mothion59.nextmothion,99
+
     // Configuracion de accesorios
     accessories.num,2
     accessories0.shape,0,37

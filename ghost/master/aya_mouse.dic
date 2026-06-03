@@ -84,7 +84,8 @@ OnMouseDoubleClick
 				--
 				"\0Menu de Baile\n"
 				--
-				"%(DispMenu)\![*]\q[%(MenuItemHalf('Detener Baile')),STOPDANCE]/
+				"%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar Sonido')),CHANGEVOLUME]/
+				%(DispMenu)\![*]\q[%(MenuItemHalf('Detener Baile')),STOPDANCE]/
 				%(DispMenu)\![*]\q[%(MenuItemHalf('Continuar')),UWU]\e"
 			}
 		}

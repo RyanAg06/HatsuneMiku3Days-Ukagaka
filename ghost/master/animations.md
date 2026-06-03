@@ -41,4 +41,5 @@ si deseas sustitutir alguna, procura NO borrar/sustituir las animaciones base ya
 - 56: Nico Nico Nii
 - 57: Triple Baka
 - 58: Dance of Corpse
+- 59: Freely Tomorrow
 - 99: Estatica con algo de delay para suavizar cambio
