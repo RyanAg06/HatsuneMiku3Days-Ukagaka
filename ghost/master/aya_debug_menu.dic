@@ -1,0 +1,67 @@
+
+
+// DEBUG
+ToolTip_DEBUGINFO {"Mostrar info debug"}
+ToolTip_OpenMotionTester {"Prueba todas las animaciones disponibles"}
+ToolTip_OpenAchievementsDebugMenu {"Activa o desactiva los logros"}
+ToolTip_OpenVariablesMenu {"Cambia todas las variables del sistema"}
+OnChoiceSelect_OpenDebugMenu
+{
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Menu Debug \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Probar Animaciones')),OpenMotionTester]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Gestionar Logros')),OpenAchievementsDebugMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Gestionar Variables')),OpenVariablesMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
+}
+OnChoiceSelect_OpenMotionTester
+{
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Prueba de Animaciones \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Estatica')),PLAYMOTHION(00)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Estiramiento')),PLAYMOTHION(01)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Acariciar')),PLAYMOTHION(02)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Golpear Cabeza')),PLAYMOTHION(03)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Adios')),PLAYMOTHION(04)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Avergonzada')),PLAYMOTHION(05)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Sorprendida')),PLAYMOTHION(08)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Ansiosa')),PLAYMOTHION(11)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Deprimida')),PLAYMOTHION(14)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Sonrisa')),PLAYMOTHION(17)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Ojos Cerrados')),PLAYMOTHION(20)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Enojada')),PLAYMOTHION(23)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Sonrisa Burlona')),PLAYMOTHION(26)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Apartar Mirada')),PLAYMOTHION(29)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Cantando')),PLAYMOTHION(32)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Bostezar')),PLAYMOTHION(35)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Confundida')),PLAYMOTHION(36)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Reverencia')),PLAYMOTHION(39)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Arreglar Cabello')),PLAYMOTHION(40)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Agitar Cabello')),PLAYMOTHION(41)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Balancear en espera')),PLAYMOTHION(42)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Inicio Invocacion')),PLAYMOTHION(43)]"
+	--
+	if bodycloth == 0
+	{
+		"%(DispMenu)\![*]\q[%(MenuItemHalf('Levan Polkka')),PLAYMOTHION(50)]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('My Time')),PLAYMOTHION(51)]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Gwiyomi')),PLAYMOTHION(52)]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Gangnam Style')),PLAYMOTHION(53)]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Billie Jean')),PLAYMOTHION(54)]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Say So')),PLAYMOTHION(55)]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Nico Nico Nii')),PLAYMOTHION(56)]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Triple Baka')),PLAYMOTHION(57)]"
+	}
+	--
+	"\e"
+}
+OnChoiceSelect_PLAYMOTHION
+{
+	_mothion = TOINT(SUBSTR("%reference0",12,13))
+	Y.CS(_mothion)
+	OnChoiceSelect_OpenMotionTester()
+}

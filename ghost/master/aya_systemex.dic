@@ -70,12 +70,6 @@ On3DMothionChange : void
 	mikuMothion = reference0
 }
 
-// Informacion de Cambio de Shell
-OnNotifyShellInfo : void
-{
-	mikuShell = reference0
-}
-
 //---- Funcion de Prueba para Uka3D ----------------------------------------------------------------
 Y.CS // Cambio de Modelo 3D
 {
@@ -99,6 +93,11 @@ Y.CS // Cambio de Modelo 3D
 			FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "set", _argv[0], _argv[1] )
 		}
 	}
+}
+
+RESET_SURFACE
+{
+	"\![raise,On_CC,%bodycloth]\![raise,On_AC,0,%meganeflag]\c\![raise,On_CS,99]\e"
 }
 
 // Cambio de Animacion
@@ -158,31 +157,31 @@ On_LipEnd // Detener Sincronizacion Labial
 Y.CSZeroMove // Solicitud de Movimiento para Restaurar Superficie 0
 {
 	_nowSuf = mikuMothion
-	if _nowSuf == 0 || _nowSuf >= 9000{
+	if _nowSuf >= 0 && _nowSuf <= 4 || _nowSuf >= 39 && _nowSuf <= 43 {
 		_nowSuf = -1
-	}elseif _nowSuf == 110{
+	}elseif _nowSuf == 6 {
 		_nowSuf++
-	}elseif _nowSuf == 120{
+	}elseif _nowSuf == 9 {
 		_nowSuf++
-	}elseif _nowSuf == 130{
+	}elseif _nowSuf == 12 {
 		_nowSuf++
-	}elseif _nowSuf == 140{
+	}elseif _nowSuf == 15 {
 		_nowSuf++
-	}elseif _nowSuf == 150{
+	}elseif _nowSuf == 18 {
 		_nowSuf++
-	}elseif _nowSuf == 160{
+	}elseif _nowSuf == 21 {
 		_nowSuf++
-	}elseif _nowSuf == 170{
+	}elseif _nowSuf == 24 {
 		_nowSuf++
-	}elseif _nowSuf == 180{
+	}elseif _nowSuf == 27 {
 		_nowSuf++
-	}elseif _nowSuf == 190{
+	}elseif _nowSuf == 30 {
 		_nowSuf++
-	}elseif _nowSuf == 250{
+	}elseif _nowSuf == 33 {
 		_nowSuf++
-	}elseif _nowSuf == 300{
+	}elseif _nowSuf == 37 {
 		_nowSuf++
-	}else{
+	}else {
 		_nowSuf = 0
 	}
 	_nowSuf
@@ -236,15 +235,15 @@ GenerateStateMiku
 {
 	attitude = RAND(100)
 
-	if trust <= 15
+	if attitude < 15
 	{
 		state = "angry"
 	}
-	elseif attitude > 15 && attitude <= 50
+	elseif attitude >= 15 && attitude < 50
 	{
 		state = "neutral"
 	}
-	elseif attitude > 50
+	elseif attitude >= 50
 	{
 		state = "happy"
 	}
@@ -253,11 +252,11 @@ GenerateStateMiku
 // Funcion obtener momento del dia
 GetTimeSlot
 {
-	if hour >= 4 && hour <= 6
+	if hour >= 0 && hour < 7
 	{
 		"Madrugada"
 	}
-	elseif hour >= 7 && hour <= 11
+	elseif hour >= 7 && hour < 12
 	{
 		"Manana"
 	}
@@ -265,17 +264,13 @@ GetTimeSlot
 	{
 		"Mediodia"
 	}
-	elseif hour >= 14 && hour <= 17
+	elseif hour >= 14 && hour < 20
 	{
 		"Dia"
 	}
-	elseif hour >= 18 && hour <= 22
+	elseif hour >= 20 && hour <= 24
 	{
 		"Noche"
-	}
-	else
-	{
-		"Madrugada"
 	}
 }
 

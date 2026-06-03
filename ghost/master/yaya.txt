@@ -13,6 +13,11 @@ dic, aya_bootend.dic			// Diccionario de jerga de arranque/apagado/conmutacion
 dic, aya_communicate.dic		// Diccionario de comunicacion
 dic, aya_mouse.dic			    // Diccionario relacionado con la entrada del raton
 dic, aya_menu.dic			    // Diccionario de procesamiento de menos
+dic, aya_interact_menu.dic
+dic, aya_closet_menu.dic
+dic, aya_miku_state_menu.dic
+dic, aya_options_menu.dic
+dic, aya_debug_menu.dic
 dic, aya_aprication.dic			// Aplicacion de uso general / Deriva / Diccionario de setas
 dic, aya_etc.dic			    // Diccionarios de eventos diversos
 dic, aya_music.dic			    // Diccionario compatible con WINAMP

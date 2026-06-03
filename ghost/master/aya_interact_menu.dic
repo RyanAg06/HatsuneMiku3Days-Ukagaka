@@ -1,0 +1,358 @@
+
+
+
+// INTERACTUAR
+ToolTip_OpenInteractMenu {"Menu de acciones"}
+ToolTip_TALK {"Que me cuentas?"}
+ToolTip_STROKE {"Acariciar cabeza"}
+ToolTip_OpenTouchMenu {"Tocar a Miku"}
+ToolTip_TOUCHHAIR {"Tocar su lindo cabello"}
+ToolTip_TOUCHHEAD {"Tocar su cabecita"}
+ToolTip_TOUCHBUST {"Nose que hace esto aqui..."}
+ToolTip_TOUCHHAND {"Tomar de su mano"}
+ToolTip_TOUCHLEG {"Esto tampoco debe estar aqui jeje"}
+ToolTip_OpenGamesMenu {"Jugar algun minijuego"}
+ToolTip_OpenDanceMenu {"Baila junto con Miku :D"}
+ToolTip_WATCH {"Mira fijamente a Miku para ver como reacciona"}
+OnChoiceSelect_OpenInteractMenu
+{
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Menu de Interaccion \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Conversar')),TALK]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Acariciar')),STROKE]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Tocar')),OpenTouchMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Jugar Minijuego')),OpenGamesMenu]"
+	--
+	if bodycloth == 0
+	{
+		"%(DispMenu)\![*]\q[%(MenuItemHalf('Bailar')),OpenDanceMenu]"
+	}
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Observar')),WATCH]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
+}
+OnChoiceSelect_TALK
+{
+	"\0"
+	--
+	"Conversacion 1"
+	"Conversacion 2"
+	"Conversacion 3"
+	"Conversacion 4"
+	"Conversacion 5"
+	"Conversacion 6"
+	--
+	"\e"
+	totalconversations++
+}
+OnChoiceSelect_STROKE
+{
+	if dailystrokes >= 8 && dailystrokes <= 10
+	{
+		"\0Esto empieza a ser molesto \w3. \w3. \w3.\e"
+	}
+	elseif dailystrokes >= 11
+	{
+		"\0Mmmm \w3. \w3. \w3Podrias dejar de hacerlo, por favor \e"
+		attitude -= 2
+	}
+	else
+	{
+		"\0Creo que me empiezo a sentir mejor\e"
+		attitude += 2
+	}
+	dailystrokes ++
+	totalstrokes ++
+}
+OnChoiceSelect_OpenTouchMenu
+{
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Menu Tocar\![raise,On_Lip].\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Cabello')),TOUCHHAIR]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Cabeza')),TOUCHHEAD]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Busto')),TOUCHBUST]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Mano')),TOUCHHAND]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Pierna')),TOUCHLEG]\e"
+}
+OnChoiceSelect_TOUCHHAIR
+{
+	if state == "angry"
+	{
+		--
+		"\0Texto cabello molesta 1\e"
+		"\0Texto cabello molesta 2\e"
+		"\0Texto cabello molesta 3\e"
+		--
+	}
+	elseif state == "sad"
+	{
+		--
+		"\0Texto cabello triste 1\e"
+		"\0Texto cabello triste 2\e"
+		"\0Texto cabello triste 3\e"
+		--
+	}
+	elseif state == "happy"
+	{
+		--
+		"\0Texto cabello feliz 1\e"
+		"\0Texto cabello feliz 2\e"
+		"\0Texto cabello feliz 3\e"
+		--
+	}
+	elseif state == "shy"
+	{
+		--
+		"\0Texto cabello timida 1\e"
+		"\0Texto cabello timida 2\e"
+		"\0Texto cabello timida 3\e"
+		--
+	}
+	dailystrokes ++
+	totalstrokes ++
+}
+OnChoiceSelect_TOUCHHEAD
+{
+	if state == "angry"
+	{
+		--
+		"\0Texto cabeza molesta 1\e"
+		"\0Texto cabeza molesta 2\e"
+		"\0Texto cabeza molesta 3\e"
+		--
+	}
+	elseif state == "sad"
+	{
+		--
+		"\0Texto cabeza triste 1\e"
+		"\0Texto cabeza triste 2\e"
+		"\0Texto cabeza triste 3\e"
+		--
+	}
+	elseif state == "happy"
+	{
+		--
+		"\0Texto cabeza feliz 1\e"
+		"\0Texto cabeza feliz 2\e"
+		"\0Texto cabeza feliz 3\e"
+		--
+	}
+	elseif state == "shy"
+	{
+		--
+		"\0Texto cabeza timida 1\e"
+		"\0Texto cabeza timida 2\e"
+		"\0Texto cabeza timida 3\e"
+		--
+	}
+	dailystrokes ++
+	totalstrokes ++
+}
+OnChoiceSelect_TOUCHBUST
+{
+	if trust <= 40
+	{
+		--
+		"\0Texto busto confianza baja 1\e"
+		"\0Texto busto confianza baja 2\e"
+		"\0Texto busto confianza baja 3\e"
+		--
+	}
+	elseif trust > 40
+	{
+		if state == "happy"
+		{
+			--
+			"\0Texto busto confianza alta y feliz 1\e"
+			"\0Texto busto confianza alta y feliz 2\e"
+			"\0Texto busto confianza alta y feliz 3\e"
+			--
+		}
+		else
+		{
+			--
+			"\0Texto busto confianza alta y enojada o triste 1\e"
+			"\0Texto busto confianza alta y enojada o triste 2\e"
+			"\0Texto busto confianza alta y enojada o triste 3\e"
+			--
+		}
+	}
+	dailystrokes ++
+	totalstrokes ++
+}
+OnChoiceSelect_TOUCHHAND
+{
+	if state == "angry"
+	{
+		--
+		"\0Texto mano molesta 1\e"
+		"\0Texto mano molesta 2\e"
+		"\0Texto mano molesta 3\e"
+		--
+	}
+	elseif state == "sad"
+	{
+		--
+		"\0Texto mano triste 1\e"
+		"\0Texto mano triste 2\e"
+		"\0Texto mano triste 3\e"
+		--
+	}
+	elseif state == "happy"
+	{
+		--
+		"\0Texto mano feliz 1\e"
+		"\0Texto mano feliz 2\e"
+		"\0Texto mano feliz 3\e"
+		--
+	}
+	elseif state == "shy"
+	{
+		--
+		"\0Texto mano timida 1\e"
+		"\0Texto mano timida 2\e"
+		"\0Texto mano timida 3\e"
+		--
+	}
+	dailystrokes ++
+	totalstrokes ++
+}
+OnChoiceSelect_TOUCHLEG
+{
+	if state == "angry"
+	{
+		--
+		"\0Texto leg molesta 1\e"
+		"\0Texto leg molesta 2\e"
+		"\0Texto leg molesta 3\e"
+		--
+	}
+	elseif state == "sad"
+	{
+		--
+		"\0Texto leg triste 1\e"
+		"\0Texto leg triste 2\e"
+		"\0Texto leg triste 3\e"
+		--
+	}
+	elseif state == "happy"
+	{
+		--
+		"\0Texto leg feliz 1\e"
+		"\0Texto leg feliz 2\e"
+		"\0Texto leg feliz 3\e"
+		--
+	}
+	elseif state == "shy"
+	{
+		--
+		"\0Texto leg timida 1\e"
+		"\0Texto leg timida 2\e"
+		"\0Texto leg timida 3\e"
+		--
+	}
+	dailystrokes ++
+	totalstrokes ++
+}
+OnChoiceSelect_OpenGamesMenu
+{
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Menu de Juegos \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Adivina el Numero')),OpenGame0]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Piedra Papel Tijera')),OpenGame1]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Tirar Moneda')),OpenGame2]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('El Ahorcado')),OpenGame3]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
+}
+OnChoiceSelect_OpenDanceMenu
+{
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Menu de Baile \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Dejar que Miku decida...')),DANCE(99)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Levan Polkka')),DANCE(50)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('My Time')),DANCE(51)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Gwiyomi Dance')),DANCE(52)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Gangnam Style')),DANCE(53)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Billie Jean')),DANCE(54)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Say So')),DANCE(55)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Nico Nico Nii')),DANCE(56)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Triple Baka')),DANCE(57)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Dance of Corpse')),DANCE(58)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
+}
+OnChoiceSelect_DANCE
+{
+	_option = TOINT(SUBSTR("%reference0",6,7))
+	danceflag = 1
+
+	// Elegir cancion aleatoria
+	if _option == 99
+	{
+		_option = 50 + RAND(8)
+	}
+
+	// Reproducir animacion y musica 
+	Y.CS(_option)
+	_song = "song" + _option + ".mp3"
+	"\0\![sound,play,sound/%(_song),--sound-only=true,--window=false]\s[%_option]\e"
+}
+OnChoiceSelect_STOPDANCE
+{
+	danceflag = 0
+	Y.CS(99)
+	"\0\![sound,stop]\e"
+}
+OnSoundStop
+{
+	danceflag = 0
+	Y.CS(99)
+	"\0Finalizo cancion\e"
+}
+OnChoiceSelect_WATCH
+{
+	menucount = 0
+
+	// Generar numero aleatorio
+	_rand = RAND(4)
+	_animation = 0
+
+	// Cargar animaciones aleatorias
+	if _rand == 0 {
+		_animation = 1 // Estiramiento
+	}
+	elseif _rand == 1 {
+		_animation = 5 // Avergonzada
+	}
+	elseif _rand == 2 {
+		_animation = 17 // Sonrisa
+	}
+	elseif _rand == 3 && state == "angry" {
+		_animation = 29 // Apartar mirada
+	}
+	elseif _rand == 4 {
+		_animation = 35 // Bostezar
+	}
+	elseif _rand == 5 {
+		_animation = 36 // Confundida
+	}
+	elseif _rand == 6 {
+		_animation = 40 // Arreglar cabello izquierdo
+	}
+	elseif _rand == 7 {
+		_animation = 41 // Arreglar cabello agitando
+	}
+	elseif _rand == 8 {
+		_animation = 42 // Balancear en espera
+	}
+
+	// Reproducir animacion seleccionada
+	Y.CS(_animation)
+}

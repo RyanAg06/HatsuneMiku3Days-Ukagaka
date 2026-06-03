@@ -11,7 +11,7 @@ OnInstallBegin
 	"\0\s[0]Instalando en este momento.\e"
 }
 
-//---- Mensaje de instalacion completada -------------------------------------------------------
+// Mensaje de instalacion completada 
 OnInstallComplete
 {
 	Y.CS(17)

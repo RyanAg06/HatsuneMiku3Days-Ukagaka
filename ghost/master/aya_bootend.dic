@@ -2,7 +2,7 @@
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnFirstBoot
 OnFirstBoot
 {
-	//---- Inicializacion de variables
+	// Inicializacion de variables
 	username         = "Usuario"
 	stroke           = 0	// Para deteccion de caricias
 	dailystrokes     = 0	// Contador de caricias diarias
@@ -18,10 +18,14 @@ OnFirstBoot
 	attitude	     = 80   // Nivel de felicidad
 	trust        	 = 0    // Confianza 
 	debugmenu		 = 0    // Modo Debug
-	lastday		     = day  // Obtener dia actual
-	timeplayed       = 0    // Tiempo que la Miku esta en tu escritorio 
-	input_mode       = "name" // Bandera para ver que editar
-	state            = "shy"  // Estado de Miku
+	actualday		 = day  // Obtener dia actual
+	totalconversations = 0  // Numero total de conversaciones
+	totalstrokes     = 0    // Numero total de caricias
+	secondsplayed    = 0    // Segundos transcurridos
+	minutesplayed    = 0	// Minutos jugados
+	hoursplayed      = 0	// Horas jugadas
+	input_mode       = "name" 	// Bandera para ver que editar
+	state            = "happy"  // Estado de Miku
 
 	// Verificar contador Vanish para determinar si es realmente el primer inicio
 	if reference0 == 0
@@ -40,7 +44,7 @@ On_FB
 	Programa principal\w2 ・\w2 ・\w2 ・\w3Todo verde\w9\w3\n/
 	\n\n/
 	Iniciando sistema\![wait,syncobject,uka3d_suf,10000]\w9\w9\w9\c/
-	\![raise,On_CSAS,uka3d_suf,39]Hola mucho gusto mi nombre es Hatsune Miku. \![wait,syncobject,uka3d_suf,5000]\n\n/
+	\![raise,On_CSAS,uka3d_suf,39]\![raise,On_Lip]Hola mucho gusto mi nombre es Hatsune Miku. \w3 \![raise,On_Lip]\![wait,syncobject,uka3d_suf,5000]\n\n/
 	\![raise,On_Lip]Soy un programa de IA desarrollado como sistema de soporte UI para VOCALOID \w3『Hatsune Miku』.\![raise,On_Lip]\w9\w9\w9\w9\c/
 	\![raise,On_CS,20]\s[20]\![raise,On_Lip]El proyecto de desarrollo fue cancelado en el camino \![raise,On_Lip]\w3\![raise,On_Lip]y como IA quedo incompleta y nunca sali a la luz.\![raise,On_Lip]\w9\w9\n\n/
 	\![raise,On_Lip]No tengo muchas funciones como IA \![raise,On_Lip]\w5\![raise,On_Lip]ni siquiera puedo cantar\![raise,On_Lip]\w3・\w3・\w3・\w3.\w9\w9\w9\n\n/
@@ -65,9 +69,9 @@ On3DBoot
 
 
 	// Generar estado de animo aleatorio cada dia
-	if lastday != day
+	if actualday != day
 	{
-		lastday = day
+		actualday = day
 		dailystrokes = 0
 		GenerateStateMiku()
 	}

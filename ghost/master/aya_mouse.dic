@@ -1,3 +1,4 @@
+
 ///////////////////////////
 // 		Reaccion a caricias 
 ///////////////////////////
@@ -19,21 +20,22 @@ OnMouseMove
 			{
 				if reference4 == "Head"
 				{
-					"\0Head\e"
-				}
-				elseif reference4 == "Back"
-				{
-					"\0back\e"
+					Y.CS(2)
+					"\0\s[2]\e"
 				}
 				elseif reference4 == "Bust"
 				{
-					"\0Busto\e"
+					Y.CS(5)
+					"\0\s[5]Busto\e"
 				}
 				elseif reference4 == "Leg"
 				{
-					"\0Leg\e"
+					Y.CS(5)
+					"\0\s[5]Leg\e"
 				}
 				stroke = 0
+				totalstrokes ++
+				dailystrokes ++
 			}
 		}
 
@@ -55,27 +57,35 @@ OnMouseDoubleClick
 	// Verificar reference3 para determinar si es el cuerpo principal
 	if reference3 == 0
 	{
-		case reference4
+		// Golpear en la cara
+		if reference4 == "Face"
 		{
-			when "Face" {"\0Face\e"}
-			when "Back" {}
-			when "Bust" {}
-			when "Leg" {}
-			default
+			Y.CS(3)
+			--
+			"\0\s[3]Auuh..\e"
+			"\0\s[3]:c\e"
+			"\0\s[3]Eso no es muy gentil de tu parte\e"
+			--
+		}
+
+		// Tocar cualquier parte del cuerpo
+		else
+		{
+			// Si esta bailando abrir menu de baile
+			if danceflag == 0
 			{
-				if danceflag == 0
-				{
-					OpenMainMenu
-				}
-				else
-				{
-					menucount = 0
-					--
-					"\0Menu de Baile\n"
-					--
-					"%(DispMenu)\![*]\q[%(MenuItemHalf('Detener Baile')),STOPDANCE]/
-					%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
-				}
+				OpenMainMenu
+			}
+
+			// Abrir menu principal
+			else
+			{
+				menucount = 0
+				--
+				"\0Menu de Baile\n"
+				--
+				"%(DispMenu)\![*]\q[%(MenuItemHalf('Detener Baile')),STOPDANCE]/
+				%(DispMenu)\![*]\q[%(MenuItemHalf('Continuar')),UWU]\e"
 			}
 		}
 	}

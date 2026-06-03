@@ -1,4 +1,4 @@
-# ¡ Uka3D Miku3Day'sx
+# ¡ Uka3DwMiku3Day'sx
 ## Fecha: 2026/03/29
 
 ## ¡ Resumen

@@ -82,7 +82,6 @@ RandomTalk0
 		}
 
 		// 30 - 79
-		// else
 		elseif _rand >= 30 && _rand < 80
 		{
 
@@ -126,6 +125,20 @@ OnSecondChange
 {
 	// Se ejecuta cada segundo. No realizar procesamiento pesado aqui
 	// En esta plantilla solo se realiza el procesamiento de corte
+
+	// Calcular tiempo jugado
+	secondsplayed ++
+	if secondsplayed >= 60
+	{
+		minutesplayed++
+		secondsplayed = 0
+
+		if minutesplayed >= 60
+		{
+			hoursplayed++
+			minutesplayed = 0
+		}
+	}
 
 	if mikireflag == 1 && reference1 == 0
 	{
@@ -219,9 +232,9 @@ OnSurfaceRestore
 {
 	if danceflag != 1
 	{
-		Y.CS(0)
 		if mikuSurface != 0
 		{
+			Y.CS(0)
 			"\0\s[0]\e"
 		}
 	}

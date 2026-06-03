@@ -1,4 +1,5 @@
-//---- Lectura del nombre de la cancion ---------------------------------------------------------------------
+
+// Lectura del nombre de la cancion
 OnMusicPlay
 {
 	if reference1 == ''{

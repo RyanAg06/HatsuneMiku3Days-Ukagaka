@@ -1,0 +1,222 @@
+
+
+// OPCIONES
+ToolTip_OpenOptionsMenu {"Ajustes de Miku"}
+ToolTip_CHANGETOPMOST {"Mostrar a Miku siempre enfrente o mostrar normalmente"}
+ToolTip_CHANGENAME {"Cambia el nombre en que Miku se dirige a ti"}
+ToolTip_OpenTalkIntervalMenu {"Cambia la frecuencia en la que Miku dice algo"}
+ToolTip_CHANGECAMERA {"Cambia el angulo, distancia o tamano de Miku de manera temporal"}
+ToolTip_CAMERAMANUAL {"Consultar el manual de controles para la camara"}
+ToolTip_OpenSizeMenu {"Cambia el tamano de Miku en caso que sea muy grande"}
+ToolTip_CHANGEDEBUG {"Al activarlo podras cambiar variables, logros y probar otras funciones de desarrollador"}
+ToolTip_RESETMIKU {"Comenzaras de nuevo, necesario para ganar logros despues de activar Debug"}
+OnChoiceSelect_OpenOptionsMenu
+{
+	_topmost_text = ""
+	_debug_text = ""
+
+	// Mensaje Topmost
+	if topmost == 1
+	{
+		_topmost_text = "Desactivar Enfrente"
+	}
+	else
+	{
+		_topmost_text = "Activar Enfrente"
+	}
+
+	// Mensaje Debug
+	if debugmenu == 1
+	{
+		_debug_text = "Desactivar Debug"
+	}
+	else
+	{
+		_debug_text = "Activar Debug"
+	}
+
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Menu de configuracion \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf(_topmost_text)),CHANGETOPMOST]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar Nombre')),CHANGENAME]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Frecuencia de Habla')),OpenTalkIntervalMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Control de Camara')),CHANGECAMERA]"
+	--
+	if cameraflag == 1
+	{
+		"%(DispMenu)\![*]\q[%(MenuItemHalf('Manual de Camara')),CAMERAMANUAL]"
+	}
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar tamano de Miku')),OpenSizeMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf(_debug_text)),CHANGEDEBUG]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Reestablecer Miku')),RESETMIKU]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
+}
+OnChoiceSelect_CHANGENAME
+{
+	input_mode = "name"
+	"\0Como te llamas?\![open,inputbox,OnUserInput]\e"
+}
+OnChoiceSelect_OpenTalkIntervalMenu
+{
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Menu de configuracion \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Silencio')),TALKINTERVAL(0000)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('1 Minuto')),TALKINTERVAL(0060)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('5 Minutos')),TALKINTERVAL(0300)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('15 Minutos')),TALTALKINTERVAL(0900)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('30 Minutos')),TALKINTERVAL(1800)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('1 Hora')),TALTALKINTERVAL(3600)]\e"
+}
+OnChoiceSelect_TALKINTERVAL
+{
+	aitalkinterval = TOINT(SUBSTR("%reference0",5,9))
+	_talk_time = aitalkinterval / 60
+
+	if _talk_time == 0
+	{
+		Y.CS(20)
+		"\0\s[20]Haaah~\w3・\w3・\w3・\w3。\w6\n/
+		\![raise,On_Lip]Entendido me quedare en silencio.\nHablame si necesitas algo.\![raise,On_Lip]\e"
+	}
+	else
+	{
+		Y.CS(17)
+		"\0\s[17]\![raise,On_Lip]Entendido %username_san, frecuencia de habla cambiado a %_talk_time min.\![raise,On_Lip]\e"
+	}
+}
+OnChoiceSelect_CHANGETOPMOST
+{
+	if topmost == 0
+	{
+		topmost = 1
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "topmost", "true" )
+		"\0\![raise,On_Lip]Correcto, me mostrare siempre enfrente \![raise,On_Lip].\e"
+	}
+	else
+	{
+		topmost = 0
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "topmost", "false" )
+		"\0\![raise,On_Lip]Esta bien, me ocultare para no distraerte \![raise,On_Lip].\e"
+	}
+}
+OnChoiceSelect_CHANGECAMERA
+{
+	menucount = 0
+
+	// Activar/Desactivar control de camara
+	if cameraflag == 1
+	{
+		cameraflag = 0
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "camera", "false" )
+		"\0\![raise,On_Lip]He desactivado el control de camara.\![raise,On_Lip]\e"
+	}
+	else
+	{
+		cameraflag = 1
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "camera", "true" )
+		"\0\![raise,On_Lip]He activado el control de camara. \nToca el cuerpo de Miku y usa los controles de camara\![raise,On_Lip]\n"
+		--
+		"%(DispMenu)\![*]\q[%(MenuItemHalf('Ver manual de camara')),CAMERAMANUAL]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),CANCEL]\e"
+		--
+	}
+}
+OnChoiceSelect_CAMERAMANUAL
+{
+	menucount = 0
+	"\0■Manual de control de camara\n/
+	\_l[10]Puedes activar/desactivar el control.\n\n/
+	【Teclas de control de camara】\n/
+	○Teclas ↑↓←→/Rotacion de camara\n/
+	\_l[10]Rota la camara alrededor del punto de mira.\n\n/
+	○Alt+↑↓/Cambio de altura de punto de mira y camara\n/
+	\_l[10]Cambia la altura del punto de mira y la camara juntos.\n\n/
+	○Alt+←→/Cambio de distancia de camara\n/
+	\_l[10]Cambia la distancia de la camara desde el punto de mira.\n\n/
+	○Ctrl+↑↓/Cambio de valor Far\n/
+	\_l[10]Cambia la distancia maxima de renderizado.\n\n/
+	○Ctrl+←→/Cambio de valor Near\n/
+	\_l[10]Cambia la distancia minima de renderizado.\n\n/
+	○Shift+↑↓/Cambio de angulo de vision\n/
+	\_l[10]Cambia el angulo de vision vertical.\n\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Salir')),EXIT]\e"
+	--
+}
+OnChoiceSelect_OpenSizeMenu
+{
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Selecicona el tamano para tu Miku \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Chiquita')),SIZE(2)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Mediana')),SIZE(1)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Grande')),SIZE(0)]\e"
+}
+OnChoiceSelect_SIZE
+{
+	sizemiku = TOINT(SUBSTR("%reference0",5,1))
+	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll","camera","set","num",sizemiku,500)
+}
+OnChoiceSelect_CHANGEDEBUG
+{
+	if debugmenu == 1
+	{
+		debugmenu = 0
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "debuginfo", "change" )
+		"\0\![raise,On_Lip]He desactivado el modo Debug \![raise,On_Lip]\e"
+	}
+	else
+	{
+		input_mode = "debug"
+		"\0Estas seguro de activarlo?, se desactivaran los Logros!\nEscribe YES para activarlo o presiona X para cancelar \![open,inputbox,OnUserInput]\e"
+	}
+}
+OnChoiceSelect_RESETMIKU
+{
+	input_mode = "resetmiku"
+	"\0Estas seguro que quieres borrar todos los datos? \nEscribe YES para confirmar o presiona X para cancelar \![open,inputbox,OnUserInput]\e"
+}
+OnUserInput
+{
+	if input_mode == "name"
+	{
+		username = reference0
+		"\0Hola %username, encantada!\e"
+	}
+	elseif input_mode == "debug"
+	{
+
+		_input = reference0
+		if _input == "YES" || _input == "yes" || _input == "Yes"
+		{
+			debugmenu = 1
+			FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "debuginfo", "change" )
+			"\0\![raise,On_CS,20]\![raise,On_Lip]Asi que quieres ver como funciono? \w3. \w3. \w3. \![raise,On_CS,0]correcto \![raise,On_Lip]\e"
+		}
+		else
+		{
+			Y.CS(36)
+			"\0\s[36]\![raise,On_Lip]Creo no te entendi bien \![raise,On_Lip]\e"
+		}
+	}
+	elseif input_mode == "resetmiku"
+	{
+		_input = reference0
+		if _input == "YES" || _input == "yes" || _input == "Yes"
+		{  
+			FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "allreset")
+			OnFirstBoot
+			"\0\cEliminando datos por favor espere \w3. \w3. \w3.\e"
+		}
+		else
+		{
+			"\0\![raise,On_Lip]Creo no te entendi bien \![raise,On_Lip]\e"
+		}
+	}
+}

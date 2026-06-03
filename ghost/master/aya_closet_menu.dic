@@ -1,0 +1,84 @@
+
+
+
+// ARMARIO
+ToolTip_OpenClosetMenu {"Cambiar apariencia de Miku"}
+OnChoiceSelect_OpenClosetMenu
+{
+	menucount = 0
+
+	// Cambio de mensaje para cambio de lentes
+	_megane_text = ""
+	if meganeflag
+	{
+		_megane_text = "Quitar Lentes"
+	}
+	else
+	{
+		_megane_text = "Colocar Lentes"
+	}
+	--
+	"\0\![raise,On_Lip]Bienvenido a mi armario \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar de ropa')),OpenClothMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf(_megane_text)),CHANGE_ACCESORY]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
+}
+
+OnChoiceSelect_OpenClothMenu
+{
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Que deberia ponerme? \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Dejar que Miku Decida...')),CLOTH(99)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Default Miku')),CLOTH(00)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('White Miku')),CLOTH(01)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Winter Miku')),CLOTH(02)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Summer Miku')),CLOTH(03)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Rolling Miku')),CLOTH(04)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('School Miku')),CLOTH(05)]\e"
+}
+OnChoiceSelect_CLOTH
+{
+	_option = TOINT(SUBSTR("%reference0",6,7))
+
+	// Evaluar parametro
+	if _option == 99
+	{
+		// No repetir de ropa al generar numero
+		_nowcloth = bodycloth
+		while _nowcloth == bodycloth
+		{
+			bodycloth = RAND(6)
+		}
+	}
+	else
+	{
+		bodycloth = _option
+	}
+
+	// Evaluar bodycloth
+	if bodycloth >= 0 && bodycloth <= 5
+	{
+		"\![raise,On_CC,%bodycloth]\![raise,On_AC,0,%meganeflag]\c\![raise,On_CS,5]\e"
+	}
+	else
+	{
+		meganeflag = 0
+		"\![raise,On_CC,%bodycloth]\![raise,On_AC,0,0]\c\![raise,On_CS,5]\e"
+	}
+}
+OnChoiceSelect_CHANGE_ACCESORY
+{
+	if meganeflag == 0
+	{
+		"\![raise,On_AC,0,1]\e"
+		meganeflag = 1
+	}
+	else
+	{
+		"\![raise,On_AC,0,0]\e"
+		meganeflag = 0
+	}
+}
