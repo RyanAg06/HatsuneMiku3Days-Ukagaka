@@ -20,22 +20,23 @@ OnMouseMove
 			{
 				if reference4 == "Head"
 				{
-					Y.CS(2)
-					"\0\s[2]\e"
+					OnChoiceSelect_STROKE
 				}
 				elseif reference4 == "Bust"
 				{
 					Y.CS(5)
 					"\0\s[5]Busto\e"
+					totalstrokes++
+					dailystrokes++
 				}
 				elseif reference4 == "Leg"
 				{
 					Y.CS(5)
 					"\0\s[5]Leg\e"
+					totalstrokes++
+					dailystrokes++
 				}
 				stroke = 0
-				totalstrokes ++
-				dailystrokes ++
 			}
 		}
 
@@ -81,11 +82,16 @@ OnMouseDoubleClick
 			else
 			{
 				menucount = 0
+				"\0Menu de Baile\n\n/
+				Cancion actual: %current_song\n/
+				Autor: %author_song\n/
+				Duracion: %duration_song\n/
+				Volumen: %current_volume\n/
+				\![*]\q[%(MenuItemHalf('Cambiar Volumen')),CHANGEVOLUME]\n"
 				--
-				"\0Menu de Baile\n"
+				menucount = 0
 				--
-				"%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar Sonido')),CHANGEVOLUME]/
-				%(DispMenu)\![*]\q[%(MenuItemHalf('Detener Baile')),STOPDANCE]/
+				"%(DispMenu)\![*]\q[%(MenuItemHalf('Detener Baile')),STOPDANCE]/
 				%(DispMenu)\![*]\q[%(MenuItemHalf('Continuar')),UWU]\e"
 			}
 		}

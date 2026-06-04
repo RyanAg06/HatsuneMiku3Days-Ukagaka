@@ -95,6 +95,11 @@ Y.CS // Cambio de Modelo 3D
 	}
 }
 
+CHANGE_SIZE
+{
+	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll","camera","set","num",_argv[0],500)
+}
+
 RESET_SURFACE
 {
 	"\![raise,On_CC,%bodycloth]\![raise,On_AC,0,%meganeflag]\c\![raise,On_CS,99]\e"

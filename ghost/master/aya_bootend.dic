@@ -19,8 +19,13 @@ OnFirstBoot
 	trust        	 = 0    // Confianza 
 	debugmenu		 = 0    // Modo Debug
 	actualday		 = day  // Obtener dia actual
+	current_volume 	 = 0    // Volumen de musica inicial
+	author_song      = ""   // Autor de la cancion
+	duration_song    = ""   // Duracion de la cancion
 	totalconversations = 0  // Numero total de conversaciones
+	dailyconversations = 0  // Conversaciones del dia
 	totalstrokes     = 0    // Numero total de caricias
+	dailystrokes	 = 0    // Caricias del dia
 	secondsplayed    = 0    // Segundos transcurridos
 	minutesplayed    = 0	// Minutos jugados
 	hoursplayed      = 0	// Horas jugadas
@@ -73,6 +78,7 @@ On3DBoot
 	{
 		actualday = day
 		dailystrokes = 0
+		dailyconversations = 0
 		GenerateStateMiku()
 	}
 

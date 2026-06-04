@@ -127,7 +127,7 @@ OnUserInput
 	elseif input_mode == "resetmiku"
 	{
 		_input = reference0
-		if _input == "YES" || _input == "yes" || _input == "Yes"
+		if _input == "YES" || _input == "yes" || _input == "Yes" || _input == "y"
 		{  
 			FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "allreset")
 			OnFirstBoot
@@ -143,7 +143,8 @@ OnUserInput
 	// https://ssp.shillest.net/ukadoc/manual/list_sakura_script.html#_!_sound,option_
 	elseif input_mode == "changevolume"
 	{
-		"\0\![sound,option,sound/%(song),--volume=%reference1]\e"
+		current_volume = reference1
+		"\0\![sound,option,sound/%(song),--volume=%current_volume]\e"
 	}
 }
 
@@ -162,5 +163,5 @@ OnChoiceSelect
 OnChoiceTimeout
 {
 	Y.CS(36)
-	"\0\s[36]・\w3・\w3・\w3？\e"
+	"\0\s[36]・\w3・\w3・\w3? \e"
 }

@@ -39,16 +39,30 @@ OnChoiceSelect_OpenInteractMenu
 }
 OnChoiceSelect_TALK
 {
-	"\0"
-	--
-	"Conversacion 1"
-	"Conversacion 2"
-	"Conversacion 3"
-	"Conversacion 4"
-	"Conversacion 5"
-	"Conversacion 6"
-	--
-	"\e"
+	if dailyconversations >= 10
+	{
+		"\0Creo ya platicamos suficiente por hoy \w3. \w3. \w3.\e"
+	}
+	else
+	{
+		"\0"
+		--
+		"Conversacion 1"
+		"Conversacion 2"
+		"Conversacion 3"
+		"Conversacion 4"
+		"Conversacion 5"
+		"Conversacion 6"
+		"Conversacion 7"
+		"Conversacion 8"
+		"Conversacion 9"
+		"Conversacion 10"
+		--
+		"\e"
+		attitude++
+		if dailyconversations == 4 || dailyconversations == 8 {trust++}
+	}
+	dailyconversations++
 	totalconversations++
 }
 OnChoiceSelect_STROKE
@@ -60,15 +74,17 @@ OnChoiceSelect_STROKE
 	elseif dailystrokes >= 11
 	{
 		"\0Mmmm \w3. \w3. \w3Podrias dejar de hacerlo, por favor \e"
-		attitude -= 2
+		attitude--
 	}
 	else
 	{
-		"\0Creo que me empiezo a sentir mejor\e"
+		Y.CS(2)
+		"\0\s[2]Creo que me empiezo a sentir mejor\e"
 		attitude += 2
+		if dailystrokes == 3 || dailystrokes == 7 {trust++}
 	}
-	dailystrokes ++
-	totalstrokes ++
+	dailystrokes++
+	totalstrokes++
 }
 OnChoiceSelect_OpenTouchMenu
 {
@@ -282,55 +298,6 @@ OnChoiceSelect_OpenGamesMenu
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenInteractMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
-}
-OnChoiceSelect_OpenDanceMenu
-{
-	menucount = 0
-	--
-	"\0\![raise,On_Lip]Menu de Baile \![raise,On_Lip]\n"
-	--
-	"%(DispMenu)\![*]\q[%(MenuItemHalf('Levan Polkka')),DANCE(50)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('My Time')),DANCE(51)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Gwiyomi Dance')),DANCE(52)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Gangnam Style')),DANCE(53)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Billie Jean')),DANCE(54)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Say So')),DANCE(55)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Nico Nico Nii')),DANCE(56)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Triple Baka')),DANCE(57)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Dance of Corpse')),DANCE(58)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Freely Tomorrow')),DANCE(59)]\n"
-	--
-	menucount = 0
-	--
-	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenInteractMenu]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
-}
-OnChoiceSelect_DANCE
-{
-	_option = TOINT(SUBSTR("%reference0",6,7))
-	danceflag = 1
-
-	// Reproducir animacion y musica 
-	Y.CS(_option)
-	song = "song" + _option + ".mp3"
-	"\0\![sound,play,sound/%(song),--sound-only=true,--window=false]\s[%_option]\e"
-}
-OnChoiceSelect_CHANGEVOLUME
-{
-	input_mode = "changevolume"
-	"\0\![open,sliderinput,ID,-1,50,0,100]\e"
-}
-OnChoiceSelect_STOPDANCE
-{
-	danceflag = 0
-	Y.CS(99)
-	"\0\![sound,stop]\e"
-}
-OnSoundStop
-{
-	danceflag = 0
-	Y.CS(99)
-	"\0Finalizo cancion\e"
 }
 OnChoiceSelect_WATCH
 {
