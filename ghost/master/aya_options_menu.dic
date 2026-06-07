@@ -6,6 +6,7 @@ ToolTip_CHANGETOPMOST {"Mostrar a Miku siempre enfrente o mostrar normalmente"}
 ToolTip_CHANGENAME {"Cambia el nombre en que Miku se dirige a ti"}
 ToolTip_OpenTalkIntervalMenu {"Cambia la frecuencia en la que Miku dice algo"}
 ToolTip_CHANGECAMERA {"Cambia el angulo, distancia o tamano de Miku de manera temporal"}
+ToolTip_RESETCAMERA {"Restablecer la posicion de la camara"}
 ToolTip_CAMERAMANUAL {"Consultar el manual de controles para la camara"}
 ToolTip_OpenSizeMenu {"Cambia el tamano de Miku en caso que sea muy grande"}
 ToolTip_CHANGEDEBUG {"Al activarlo podras cambiar variables, logros y probar otras funciones de desarrollador"}
@@ -177,7 +178,6 @@ OnChoiceSelect_CHANGEDEBUG
 	if debugmenu == 1
 	{
 		debugmenu = 0
-		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "debuginfo", "change" )
 		"\0\![raise,On_Lip]He desactivado el modo Debug \![raise,On_Lip]\e"
 	}
 	else

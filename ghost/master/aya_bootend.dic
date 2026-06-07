@@ -12,6 +12,7 @@ OnFirstBoot
 	bodycloth        = 0    // Conjunto de Ropa (Shell)
 	danceflag		 = 0	// Bandera para ver si esta bailando
 	topmost			 = 0	// Bandera de mostrar siempre al frente
+	fpsflag			 = 0    // Bandera para mostrar FPS
 	cameraflag		 = 0	// Bandera de Camara
 	sizemiku 		 = 0	// Tamano de Miku
 	lightmanual		 = 0	// Mostrar manual de luz
@@ -19,7 +20,9 @@ OnFirstBoot
 	trust        	 = 0    // Confianza 
 	debugmenu		 = 0    // Modo Debug
 	actualday		 = day  // Obtener dia actual
-	current_volume 	 = 0    // Volumen de musica inicial
+	second_song      = 0    // Segundero para la musica
+	minute_song      = 0	// Minutero para la musica
+	current_volume 	 = 100    // Volumen de musica inicial
 	author_song      = ""   // Autor de la cancion
 	duration_song    = ""   // Duracion de la cancion
 	totalconversations = 0  // Numero total de conversaciones
@@ -118,7 +121,7 @@ On3DBoot
 
 
 	// Modo Debug
-	if debugmenu == 1
+	if fpsflag == 1
 	{
 		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "debuginfo", "true" )
 	}

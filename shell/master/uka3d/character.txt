@@ -566,7 +566,7 @@ character02
 
     // Animacion Estatica
     mothion0.animation,0,1,1
-    mothion0.morph0,param,16,15
+    mothion0.morph0,param,19,15
     mothion0.morph0,key,0,0.0
     mothion0.morph0,key,3,1.0
     mothion0.morph0,key,8,0.0
@@ -591,24 +591,24 @@ character02
 
     // Avergonzada
     mothion5.animation,5,0,0,300
-    mothion5.lipsync,shape,25,0.6
-    mothion5.lipsync,shape,26,0.8
-    mothion5.lipsync,shape,28,0.5
+    mothion5.lipsync,shape,28,0.6
+    mothion5.lipsync,shape,29,0.8
+    mothion5.lipsync,shape,31,0.5
     mothion5.nextmothion,6
 
     mothion6.animation,6,1,1
-    mothion6.morph0,param,16,30
+    mothion6.morph0,param,19,30
     mothion6.morph0,key,0,0.0
     mothion6.morph0,key,3,1.0
     mothion6.morph0,key,8,0.0
-    mothion6.lipsync,shape,25,0.4
-    mothion6.lipsync,shape,26,0.6
-    mothion6.lipsync,shape,28,0.3
+    mothion6.lipsync,shape,28,0.4
+    mothion6.lipsync,shape,29,0.6
+    mothion6.lipsync,shape,31,0.3
 
     mothion7.animation,7,0,0,300
-    mothion7.lipsync,shape,25,0.6
-    mothion7.lipsync,shape,26,0.8
-    mothion7.lipsync,shape,28,0.5
+    mothion7.lipsync,shape,28,0.6
+    mothion7.lipsync,shape,29,0.8
+    mothion7.lipsync,shape,31,0.5
     mothion7.nextmothion,0
 
     // Sorprendida
@@ -617,57 +617,57 @@ character02
     mothion8.lipsync,shape,-1
 
     mothion9.animation,9,1,1
-    mothion9.morph0,param,16,30
+    mothion9.morph0,param,19,30
     mothion9.morph0,key,0,0.0
     mothion9.morph0,key,3,1.0
     mothion9.morph0,key,5,0.0
-    mothion9.lipsync,shape,25,0.4
-    mothion9.lipsync,shape,26,0.6
-    mothion9.lipsync,shape,28,0.3
+    mothion9.lipsync,shape,28,0.4
+    mothion9.lipsync,shape,29,0.6
+    mothion9.lipsync,shape,31,0.3
 
     mothion10.animation,10,0,0,300
-    mothion10.lipsync,shape,25,0.6
-    mothion10.lipsync,shape,26,0.8
-    mothion10.lipsync,shape,28,0.5
+    mothion10.lipsync,shape,28,0.6
+    mothion10.lipsync,shape,29,0.8
+    mothion10.lipsync,shape,31,0.5
     mothion10.nextmothion,0
 
     // Ansiosa
     mothion11.animation,11,0,0,300
-    mothion11.lipsync,shape,25,0.15
-    mothion11.lipsync,shape,26,0.15
+    mothion11.lipsync,shape,28,0.15
+    mothion11.lipsync,shape,29,0.15
     mothion11.nextmothion,12
 
     mothion12.animation,12,1,1
-    mothion12.morph0,param,16,30
+    mothion12.morph0,param,19,30
     mothion12.morph0,key,0,0.0
     mothion12.morph0,key,3,1.0
     mothion12.morph0,key,8,0.0
-    mothion12.lipsync,shape,25,0.15
-    mothion12.lipsync,shape,26,0.15
+    mothion12.lipsync,shape,28,0.15
+    mothion12.lipsync,shape,29,0.15
 
     mothion13.animation,13,0,0,300
-    mothion13.lipsync,shape,25,0.3
-    mothion13.lipsync,shape,26,0.3
+    mothion13.lipsync,shape,28,0.3
+    mothion13.lipsync,shape,29,0.3
     mothion13.nextmothion,0
 
     // Deprimida
     mothion14.animation,14,0,0,300
-    mothion14.lipsync,shape,25,0.4
-    mothion14.lipsync,shape,28,0.3
+    mothion14.lipsync,shape,28,0.4
+    mothion14.lipsync,shape,31,0.3
     mothion14.nextmothion,15
 
     mothion15.animation,15,1,1
-    mothion15.morph0,param,16,20
+    mothion15.morph0,param,19,20
     mothion15.morph0,key,0,0.0
     mothion15.morph0,key,3,1.0
     mothion15.morph0,key,8,0.0
-    mothion15.lipsync,shape,25,0.3
-    mothion15.lipsync,shape,28,0.2
+    mothion15.lipsync,shape,28,0.3
+    mothion15.lipsync,shape,31,0.2
 
     mothion16.animation,16,0,0,300
-    mothion16.lipsync,shape,25,0.5
-    mothion16.lipsync,shape,26,0.2
-    mothion16.lipsync,shape,28,0.4
+    mothion16.lipsync,shape,28,0.5
+    mothion16.lipsync,shape,29,0.2
+    mothion16.lipsync,shape,31,0.4
     mothion16.nextmothion,0
 
     // Sonrisa
@@ -694,25 +694,25 @@ character02
     mothion23.nextmothion,24
 
     mothion24.animation,24,1,0
-    mothion24.lipsync,shape,25,0.2
-    mothion24.lipsync,shape,28,0.3
+    mothion24.lipsync,shape,28,0.2
+    mothion24.lipsync,shape,31,0.3
 
     mothion25.animation,25,0,0,300
     mothion25.nextmothion,0
 
     // Sonrisa burlona
     mothion26.animation,26,0,0,300
-    mothion26.lipsync,shape,25,0.4
     mothion26.lipsync,shape,28,0.4
+    mothion26.lipsync,shape,31,0.4
     mothion26.nextmothion,27
 
     mothion27.animation,27,1,0
-    mothion27.lipsync,shape,25,0.25
-    mothion27.lipsync,shape,28,0.2
+    mothion27.lipsync,shape,28,0.25
+    mothion27.lipsync,shape,31,0.2
 
     mothion28.animation,28,0,0,300
-    mothion28.lipsync,shape,25,0.4
     mothion28.lipsync,shape,28,0.4
+    mothion28.lipsync,shape,31,0.4
     mothion28.nextmothion,0
 
     // Apartar Mirada
@@ -721,12 +721,12 @@ character02
     mothion29.nextmothion,30
 
     mothion30.animation,30,1,0
-    mothion30.lipsync,shape,25,0.2
-    mothion30.lipsync,shape,28,0.3
+    mothion30.lipsync,shape,29,0.2
+    mothion30.lipsync,shape,31,0.3
 
     mothion31.animation,31,0,0,300
-    mothion31.lipsync,shape,25,0.2
-    mothion31.lipsync,shape,28,0.3
+    mothion31.lipsync,shape,28,0.2
+    mothion31.lipsync,shape,31,0.3
     mothion31.nextmothion,0
 
     // Cantando
@@ -735,7 +735,7 @@ character02
     mothion32.nextmothion,33
 
     mothion33.animation,33,1,1
-    mothion33.morph0,param,16,25
+    mothion33.morph0,param,19,25
     mothion33.morph0,key,0,0.0
     mothion33.morph0,key,3,1.0
     mothion33.morph0,key,8,0.0
@@ -751,21 +751,21 @@ character02
 
     // Confundida
     mothion36.animation,36,0,0,300
-    mothion36.lipsync,shape,26,0.25
-    mothion36.lipsync,shape,27,0.2
+    mothion36.lipsync,shape,29,0.25
+    mothion36.lipsync,shape,30,0.2
     mothion36.nextmothion,37
 
     mothion37.animation,37,1,1
-    mothion37.morph0,param,16,30
+    mothion37.morph0,param,19,30
     mothion37.morph0,key,0,0.0
     mothion37.morph0,key,3,1.0
     mothion37.morph0,key,5,0.0
-    mothion37.lipsync,shape,26,0.15
-    mothion37.lipsync,shape,27,0.1
+    mothion37.lipsync,shape,29,0.15
+    mothion37.lipsync,shape,30,0.1
 
     mothion38.animation,38,0,0,300
-    mothion38.lipsync,shape,26,0.55
-    mothion38.lipsync,shape,27,0.5
+    mothion38.lipsync,shape,29,0.55
+    mothion38.lipsync,shape,30,0.5
     mothion38.nextmothion,0
 
     // Reverencia
@@ -823,7 +823,7 @@ character03
 
     // Animacion Estatica
     mothion0.animation,0,1,1
-    mothion0.morph0,param,16,15
+    mothion0.morph0,param,17,15
     mothion0.morph0,key,0,0.0
     mothion0.morph0,key,3,1.0
     mothion0.morph0,key,8,0.0
@@ -848,24 +848,24 @@ character03
 
     // Avergonzada
     mothion5.animation,5,0,0,300
-    mothion5.lipsync,shape,25,0.6
-    mothion5.lipsync,shape,26,0.8
-    mothion5.lipsync,shape,28,0.5
+    mothion5.lipsync,shape,26,0.6
+    mothion5.lipsync,shape,27,0.8
+    mothion5.lipsync,shape,29,0.5
     mothion5.nextmothion,6
 
     mothion6.animation,6,1,1
-    mothion6.morph0,param,16,30
+    mothion6.morph0,param,17,30
     mothion6.morph0,key,0,0.0
     mothion6.morph0,key,3,1.0
     mothion6.morph0,key,8,0.0
-    mothion6.lipsync,shape,25,0.4
-    mothion6.lipsync,shape,26,0.6
-    mothion6.lipsync,shape,28,0.3
+    mothion6.lipsync,shape,26,0.4
+    mothion6.lipsync,shape,27,0.6
+    mothion6.lipsync,shape,29,0.3
 
     mothion7.animation,7,0,0,300
-    mothion7.lipsync,shape,25,0.6
-    mothion7.lipsync,shape,26,0.8
-    mothion7.lipsync,shape,28,0.5
+    mothion7.lipsync,shape,26,0.6
+    mothion7.lipsync,shape,27,0.8
+    mothion7.lipsync,shape,29,0.5
     mothion7.nextmothion,0
 
     // Sorprendida
@@ -874,57 +874,57 @@ character03
     mothion8.lipsync,shape,-1
 
     mothion9.animation,9,1,1
-    mothion9.morph0,param,16,30
+    mothion9.morph0,param,17,30
     mothion9.morph0,key,0,0.0
     mothion9.morph0,key,3,1.0
     mothion9.morph0,key,5,0.0
-    mothion9.lipsync,shape,25,0.4
-    mothion9.lipsync,shape,26,0.6
-    mothion9.lipsync,shape,28,0.3
+    mothion9.lipsync,shape,26,0.4
+    mothion9.lipsync,shape,27,0.6
+    mothion9.lipsync,shape,29,0.3
 
     mothion10.animation,10,0,0,300
-    mothion10.lipsync,shape,25,0.6
-    mothion10.lipsync,shape,26,0.8
-    mothion10.lipsync,shape,28,0.5
+    mothion10.lipsync,shape,26,0.6
+    mothion10.lipsync,shape,27,0.8
+    mothion10.lipsync,shape,29,0.5
     mothion10.nextmothion,0
 
     // Ansiosa
     mothion11.animation,11,0,0,300
-    mothion11.lipsync,shape,25,0.15
     mothion11.lipsync,shape,26,0.15
+    mothion11.lipsync,shape,27,0.15
     mothion11.nextmothion,12
 
     mothion12.animation,12,1,1
-    mothion12.morph0,param,16,30
+    mothion12.morph0,param,17,30
     mothion12.morph0,key,0,0.0
     mothion12.morph0,key,3,1.0
     mothion12.morph0,key,8,0.0
-    mothion12.lipsync,shape,25,0.15
     mothion12.lipsync,shape,26,0.15
+    mothion12.lipsync,shape,27,0.15
 
     mothion13.animation,13,0,0,300
-    mothion13.lipsync,shape,25,0.3
     mothion13.lipsync,shape,26,0.3
+    mothion13.lipsync,shape,27,0.3
     mothion13.nextmothion,0
 
     // Deprimida
     mothion14.animation,14,0,0,300
-    mothion14.lipsync,shape,25,0.4
-    mothion14.lipsync,shape,28,0.3
+    mothion14.lipsync,shape,26,0.4
+    mothion14.lipsync,shape,29,0.3
     mothion14.nextmothion,15
 
     mothion15.animation,15,1,1
-    mothion15.morph0,param,16,20
+    mothion15.morph0,param,17,20
     mothion15.morph0,key,0,0.0
     mothion15.morph0,key,3,1.0
     mothion15.morph0,key,8,0.0
-    mothion15.lipsync,shape,25,0.3
-    mothion15.lipsync,shape,28,0.2
+    mothion15.lipsync,shape,26,0.3
+    mothion15.lipsync,shape,29,0.2
 
     mothion16.animation,16,0,0,300
-    mothion16.lipsync,shape,25,0.5
-    mothion16.lipsync,shape,26,0.2
-    mothion16.lipsync,shape,28,0.4
+    mothion16.lipsync,shape,26,0.5
+    mothion16.lipsync,shape,27,0.2
+    mothion16.lipsync,shape,29,0.4
     mothion16.nextmothion,0
 
     // Sonrisa
@@ -951,25 +951,25 @@ character03
     mothion23.nextmothion,24
 
     mothion24.animation,24,1,0
-    mothion24.lipsync,shape,25,0.2
-    mothion24.lipsync,shape,28,0.3
+    mothion24.lipsync,shape,26,0.2
+    mothion24.lipsync,shape,29,0.3
 
     mothion25.animation,25,0,0,300
     mothion25.nextmothion,0
 
     // Sonrisa burlona
     mothion26.animation,26,0,0,300
-    mothion26.lipsync,shape,25,0.4
-    mothion26.lipsync,shape,28,0.4
+    mothion26.lipsync,shape,26,0.4
+    mothion26.lipsync,shape,29,0.4
     mothion26.nextmothion,27
 
     mothion27.animation,27,1,0
-    mothion27.lipsync,shape,25,0.25
-    mothion27.lipsync,shape,28,0.2
+    mothion27.lipsync,shape,26,0.25
+    mothion27.lipsync,shape,29,0.2
 
     mothion28.animation,28,0,0,300
-    mothion28.lipsync,shape,25,0.4
-    mothion28.lipsync,shape,28,0.4
+    mothion28.lipsync,shape,26,0.4
+    mothion28.lipsync,shape,29,0.4
     mothion28.nextmothion,0
 
     // Apartar Mirada
@@ -978,12 +978,12 @@ character03
     mothion29.nextmothion,30
 
     mothion30.animation,30,1,0
-    mothion30.lipsync,shape,25,0.2
-    mothion30.lipsync,shape,28,0.3
+    mothion30.lipsync,shape,26,0.2
+    mothion30.lipsync,shape,29,0.3
 
     mothion31.animation,31,0,0,300
-    mothion31.lipsync,shape,25,0.2
-    mothion31.lipsync,shape,28,0.3
+    mothion31.lipsync,shape,26,0.2
+    mothion31.lipsync,shape,29,0.3
     mothion31.nextmothion,0
 
     // Cantando
@@ -992,7 +992,7 @@ character03
     mothion32.nextmothion,33
 
     mothion33.animation,33,1,1
-    mothion33.morph0,param,16,25
+    mothion33.morph0,param,17,25
     mothion33.morph0,key,0,0.0
     mothion33.morph0,key,3,1.0
     mothion33.morph0,key,8,0.0
@@ -1008,21 +1008,21 @@ character03
 
     // Confundida
     mothion36.animation,36,0,0,300
-    mothion36.lipsync,shape,26,0.25
-    mothion36.lipsync,shape,27,0.2
+    mothion36.lipsync,shape,27,0.25
+    mothion36.lipsync,shape,28,0.2
     mothion36.nextmothion,37
 
     mothion37.animation,37,1,1
-    mothion37.morph0,param,16,30
+    mothion37.morph0,param,17,30
     mothion37.morph0,key,0,0.0
     mothion37.morph0,key,3,1.0
     mothion37.morph0,key,5,0.0
-    mothion37.lipsync,shape,26,0.15
-    mothion37.lipsync,shape,27,0.1
+    mothion37.lipsync,shape,27,0.15
+    mothion37.lipsync,shape,28,0.1
 
     mothion38.animation,38,0,0,300
-    mothion38.lipsync,shape,26,0.55
-    mothion38.lipsync,shape,27,0.5
+    mothion38.lipsync,shape,27,0.55
+    mothion38.lipsync,shape,28,0.5
     mothion38.nextmothion,0
 
     // Reverencia
@@ -1557,7 +1557,7 @@ character05
 
     // Configuracion de accesorios
     accessories.num,2
-    accessories0.shape,0,37
+    accessories0.shape,0,45
     accessories1.shape,0,0
 
     // Configuracion de seguimiento de camara

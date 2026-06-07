@@ -9,41 +9,45 @@ OnMouseMove
 	// Verificar pasa el mouse por el cuerpo principal
 	if reference3 == 0
 	{
-		// Caricia en el cuerpo principal
-		if reference4 != ""
+		// Acariciar si no esta bailando
+		if danceflag != 1
 		{
-			// Algo esta siendo acariciado
-			stroke++
-
-			// Si la cantidad de caricias alcanza cierto nivel, se considera "acariciado"
-			if stroke >= 64
+			// Caricia en el cuerpo principal
+			if reference4 != ""
 			{
-				if reference4 == "Head"
+				// Algo esta siendo acariciado
+				stroke++
+
+				// Si la cantidad de caricias alcanza cierto nivel, se considera "acariciado"
+				if stroke >= 64
 				{
-					OnChoiceSelect_STROKE
+					if reference4 == "Head"
+					{
+						OnChoiceSelect_STROKE
+					}
+					elseif reference4 == "Bust"
+					{
+						Y.CS(5)
+						"\0\s[5]Busto\e"
+						totalstrokes++
+						dailystrokes++
+					}
+					elseif reference4 == "Leg"
+					{
+						Y.CS(5)
+						"\0\s[5]Leg\e"
+						totalstrokes++
+						dailystrokes++
+					}
+					stroke = 0
 				}
-				elseif reference4 == "Bust"
-				{
-					Y.CS(5)
-					"\0\s[5]Busto\e"
-					totalstrokes++
-					dailystrokes++
-				}
-				elseif reference4 == "Leg"
-				{
-					Y.CS(5)
-					"\0\s[5]Leg\e"
-					totalstrokes++
-					dailystrokes++
-				}
+			}
+
+			// Ninguna parte definida esta siendo acariciada
+			else
+			{
 				stroke = 0
 			}
-		}
-
-		// Ninguna parte definida esta siendo acariciada
-		else
-		{
-			stroke = 0
 		}
 	}
 }
@@ -55,44 +59,30 @@ OnMouseMove
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnMouseClick
 OnMouseDoubleClick
 {
-	// Verificar reference3 para determinar si es el cuerpo principal
+	// El cuerpo esta siendo tocado
 	if reference3 == 0
 	{
-		// Golpear en la cara
-		if reference4 == "Face"
+		if danceflag == 1
 		{
-			Y.CS(3)
-			--
-			"\0\s[3]Auuh..\e"
-			"\0\s[3]:c\e"
-			"\0\s[3]Eso no es muy gentil de tu parte\e"
-			--
+			OpenDetailsDanceMenu
 		}
-
-		// Tocar cualquier parte del cuerpo
 		else
 		{
-			// Si esta bailando abrir menu de baile
-			if danceflag == 0
+			// Golpear en la cara
+			if reference4 == "Face"
 			{
-				OpenMainMenu
+				Y.CS(3)
+				--
+				"\0\s[3]Auuh..\e"
+				"\0\s[3]:c\e"
+				"\0\s[3]Eso no es muy gentil de tu parte\e"
+				--
 			}
 
-			// Abrir menu principal
+			// Mostrar menu normal
 			else
 			{
-				menucount = 0
-				"\0Menu de Baile\n\n/
-				Cancion actual: %current_song\n/
-				Autor: %author_song\n/
-				Duracion: %duration_song\n/
-				Volumen: %current_volume\n/
-				\![*]\q[%(MenuItemHalf('Cambiar Volumen')),CHANGEVOLUME]\n"
-				--
-				menucount = 0
-				--
-				"%(DispMenu)\![*]\q[%(MenuItemHalf('Detener Baile')),STOPDANCE]/
-				%(DispMenu)\![*]\q[%(MenuItemHalf('Continuar')),UWU]\e"
+				OpenMainMenu
 			}
 		}
 	}

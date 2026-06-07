@@ -2,9 +2,172 @@
 // Lectura del nombre de la cancion
 OnMusicPlay
 {
-	if reference1 == ''{
-		"\0\s[0]\![raise,On_Lip]La cancion que esta sonando es\![raise,On_Lip]....\n\![raise,On_Lip]%reference0.\![raise,On_Lip]\w9\w9\s[32]\e"
-	}else{
-		"\0\s[0]\![raise,On_Lip]La cancion que esta sonando es\![raise,On_Lip]....\n\![raise,On_Lip]%reference1 - %reference0.\![raise,On_Lip]\w9\w9\s[32]\e"
+	if danceflag != 1
+	{
+		if reference1 == ''
+		{
+			"\0\s[0]\![raise,On_Lip]La cancion que esta sonando es\![raise,On_Lip]....\n\![raise,On_Lip]%reference0.\![raise,On_Lip]\w9\w9\s[32]\e"
+		}
+		else
+		{
+			"\0\s[0]\![raise,On_Lip]La cancion que esta sonando es\![raise,On_Lip]....\n\![raise,On_Lip]%reference1 - %reference0.\![raise,On_Lip]\w9\w9\s[32]\e"
+		}
 	}
+}
+
+
+// Menu de Musica
+OpenDetailsDanceMenu
+{
+	menucount = 0
+	"\0Menu de Baile\n\n/
+	Cancion actual: %current_song\n/
+	Autor: %author_song\n/
+	Duracion: %minute_song:%second_song / %duration_song\n/
+	Volumen: %current_volume\n/
+	\![*]\q[%(MenuItemHalf('Cambiar Volumen')),CHANGEVOLUME]\n"
+	--
+	menucount = 0
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Detener Baile')),STOPDANCE]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Continuar')),UWU]\e"
+}
+OnChoiceSelect_OpenDanceMenu
+{
+	menucount = 0
+	--
+	"\0\![raise,On_Lip]Menu de Baile \![raise,On_Lip]\n"
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Levan Polkka')),DANCE(50)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('My Time')),DANCE(51)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Gwiyomi Dance')),DANCE(52)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Gangnam Style')),DANCE(53)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Billie Jean')),DANCE(54)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Say So')),DANCE(55)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Nico Nico Nii')),DANCE(56)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Triple Baka')),DANCE(57)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Dance of Corpse')),DANCE(58)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Freely Tomorrow')),DANCE(59)]\n"
+	--
+	menucount = 0
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenInteractMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
+}
+OnChoiceSelect_DANCE
+{
+	_option = TOINT(SUBSTR("%reference0",6,7))
+	danceflag = 1
+	aux_size = sizemiku
+	second_song = 0
+	minute_song = 0
+
+	// Metadatos cancion
+	case _option
+	{
+		when 50
+		{
+			current_song = "Levan Polkka"
+			author_song = "Hatsune Miku"
+			duration_song = "2:31"
+		}
+		when 51
+		{
+			current_song = "My Time"
+			author_song = "Hatsune Miku"
+			duration_song = "2:01"
+		}
+		when 52
+		{
+			current_song = "Gwiyomi Dance"
+			author_song = "Hari"
+			duration_song = "0:42"
+		}
+		when 53
+		{
+			if sizemiku <= 1
+			{
+				CHANGE_SIZE(1)
+			}
+			current_song = "Gangnam Style"
+			author_song = "PSY"
+			duration_song = "3:39"
+		}
+		when 54
+		{
+			if sizemiku <= 2
+			{
+				CHANGE_SIZE(2)
+			}
+			current_song = "Billie Jean"
+			author_song = "Michael Jackson"
+			duration_song = "5:16"
+		}
+		when 55
+		{
+			current_song = "Say So"
+			author_song = "Doja Cat"
+			duration_song = "3:58"
+		}
+		when 56
+		{
+			current_song = "Nico Nico Nii"
+			author_song = "Yazawa Nico"
+			duration_song = "0:52"
+		}
+		when 57
+		{
+			if sizemiku <= 2
+			{
+				CHANGE_SIZE(2)
+			}
+			current_song = "Triple Baka"
+			author_song = "Hatsune Miku"
+			duration_song = "2:53"
+		}
+		when 58
+		{
+			if sizemiku <= 1
+			{
+				CHANGE_SIZE(1)
+			}
+			current_song = "Dance of Corpse"
+			author_song = "Hatsune Miku"
+			duration_song = "3:40"
+		}
+		when 59
+		{
+			if sizemiku <= 1
+			{
+				CHANGE_SIZE(1)
+			}
+			current_song = "Freely Tomorrow"
+			author_song = "Hatsune Miku"
+			duration_song = "4:04"
+		}
+	}
+
+	// Reproducir animacion y musica 
+	Y.CS(_option)
+	song = "song" + _option + ".mp3"
+	"\0\![sound,play,sound/%(song),--volume=%(current_volume),--sound-only=true,--window=false]\s[%_option]\e"
+}
+OnChoiceSelect_CHANGEVOLUME
+{
+	input_mode = "changevolume"
+	"\0\![open,sliderinput,ID,-1,%(current_volume),1,100]\e"
+}
+OnChoiceSelect_STOPDANCE
+{
+	CHANGE_SIZE(aux_size)
+	danceflag = 0
+	Y.CS(99)
+	"\0\![sound,stop]\e"
+}
+OnSoundStop
+{
+	CHANGE_SIZE(aux_size)
+	danceflag = 0
+	Y.CS(99)
+	"\0Finalizo cancion\e"
 }

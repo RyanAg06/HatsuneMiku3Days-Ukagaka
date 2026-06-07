@@ -139,15 +139,20 @@ OnSecondChange
 		}
 	}
 
-	if mikireflag == 1 && reference1 == 0
+	// Calcular tiempo de musica
+	if danceflag == 1
 	{
-		// Fin del corte
-		EndMikireTalk
+		second_song++
+		if second_song >= 60
+		{
+			minute_song++
+			second_song = 0
+		}
 	}
-	if timerFlag == 2
-	{
-		OnTimerCounter
-	}
+
+	// Corte
+	if mikireflag == 1 && reference1 == 0 {EndMikireTalk}
+	if timerFlag == 2 {OnTimerCounter}
 	mikireflag = reference1
 }
 

@@ -71,25 +71,111 @@ On3DMothionChange : void
 }
 
 //---- Funcion de Prueba para Uka3D ----------------------------------------------------------------
+Y.CSZeroMove // Solicitud de Movimiento para Restaurar Superficie 0
+{
+	_nowSuf = mikuMothion
+	if _nowSuf >= 0 && _nowSuf <= 4 || _nowSuf >= 39 && _nowSuf <= 43 {
+		_nowSuf = -1
+	}elseif _nowSuf == 6 {
+		_nowSuf++
+	}elseif _nowSuf == 9 {
+		_nowSuf++
+	}elseif _nowSuf == 12 {
+		_nowSuf++
+	}elseif _nowSuf == 15 {
+		_nowSuf++
+	}elseif _nowSuf == 18 {
+		_nowSuf++
+	}elseif _nowSuf == 21 {
+		_nowSuf++
+	}elseif _nowSuf == 24 {
+		_nowSuf++
+	}elseif _nowSuf == 27 {
+		_nowSuf++
+	}elseif _nowSuf == 30 {
+		_nowSuf++
+	}elseif _nowSuf == 33 {
+		_nowSuf++
+	}elseif _nowSuf == 37 {
+		_nowSuf++
+	}else {
+		_nowSuf = 0
+	}
+	// if _nowSuf >= 0 && _nowSuf <= 4 || _nowSuf >= 39 && _nowSuf <= 43 {
+	// 	_nowSuf = -1
+	// }
+	// elseif _nowSuf == 5 || _nowSuf == 6{
+	// 	_nowSuf++
+	// }elseif _nowSuf == 8 || _nowSuf == 9{
+	// 	_nowSuf++
+	// }elseif _nowSuf == 11 || _nowSuf == 12 {
+	// 	_nowSuf++
+	// }elseif _nowSuf == 14 || _nowSuf == 15 {
+	// 	_nowSuf++
+	// }elseif _nowSuf == 17 || _nowSuf == 18 {
+	// 	_nowSuf++
+	// }elseif _nowSuf == 20 ||_nowSuf == 21 {
+	// 	_nowSuf++
+	// }elseif _nowSuf == 23 || _nowSuf == 24 {
+	// 	_nowSuf++
+	// }elseif _nowSuf == 26 || _nowSuf == 27 {
+	// 	_nowSuf++
+	// }elseif _nowSuf == 29 || _nowSuf == 30 {
+	// 	_nowSuf++
+	// }elseif _nowSuf == 32 || _nowSuf == 33 {
+	// 	_nowSuf++
+	// }elseif _nowSuf == 36 || _nowSuf == 37 {
+	// 	_nowSuf++
+	// }
+	// else {
+	// 	_nowSuf = 0
+	// }
+
+	_nowSuf
+}
+
+Y.CSAS // Cambio de Superficie con Sincronizacion
+{
+	if _argc == 2{
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "setsync", _argv[0], _argv[1] )
+	}elseif _argc == 3{
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "setsync", _argv[0], _argv[1], _argv[2] )
+	}
+}
+
 Y.CS // Cambio de Modelo 3D
 {
-	if _argv[0] == 0 {
-		if _argc == 2{
+	if _argv[0] == 0
+	{
+		if _argc == 2
+		{
 			FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "set", 0, _argv[1] )
-		}else{
+		}
+		else
+		{
 			_argv[0] = Y.CSZeroMove
-			if _argv[0] == -1{
+			if _argv[0] == -1
+			{
 				return
-			}elseif _argv[0] == 0{
+			}
+			elseif _argv[0] == 0
+			{
 				FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "set", 0, 200 )
-			}else{
+			}
+			else
+			{
 				FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "set", _argv[0] )
 			}
 		}
-	}else{
-		if _argc == 1{
+	}
+	else
+	{
+		if _argc == 1
+		{
 			FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "set", _argv[0] )
-		}elseif _argc == 2{
+		}
+		elseif _argc == 2
+		{
 			FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "set", _argv[0], _argv[1] )
 		}
 	}
@@ -126,15 +212,6 @@ On_AC
 	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "acce", "set", reference[0], reference[1])
 }
 
-Y.CSAS // Cambio de Superficie con Sincronizacion
-{
-	if _argc == 2{
-		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "setsync", _argv[0], _argv[1] )
-	}elseif _argc == 3{
-		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "setsync", _argv[0], _argv[1], _argv[2] )
-	}
-}
-
 On_CSAS // Wrapper Y.CSAS para raise
 {
 	if reference[2] == ""
@@ -156,40 +233,6 @@ On_LipEnd // Detener Sincronizacion Labial
 {
 	lipflag = 0
 	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "lipsync", 0)
-}
-
-
-Y.CSZeroMove // Solicitud de Movimiento para Restaurar Superficie 0
-{
-	_nowSuf = mikuMothion
-	if _nowSuf >= 0 && _nowSuf <= 4 || _nowSuf >= 39 && _nowSuf <= 43 {
-		_nowSuf = -1
-	}elseif _nowSuf == 6 {
-		_nowSuf++
-	}elseif _nowSuf == 9 {
-		_nowSuf++
-	}elseif _nowSuf == 12 {
-		_nowSuf++
-	}elseif _nowSuf == 15 {
-		_nowSuf++
-	}elseif _nowSuf == 18 {
-		_nowSuf++
-	}elseif _nowSuf == 21 {
-		_nowSuf++
-	}elseif _nowSuf == 24 {
-		_nowSuf++
-	}elseif _nowSuf == 27 {
-		_nowSuf++
-	}elseif _nowSuf == 30 {
-		_nowSuf++
-	}elseif _nowSuf == 33 {
-		_nowSuf++
-	}elseif _nowSuf == 37 {
-		_nowSuf++
-	}else {
-		_nowSuf = 0
-	}
-	_nowSuf
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////

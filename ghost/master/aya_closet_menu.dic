@@ -3,6 +3,8 @@
 
 // ARMARIO
 ToolTip_OpenClosetMenu {"Cambiar apariencia de Miku"}
+ToolTip_OpenClothMenu {"Ver conjuntos de ropa"}
+ToolTip_CHANGE_ACCESORY {"Haz que Miku use lentes"}
 OnChoiceSelect_OpenClosetMenu
 {
 	menucount = 0
@@ -59,12 +61,12 @@ OnChoiceSelect_CLOTH
 	// Evaluar bodycloth
 	if bodycloth >= 0 && bodycloth <= 5
 	{
-		"\![raise,On_CC,%bodycloth]\![raise,On_AC,0,%meganeflag]\c\![raise,On_CS,5]\e"
+		"\0\![raise,On_CC,%bodycloth]\![raise,On_AC,0,%meganeflag]\c\![raise,On_CS,5]\s[5]\e"
 	}
 	else
 	{
 		meganeflag = 0
-		"\![raise,On_CC,%bodycloth]\![raise,On_AC,0,0]\c\![raise,On_CS,5]\e"
+		"\0\![raise,On_CC,%bodycloth]\![raise,On_AC,0,0]\c\![raise,On_CS,5]\s[5]\e"
 	}
 }
 OnChoiceSelect_CHANGE_ACCESORY

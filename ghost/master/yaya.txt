@@ -17,7 +17,6 @@ dic, aya_closet_menu.dic
 dic, aya_miku_state_menu.dic
 dic, aya_options_menu.dic
 dic, aya_debug_menu.dic
-dic, aya_dance_menu.dic
 dic, aya_menu.dic			    // Diccionario de procesamiento de menus
 dic, aya_aprication.dic			// Aplicacion de uso general / Deriva / Diccionario de setas
 dic, aya_etc.dic			    // Diccionarios de eventos diversos

@@ -1,6 +1,7 @@
 
 
 // DEBUG
+ToolTip_OpenDebugMenu {"Ver opciones avanzadas"}
 ToolTip_DEBUGINFO {"Mostrar info debug"}
 ToolTip_OpenMotionTester {"Prueba todas las animaciones disponibles"}
 ToolTip_OpenAchievementsDebugMenu {"Activa o desactiva los logros"}
@@ -8,17 +9,33 @@ ToolTip_OpenVariablesMenu {"Cambia todas las variables del sistema"}
 OnChoiceSelect_OpenDebugMenu
 {
 	menucount = 0
+	_fps_text = ""
+	if fpsflag == 1
+	{
+		_fps_text = "Ocultar FPS"
+	}
+	else
+	{
+		_fps_text = "Mostrar FPS"
+	}
 	--
 	"\0\![raise,On_Lip]Menu Debug \![raise,On_Lip]\n"
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Probar Animaciones')),OpenMotionTester]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Gestionar Logros')),OpenAchievementsDebugMenu]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Gestionar Variables')),OpenVariablesMenu]\n\n\n\n"
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Gestionar Variables')),OpenVariablesMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf(_fps_text)),FPS]\n\n\n"
 	--
 	menucount = 0
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenMainMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
+}
+OnChoiceSelect_FPS
+{
+	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "debuginfo", "change" )
+	if fpsflag == 1 {fpsflag = 0}
+	else {fpsflag = 1}
 }
 OnChoiceSelect_OpenMotionTester
 {
@@ -68,6 +85,8 @@ OnChoiceSelect_OpenMotionTester
 OnChoiceSelect_PLAYMOTHION
 {
 	_mothion = TOINT(SUBSTR("%reference0",12,13))
-	Y.CS(_mothion)
+	// Y.CS(_mothion)
+	// Y.CSAS("uka3d_suf",_mothion)
+	"\0\![raise,On_CS,%_mothion]\s[%_mothion]\e"
 	OnChoiceSelect_OpenMotionTester()
 }
