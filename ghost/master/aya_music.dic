@@ -57,6 +57,16 @@ OnChoiceSelect_OpenDanceMenu
 OnChoiceSelect_DANCE
 {
 	_option = TOINT(SUBSTR("%reference0",6,7))
+
+	// Activar bandera de cancion para desbloqueo de logro
+	songs_listen[_option - 50] = 1
+	_listen = 0
+	foreach songs_listen; _actual 
+	{
+		if _actual == 1 {_listen++}
+		if _listen >= 10 {UNLOCK_ACHIEVEMENT(7)}
+	}
+
 	danceflag = 1
 	aux_size = sizemiku
 	second_song = 0
@@ -85,20 +95,14 @@ OnChoiceSelect_DANCE
 		}
 		when 53
 		{
-			if sizemiku <= 1
-			{
-				CHANGE_SIZE(1)
-			}
+			if sizemiku <= 1 {CHANGE_SIZE(1)}
 			current_song = "Gangnam Style"
 			author_song = "PSY"
 			duration_song = "3:39"
 		}
 		when 54
 		{
-			if sizemiku <= 2
-			{
-				CHANGE_SIZE(2)
-			}
+			if sizemiku <= 2 {CHANGE_SIZE(2)}
 			current_song = "Billie Jean"
 			author_song = "Michael Jackson"
 			duration_song = "5:16"
@@ -117,30 +121,21 @@ OnChoiceSelect_DANCE
 		}
 		when 57
 		{
-			if sizemiku <= 2
-			{
-				CHANGE_SIZE(2)
-			}
+			if sizemiku <= 2 {CHANGE_SIZE(2)}
 			current_song = "Triple Baka"
 			author_song = "Hatsune Miku"
 			duration_song = "2:53"
 		}
 		when 58
 		{
-			if sizemiku <= 1
-			{
-				CHANGE_SIZE(1)
-			}
+			if sizemiku <= 1 {CHANGE_SIZE(1)}
 			current_song = "Dance of Corpse"
 			author_song = "Hatsune Miku"
 			duration_song = "3:40"
 		}
 		when 59
 		{
-			if sizemiku <= 1
-			{
-				CHANGE_SIZE(1)
-			}
+			if sizemiku <= 1 {CHANGE_SIZE(1)}
 			current_song = "Freely Tomorrow"
 			author_song = "Hatsune Miku"
 			duration_song = "4:04"
@@ -157,17 +152,14 @@ OnChoiceSelect_CHANGEVOLUME
 	input_mode = "changevolume"
 	"\0\![open,sliderinput,ID,-1,%(current_volume),1,100]\e"
 }
-OnChoiceSelect_STOPDANCE
-{
-	CHANGE_SIZE(aux_size)
-	danceflag = 0
-	Y.CS(99)
-	"\0\![sound,stop]\e"
-}
+OnChoiceSelect_STOPDANCE {STOPDANCE}
 OnSoundStop
 {
-	CHANGE_SIZE(aux_size)
-	danceflag = 0
-	Y.CS(99)
-	"\0Finalizo cancion\e"
+	if danceflag == 1
+	{
+		CHANGE_SIZE(aux_size)
+		danceflag = 0
+		Y.CS(99)
+		"\0Finalizo cancion\e"
+	}
 }

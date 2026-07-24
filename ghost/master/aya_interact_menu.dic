@@ -37,55 +37,8 @@ OnChoiceSelect_OpenInteractMenu
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenMainMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
-OnChoiceSelect_TALK
-{
-	if dailyconversations >= 10
-	{
-		"\0Creo ya platicamos suficiente por hoy \w3. \w3. \w3.\e"
-	}
-	else
-	{
-		"\0"
-		--
-		"Conversacion 1"
-		"Conversacion 2"
-		"Conversacion 3"
-		"Conversacion 4"
-		"Conversacion 5"
-		"Conversacion 6"
-		"Conversacion 7"
-		"Conversacion 8"
-		"Conversacion 9"
-		"Conversacion 10"
-		--
-		"\e"
-		attitude++
-		if dailyconversations == 4 || dailyconversations == 8 {trust++}
-	}
-	dailyconversations++
-	totalconversations++
-}
-OnChoiceSelect_STROKE
-{
-	if dailystrokes >= 8 && dailystrokes <= 10
-	{
-		"\0Esto empieza a ser molesto \w3. \w3. \w3.\e"
-	}
-	elseif dailystrokes >= 11
-	{
-		"\0Mmmm \w3. \w3. \w3Podrias dejar de hacerlo, por favor \e"
-		attitude--
-	}
-	else
-	{
-		Y.CS(2)
-		"\0\s[2]Creo que me empiezo a sentir mejor\e"
-		attitude += 2
-		if dailystrokes == 3 || dailystrokes == 7 {trust++}
-	}
-	dailystrokes++
-	totalstrokes++
-}
+OnChoiceSelect_TALK {INCREASE_TALKS}
+OnChoiceSelect_STROKE {INCREASE_STROKES}
 OnChoiceSelect_OpenTouchMenu
 {
 	menucount = 0
@@ -302,6 +255,8 @@ OnChoiceSelect_OpenGamesMenu
 OnChoiceSelect_WATCH
 {
 	menucount = 0
+	watchcounter++
+	if watchcounter >= 10 {UNLOCK_ACHIEVEMENT(5)}
 
 	// Generar numero aleatorio
 	_rand = RAND(4)

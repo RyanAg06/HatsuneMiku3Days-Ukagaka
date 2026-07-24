@@ -1,17 +1,14 @@
-///////// Archivo Plantilla de Fantasma
-///////// Diccionario de varios eventos
-///////// escrito por umeici.
 
-//**** Instalacion relacionada *****************************************************************
-
-//---- Mensaje durante la instalacion -------------------------------------------------------
+// Mensaje durante la instalacion
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnInstallBegin
 OnInstallBegin
 {
 	Y.CS(0)
 	"\0\s[0]Instalando en este momento.\e"
 }
 
-// Mensaje de instalacion completada 
+// Mensaje de instalacion completada
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnInstallComplete
 OnInstallComplete
 {
 	Y.CS(17)
@@ -34,63 +31,66 @@ OnInstallComplete
 		"Plugin"
 	}
 	--
-	"La instalacion de '%reference1' se ha completado correctamente.\e"
+	"La instalacion del '%reference1' se ha completado correctamente.\e"
 }
 
-//---- Mensaje de fallo en la instalacion -------------------------------------------------------
+// Mensaje de fallo en la instalacion
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnInstallFailure
 OnInstallFailure
 {
 	Y.CS(11)
 	"\0\s[11]\![raise,On_Lip]La instalacion ha fallado.\![raise,On_Lip]\w9\n\n\![raise,On_Lip]La razon parece ser %reference0\![raise,On_Lip]\w3・\w3・\w3・。\e"
 }
 
-//---- Rechazo de instalacion (era un archivo para otro fantasma) -------------------------
+// Rechazo de instalacion (era un archivo para otro fantasma)
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnInstallRefuse
 OnInstallRefuse
 {
 }
 
-
-//**** Desaparicion relacionada *************************************************************************
-
-//---- Instruccion de desaparicion -------------------------------------------------------------------------
+// Seleccion de borrado
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnVanishSelecting
 OnVanishSelecting
 {
 	Y.CS(20)
 	"\0\s[20]\![raise,On_Lip]Entonces\![raise,On_Lip]\w3・\w3・\w3・\![raise,On_Lip]es hora de despedirnos.\![raise,On_Lip]\e"
 }
 
-//---- Inicio de desaparicion -------------------------------------------------------------------------
+// Confirmacion de borrado
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnVanishSelected
 OnVanishSelected
 {
 	Y.CS(0)
 	"\0\s[0]\![raise,On_Lip]Entendido.\![raise,On_Lip]\w5/
-		\![raise,On_CS,17]\s[17]\![raise,On_Lip]Gracias por todo hasta ahora.\![raise,On_Lip]\w6\![raise,On_Lip]Nos vemos en algun lugar.\![raise,On_Lip]\w9\w9\![embed,OnUnload,0]\e"
+	\![raise,On_CS,17]\s[17]\![raise,On_Lip]Gracias por todo hasta ahora.\![raise,On_Lip]\w6\![raise,On_Lip]Nos vemos en algun lugar.\![raise,On_Lip]\w9\w9\![embed,OnUnload,0]\e"
 }
 
-//---- Cancelacion de desaparicion -------------------------------------------------------------------------
+// Cancelacion de borrado
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnVanishCancel
 OnVanishCancel
 {
 	Y.CS(17)
+	UNLOCK_ACHIEVEMENT(12)
 	"\0\s[17]\![raise,On_Lip]Gracias. Podre quedarme un poco mas al lado del %username\![raise,On_Lip]\w3・\w3・\w3・。\e"
 }
 
-//---- Otro fantasma desaparecio y cambio a mi -----------------------------------------
+// Otro fantasma desaparecio y cambio a mi
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnVanished
 OnVanished
 {
 	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "create", sakurahwnd, SHIORI3FW.ShellPath, 0, 0, "vanished")
 }
 
-
-//**** Verificacion de correo *******************************************************************
-
-//---- Inicio de verificacion de correo ---------------------------------------------------------------
+// Inicio de verificacion de correo
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnBIFFBegin
 OnBIFFBegin
 {
 	Y.CS(0)
 	"\0\s[0]\![raise,On_Lip]Voy a verificar si hay cartas.\![raise,On_Lip]\e"
 }
 
-//---- Verificacion de correo exitosa ---------------------------------------------------------------
+// Verificacion de correo exitosa
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnBIFFComplete
 OnBIFFComplete
 {
 	if reference0 == 0
@@ -107,7 +107,8 @@ OnBIFFComplete
 	}
 }
 
-//---- Fallo en verificacion de correo ---------------------------------------------------------------
+// Fallo en verificacion de correo
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnBIFFFailure
 OnBIFFFailure
 {
 	if reference0 == "timeout"
@@ -136,10 +137,8 @@ OnBIFFFailure
 	}
 }
 
-
-//**** Actualizacion de red *****************************************************************
-
-//---- Inicio de actualizacion de red -------------------------------------------------------------
+// Inicio de actualizacion de red
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnUpdateBegin
 OnUpdateBegin
 {
 	Y.CS(20)
@@ -367,8 +366,8 @@ OnSNTPCompare
 	else
 	{
 		"\0\n\s[0]\![raise,On_Lip]Hay una diferencia de %reference3 segundos.\![raise,On_Lip]\n\n/
-		\q0[OnSNTPEXECUTE][Sincronizar hora]/
-		\q1[OnSNTPCANCEL][Dejar como esta]\e"
+		\q[OnSNTPEXECUTE][Sincronizar hora]/
+		\q[OnSNTPCANCEL][Dejar como esta]\e"
 	}
 }
 

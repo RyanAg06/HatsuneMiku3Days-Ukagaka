@@ -1,30 +1,26 @@
-///////// Archivo Plantilla de Fantasma
-///////// Diccionario de aplicaciones generales/dorif/kinoko
-///////// escrito por umeici.
 
-//**** Aplicaciones generales *************************************************************
-
-//---- Inicio -----------------------------------------------------------------------------
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event_ex.html#OnApplicationBoot
 OnApplicationBoot
 {
-	"\0\s[0]\![raise,On_Lip]Iniciando %reference0.\![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]Iniciando %reference0.\![raise,On_Lip]\e"
 }
 
-//---- Finalizacion -----------------------------------------------------------------------------
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event_ex.html#OnApplicationBoot
 OnApplicationClose
 {
-	"\0\s[0]\![raise,On_Lip]Cerrando %reference0.\![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]Cerrando %reference0.\![raise,On_Lip]\e"
 }
 
-//---- Apertura de archivo -----------------------------------------------------------------
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event_ex.html#OnApplicationFileOpen
 OnApplicationFileOpen
 {
-	"\0\s[0]\![raise,On_Lip]He abierto %reference1.\![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]He abierto %reference1.\![raise,On_Lip]\e"
 }
 
-//---- Bateria baja -----------------------------------------------------------------
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnBatteryLow
 OnBatteryLow
 {
+	// Verificar que no este bailando
 	if danceflag != 1 {
 		Y.CS(11)
 		"\0\s[11]\![raise,On_Lip]Se ha detectado bateria baja. %username, tenga cuidado.\![raise,On_Lip]\e"
@@ -34,6 +30,7 @@ OnBatteryLow
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnBatteryChargingStart
 OnBatteryChargingStart
 {
+	// Verificar que no este bailando
 	if danceflag != 1 {
 		Y.CS(1)
 		"Comenzando carga de bateria"

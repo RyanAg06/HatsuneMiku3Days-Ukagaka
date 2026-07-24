@@ -132,9 +132,15 @@ OnSecondChange
 		minutesplayed++
 		secondsplayed = 0
 
+		interruptioncounter = 0
+		bustcounter = 0
+		hitcounter = 0
+		watchcounter = 0
+
 		if minutesplayed >= 60
 		{
 			hoursplayed++
+			if hoursplayed >= 50 {UNLOCK_ACHIEVEMENT(6)}
 			minutesplayed = 0
 		}
 	}

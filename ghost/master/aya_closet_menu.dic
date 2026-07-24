@@ -43,6 +43,15 @@ OnChoiceSelect_CLOTH
 {
 	_option = TOINT(SUBSTR("%reference0",6,7))
 
+	// Activar bandera de ropa para desbloqueo de logro
+	cloths_used[_option] = 1
+	_used = 0
+	foreach cloths_used; _actual
+	{
+		if _actual = 1 {_used++}
+		if _used >= 6 {UNLOCK_ACHIEVEMENT(11)}
+	}
+
 	// Evaluar parametro
 	if _option == 99
 	{

@@ -58,11 +58,11 @@ OnChoiceSelect_OpenMainMenu {OpenMainMenu}
 OpenMainMenu
 {
     menucount = 0
-	"\0\![raise,On_CS,0]\s[0]\f[color,#275a58]"
+	"\0\![raise,On_CS,0]\s[0]"
 	--
-	"\![raise,On_Lip]Hola %username_san, que necesitas?\![raise,On_Lip]\n"
-	"\![raise,On_Lip]%username_san, que sucede?\![raise,On_Lip]\n"
-	"\![raise,On_Lip]Si? %username_san\![raise,On_Lip]\n"
+	"\![raise,On_Lip]Hola %username_san, que necesitas? \![raise,On_Lip]\n"
+	"\![raise,On_Lip]%username_san, que sucede? \![raise,On_Lip]\n"
+	"\![raise,On_Lip]Si? %username_san \![raise,On_Lip]\n"
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Interactuar')),OpenInteractMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Armario')),OpenClosetMenu]/
@@ -112,12 +112,11 @@ OnUserInput
 		if _input == "YES" || _input == "yes" || _input == "Yes" || _input == "y"
 		{
 			debugmenu = 1
-			"\0\![raise,On_CS,20]\![raise,On_Lip]Asi que quieres ver como funciono? \w3. \w3. \w3. \![raise,On_CS,0]correcto \![raise,On_Lip]\e"
+			"\0\![raise,On_CS,20]\s[20]\![raise,On_Lip]Asi que quieres ver como funciono? \w3・\w3・\w3・。\![raise,On_CS,0]correcto \![raise,On_Lip]\e"
 		}
 		else
 		{
-			Y.CS(36)
-			"\0\s[36]\![raise,On_Lip]Creo no te entendi bien \![raise,On_Lip]\e"
+			"\0\![raise,On_CS,20]\s[36]\![raise,On_Lip]Creo no te entendi bien \![raise,On_Lip]\e"
 		}
 	}
 
@@ -128,9 +127,9 @@ OnUserInput
 		_input = reference0
 		if _input == "YES" || _input == "yes" || _input == "Yes" || _input == "y"
 		{  
-			FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "allreset")
 			OnFirstBoot
-			"\0\cEliminando datos por favor espere \w3. \w3. \w3.\e"
+			UNLOCK_ACHIEVEMENT(14)
+			"\0Eliminando datos por favor espere\w3・\w3・\w3・。\e"
 		}
 		else
 		{

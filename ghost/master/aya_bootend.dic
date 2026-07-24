@@ -17,23 +17,65 @@ OnFirstBoot
 	sizemiku 		 = 0	// Tamano de Miku
 	lightmanual		 = 0	// Mostrar manual de luz
 	attitude	     = 80   // Nivel de felicidad
-	trust        	 = 0    // Confianza 
+	trust        	 = 0    // Confianza
 	debugmenu		 = 0    // Modo Debug
 	actualday		 = day  // Obtener dia actual
 	second_song      = 0    // Segundero para la musica
 	minute_song      = 0	// Minutero para la musica
-	current_volume 	 = 100    // Volumen de musica inicial
+	current_volume 	 = 100  // Volumen de musica inicial
 	author_song      = ""   // Autor de la cancion
 	duration_song    = ""   // Duracion de la cancion
 	totalconversations = 0  // Numero total de conversaciones
 	dailyconversations = 0  // Conversaciones del dia
 	totalstrokes     = 0    // Numero total de caricias
 	dailystrokes	 = 0    // Caricias del dia
+	watchcounter     = 0    // Obsercaciones acumuladas
+	hitcounter       = 0    // Golpes acumulados
+	bustcounter      = 0	// Toques en el busto acumulados
+	interruptioncounter = 0 // Veces que has interrumpido a Miku
 	secondsplayed    = 0    // Segundos transcurridos
 	minutesplayed    = 0	// Minutos jugados
 	hoursplayed      = 0	// Horas jugadas
 	input_mode       = "name" 	// Bandera para ver que editar
 	state            = "happy"  // Estado de Miku
+	level_state      = 3        // 3=happy   2=neutral     1=angry
+	cloths_used      = (0, 0, 0, 0, 0, 0) // Bandera de ropas usadas
+	songs_listen    = (0, 0, 0, 0, 0, 0, 0, 0, 0) // Bandera de canciones escuchadas
+	achievements = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) // Lista de logros
+	achievement_name = ("", "", "", "", "", "", "", "", "", "", "", "", "", "", "")
+	achievement_desc = ("", "", "", "", "", "", "", "", "", "", "", "", "", "", "")
+	achievement_name[0]  = "Alma de la fiesta"
+	achievement_desc[0]  = "Sube la confianza y la actitud al 100%"
+	achievement_name[1]  = "Madrugador"
+	achievement_desc[1]  = "Abre a Miku en horario nocturno (1-3 am)"
+	achievement_name[2]  = "Acariciador"
+	achievement_desc[2]  = "Acaricia a Miku 100 veces"
+	achievement_name[3]  = "Gran Platicador"
+	achievement_desc[3]  = "Ten 100 conversaciones con Miku"
+	achievement_name[4]  = "Manos inquietas"
+	achievement_desc[4]  = "Toca el busto de Miku 10 veces seguidas"
+	achievement_name[5]  = "Fisgon"
+	achievement_desc[5]  = "Observa a Miku 10 veces seguidas"
+	achievement_name[6]  = "Mejor amigo"
+	achievement_desc[6]  = "Ten a Miku 50 horas en tu escritorio"
+	achievement_name[7]  = "Melomano"
+	achievement_desc[7]  = "Escucha todos los bailes de Miku"
+	achievement_name[8]  = "Pervertido"
+	achievement_desc[8]  = "Toca la 'Parte de Miku'"
+	achievement_name[9]  = "Sin Modales"
+	achievement_desc[9]  = "Interrumpe el dialogo de Miku 5 veces"
+	achievement_name[10] = "Completista"
+	achievement_desc[10] = "Consigue todos los logros!"
+	achievement_name[11] = "Una verdadera modelo"
+	achievement_desc[11] = "Usa todos los conjuntos de ropa"
+	achievement_name[12] = "Con eso no se juega"
+	achievement_desc[12] = "Cancela la eliminacion de Miku"
+	achievement_name[13] = "Machista"
+	achievement_desc[13] = "Golpea a Miku 10 veces"
+	achievement_name[14] = "Fue bueno mientras duro"
+	achievement_desc[14] = "Confirma el reinicio de Miku"
+
+
 
 	// Verificar contador Vanish para determinar si es realmente el primer inicio
 	if reference0 == 0
@@ -79,6 +121,13 @@ On3DBoot
 	// Generar estado de animo aleatorio cada dia
 	if actualday != day
 	{
+		// Cambiar de ropa aleatoriamente cada dia
+		_nowcloth = bodycloth
+		while _nowcloth == bodycloth
+		{
+			bodycloth = RAND(6)
+		}
+
 		actualday = day
 		dailystrokes = 0
 		dailyconversations = 0
@@ -86,7 +135,9 @@ On3DBoot
 	}
 
 
-	
+
+
+
 	// Cambio de Shell
 	if bodycloth >= 0 && bodycloth <= 5
 	{
@@ -257,6 +308,8 @@ On3DBoot
 			\![raise,On_CS,36]\s[36]Sigues trabajando?\e"
 		}
 	}
+
+	if hour >= 1 && hour <= 3 {UNLOCK_ACHIEVEMENT(1)}
 }
 
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnClose

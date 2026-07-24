@@ -69,30 +69,39 @@ OnChoiceSelect_OpenTalkIntervalMenu
 {
 	menucount = 0
 	--
-	"\0\![raise,On_Lip]Menu de configuracion \![raise,On_Lip]\n"
+	"\0\![raise,On_Lip]Acaso es porque hablo demasiado? \![raise,On_Lip]\n"
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Silencio')),TALKINTERVAL(0000)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('1 Minuto')),TALKINTERVAL(0060)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('5 Minutos')),TALKINTERVAL(0300)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('15 Minutos')),TALTALKINTERVAL(0900)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('15 Minutos')),TALKINTERVAL(0900)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('30 Minutos')),TALKINTERVAL(1800)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('1 Hora')),TALTALKINTERVAL(3600)]\e"
+	%(DispMenu)\![*]\q[%(MenuItemHalf('1 Hora')),TALKINTERVAL(3600)]\n\n\n"
+	--
+	menucount = 0
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenOptionsMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
 OnChoiceSelect_TALKINTERVAL
 {
-	aitalkinterval = TOINT(SUBSTR("%reference0",5,9))
-	_talk_time = aitalkinterval / 60
+	_talk_time = TOINT(SUBSTR("%reference0",13,17))
+	aitalkinterval = _talk_time / 60
 
-	if _talk_time == 0
+	if aitalkinterval == 0
 	{
 		Y.CS(20)
 		"\0\s[20]Haaah~\w3・\w3・\w3・\w3。\w6\n/
-		\![raise,On_Lip]Entendido me quedare en silencio.\nHablame si necesitas algo.\![raise,On_Lip]\e"
+		\![raise,On_Lip]Entendido me quedare en silencio.\nHablame si necesitas algo.\![raise,On_Lip]\n\n\n\n\n/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenTalkIntervalMenu]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
 	}
 	else
 	{
 		Y.CS(17)
-		"\0\s[17]\![raise,On_Lip]Entendido %username_san, frecuencia de habla cambiado a %_talk_time min.\![raise,On_Lip]\e"
+		"\0\s[17]\![raise,On_Lip]Entendido %username_san, frecuencia de habla cambiado a %aitalkinterval min.\![raise,On_Lip]\n\n\n\n\n\n/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenTalkIntervalMenu]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
 	}
 }
 OnChoiceSelect_CHANGETOPMOST
@@ -101,13 +110,17 @@ OnChoiceSelect_CHANGETOPMOST
 	{
 		topmost = 1
 		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "topmost", "true" )
-		"\0\![raise,On_Lip]Correcto, me mostrare siempre enfrente \![raise,On_Lip].\e"
+		"\0\![raise,On_Lip]Correcto, me mostrare siempre enfrente \![raise,On_Lip].\n\n\n\n\n\n\n/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenOptionsMenu]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
 	}
 	else
 	{
 		topmost = 0
 		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "topmost", "false" )
-		"\0\![raise,On_Lip]Esta bien, me ocultare para no distraerte \![raise,On_Lip].\e"
+		"\0\![raise,On_Lip]Esta bien, me ocultare para no distraerte \![raise,On_Lip].\n\n\n\n\n\n\n/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenOptionsMenu]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
 	}
 }
 OnChoiceSelect_RESETCAMERA
@@ -123,17 +136,18 @@ OnChoiceSelect_CHANGECAMERA
 	{
 		cameraflag = 0
 		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "camera", "false" )
-		"\0\![raise,On_Lip]He desactivado el control de camara.\![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]He desactivado el control de camara.\![raise,On_Lip]\n\n\n\n\n\n\n/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenOptionsMenu]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
 	}
 	else
 	{
 		cameraflag = 1
 		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "camera", "true" )
-		"\0\![raise,On_Lip]He activado el control de camara. \nToca el cuerpo de Miku y usa los controles de camara\![raise,On_Lip]\n"
-		--
-		"%(DispMenu)\![*]\q[%(MenuItemHalf('Ver manual de camara')),CAMERAMANUAL]/
-		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),CANCEL]\e"
-		--
+		"\0\![raise,On_Lip]He activado el control de camara. \nToca el cuerpo de Miku y usa los controles de camara\![raise,On_Lip]\n\n\n\n\n/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Ver manual de camara')),CAMERAMANUAL]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenOptionsMenu]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
 	}
 }
 OnChoiceSelect_CAMERAMANUAL
@@ -155,8 +169,10 @@ OnChoiceSelect_CAMERAMANUAL
 	○Shift+↑↓/Cambio de angulo de vision\n/
 	\_l[10]Cambia el angulo de vision vertical.\n\n"
 	--
-	"%(DispMenu)\![*]\q[%(MenuItemHalf('Salir')),EXIT]\e"
+	menucount = 0
 	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenOptionsMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIt]\e"
 }
 OnChoiceSelect_OpenSizeMenu
 {
@@ -166,7 +182,12 @@ OnChoiceSelect_OpenSizeMenu
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Chiquita')),SIZE(2)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Mediana')),SIZE(1)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Grande')),SIZE(0)]\e"
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Grande')),SIZE(0)]\n\n\n\n"
+	--
+	menucount = 0
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenOptionsMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
 OnChoiceSelect_SIZE
 {
@@ -178,7 +199,9 @@ OnChoiceSelect_CHANGEDEBUG
 	if debugmenu == 1
 	{
 		debugmenu = 0
-		"\0\![raise,On_Lip]He desactivado el modo Debug \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]He desactivado el modo Debug \![raise,On_Lip]\n\n\n\n/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenOptionsMenu]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
 	}
 	else
 	{

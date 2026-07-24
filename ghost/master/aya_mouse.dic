@@ -21,24 +21,8 @@ OnMouseMove
 				// Si la cantidad de caricias alcanza cierto nivel, se considera "acariciado"
 				if stroke >= 64
 				{
-					if reference4 == "Head"
-					{
-						OnChoiceSelect_STROKE
-					}
-					elseif reference4 == "Bust"
-					{
-						Y.CS(5)
-						"\0\s[5]Busto\e"
-						totalstrokes++
-						dailystrokes++
-					}
-					elseif reference4 == "Leg"
-					{
-						Y.CS(5)
-						"\0\s[5]Leg\e"
-						totalstrokes++
-						dailystrokes++
-					}
+					_touch = reference4
+					INCREASE_STROKES(_touch)
 					stroke = 0
 				}
 			}
@@ -72,6 +56,9 @@ OnMouseDoubleClick
 			if reference4 == "Face"
 			{
 				Y.CS(3)
+
+				hitcounter++
+				if hitcounter >= 10 {UNLOCK_ACHIEVEMENT(13)}
 				--
 				"\0\s[3]Auuh..\e"
 				"\0\s[3]:c\e"

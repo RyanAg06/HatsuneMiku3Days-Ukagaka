@@ -24,7 +24,8 @@ OnChoiceSelect_OpenDebugMenu
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Probar Animaciones')),OpenMotionTester]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Gestionar Logros')),OpenAchievementsDebugMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Gestionar Variables')),OpenVariablesMenu]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf(_fps_text)),FPS]\n\n\n"
+	%(DispMenu)\![*]\q[%(MenuItemHalf(_fps_text)),FPS]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Reiniciar')),REBOOT]\n\n"
 	--
 	menucount = 0
 	--
@@ -36,6 +37,10 @@ OnChoiceSelect_FPS
 	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "debuginfo", "change" )
 	if fpsflag == 1 {fpsflag = 0}
 	else {fpsflag = 1}
+}
+OnChoiceSelect_REBOOT
+{
+	"\![reload,ghost]"
 }
 OnChoiceSelect_OpenMotionTester
 {
@@ -85,8 +90,63 @@ OnChoiceSelect_OpenMotionTester
 OnChoiceSelect_PLAYMOTHION
 {
 	_mothion = TOINT(SUBSTR("%reference0",12,13))
-	// Y.CS(_mothion)
-	// Y.CSAS("uka3d_suf",_mothion)
-	"\0\![raise,On_CS,%_mothion]\s[%_mothion]\e"
-	OnChoiceSelect_OpenMotionTester()
+	Y.CS(_mothion)
+	OnChoiceSelect_OpenMotionTester
+}
+OnKeyPress
+{
+	key = ""
+	if debugmenu == 1
+	{
+		key = reference0
+	}
+
+
+	if key == "h"
+	{
+		"\0%hour\e"
+	}
+	elseif key == "-"
+	{
+		CHANGE_STATS(0,-2)
+	}
+	elseif key == "+"
+	{
+		CHANGE_STATS(0,2)
+	}
+	elseif key == "r"
+	{
+		_lineas_originales = IARRAY
+		_ruta_archivo = "animations.md"
+		_nueva_ruta_archivo = "%(_ruta_archivo)_copy.md"
+
+		FOPEN(_ruta_archivo, 'r')
+		{
+			for _texto = FREAD(_ruta_archivo); _texto != -1; _texto = FREAD(_ruta_archivo)
+			{
+				if _texto == "###PEGAR"
+				{
+					_lineas_originales ,= "// Adios"
+					_lineas_originales ,= "mothion4.animation,4,0,0,100/"
+    				_lineas_originales ,= "mothion4.lipsync,shape,-1/"
+    				_lineas_originales ,= "mothion4.nextmothion,0"
+				}
+				else
+				{
+					_lineas_originales ,= _texto
+				}
+        	}
+		}
+        FCLOSE(_ruta_archivo)
+
+
+
+		FOPEN(_nueva_ruta_archivo, 'w')
+		{
+			foreach _lineas_originales; _lineas_originales {
+				FWRITE(_nueva_ruta_archivo, _lineas_originales)
+			}
+        }
+        FCLOSE(_nueva_ruta_archivo)
+	}
 }

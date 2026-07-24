@@ -1,25 +1,23 @@
-///////// Procesamiento Especial
 
-//---- Informacion del Usuario ------------------------------------------------------------------------
+// Informacion del Usuario
 OnNotifyUserInfo : void
 {
-	// if ( STRLEN(reference[0]) != 0 ) {
-	// 	username = reference[0]
-	// }
+	// if ( STRLEN(reference[0]) != 0 ) {username = reference[0] }
 	// username_notify = reference[0]
 	userbirthday = reference[2]
 }
 
-//---- Anadir honorifico ----
+// Anadir honorifico
 username_san
 {
 	E.AddKeisyou(username,'-san')
 }
 
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnFileDrop2 
 OnFileDrop2
 {
     _file = reference[0]
-    _type = Y.GetFileType(_file)
+    _type = GETFILETYPE(_file)
 
     if _type == "wav" || _type == "mp3"
     {
@@ -31,7 +29,7 @@ OnFileDrop2
     }
 }
 
-//---- Prevenir que el honorifico se duplique (ej: "‚³‚ñ‚³‚ñ") -------------------------------------------
+// Prevenir que el honorifico se duplique (ej: "‚³‚ñ‚³‚ñ")
 E.AddKeisyou
 {
 	if RE_SEARCH(_argv[0],'(—l|ŒN|‚³‚ñ|‚­‚ñ|‚³‚Ü|‚½‚ñ|‚¿‚á‚ñ)$') {
@@ -41,7 +39,8 @@ E.AddKeisyou
 	_argv[0] + _argv[1]
 }
 
-//---- Obtencion de Informacion del Sistema -----------------------------------------------------------------
+// Obtencion de Informacion del Sistema
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnNotifyOSInfo
 OnNotifyOSInfo
 {
 	osVer = reference0
@@ -52,13 +51,14 @@ OnNotifyOSInfo
 	{sysroot = 'C:\WINDOWS'}
 }
 
-//---- Transferencia de Informacion de Cambio de Superficie -----------------------------------------------------
+// Obtener numero de animacion actual
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnSurfaceChange
 OnSurfaceChange : void
 {
 	mikuSurface = reference0
 }
 
-// Informacion de Cambio de Personaje
+// Obtener skin actual
 On3DCharacterChange : void
 {
 	mikuChar = reference0
@@ -70,125 +70,241 @@ On3DMothionChange : void
 	mikuMothion = reference0
 }
 
-//---- Funcion de Prueba para Uka3D ----------------------------------------------------------------
-Y.CSZeroMove // Solicitud de Movimiento para Restaurar Superficie 0
+// Solicitud de Movimiento para Restaurar Superficie 0
+Y.CSZeroMove
 {
 	_nowSuf = mikuMothion
-	if _nowSuf >= 0 && _nowSuf <= 4 || _nowSuf >= 39 && _nowSuf <= 43 {
-		_nowSuf = -1
-	}elseif _nowSuf == 6 {
-		_nowSuf++
-	}elseif _nowSuf == 9 {
-		_nowSuf++
-	}elseif _nowSuf == 12 {
-		_nowSuf++
-	}elseif _nowSuf == 15 {
-		_nowSuf++
-	}elseif _nowSuf == 18 {
-		_nowSuf++
-	}elseif _nowSuf == 21 {
-		_nowSuf++
-	}elseif _nowSuf == 24 {
-		_nowSuf++
-	}elseif _nowSuf == 27 {
-		_nowSuf++
-	}elseif _nowSuf == 30 {
-		_nowSuf++
-	}elseif _nowSuf == 33 {
-		_nowSuf++
-	}elseif _nowSuf == 37 {
-		_nowSuf++
-	}else {
-		_nowSuf = 0
-	}
-	// if _nowSuf >= 0 && _nowSuf <= 4 || _nowSuf >= 39 && _nowSuf <= 43 {
-	// 	_nowSuf = -1
-	// }
-	// elseif _nowSuf == 5 || _nowSuf == 6{
-	// 	_nowSuf++
-	// }elseif _nowSuf == 8 || _nowSuf == 9{
-	// 	_nowSuf++
-	// }elseif _nowSuf == 11 || _nowSuf == 12 {
-	// 	_nowSuf++
-	// }elseif _nowSuf == 14 || _nowSuf == 15 {
-	// 	_nowSuf++
-	// }elseif _nowSuf == 17 || _nowSuf == 18 {
-	// 	_nowSuf++
-	// }elseif _nowSuf == 20 ||_nowSuf == 21 {
-	// 	_nowSuf++
-	// }elseif _nowSuf == 23 || _nowSuf == 24 {
-	// 	_nowSuf++
-	// }elseif _nowSuf == 26 || _nowSuf == 27 {
-	// 	_nowSuf++
-	// }elseif _nowSuf == 29 || _nowSuf == 30 {
-	// 	_nowSuf++
-	// }elseif _nowSuf == 32 || _nowSuf == 33 {
-	// 	_nowSuf++
-	// }elseif _nowSuf == 36 || _nowSuf == 37 {
-	// 	_nowSuf++
-	// }
-	// else {
-	// 	_nowSuf = 0
-	// }
+	if _nowSuf >= 0 && _nowSuf <= 4 || _nowSuf >= 39 && _nowSuf <= 43 {_nowSuf = -1}
+	elseif _nowSuf == 6 {_nowSuf++}
+	elseif _nowSuf == 9 {_nowSuf++}
+	elseif _nowSuf == 12 {_nowSuf++}
+	elseif _nowSuf == 15 {_nowSuf++}
+	elseif _nowSuf == 18 {_nowSuf++}
+	elseif _nowSuf == 21 {_nowSuf++}
+	elseif _nowSuf == 24 {_nowSuf++}
+	elseif _nowSuf == 27 {_nowSuf++}
+	elseif _nowSuf == 30 {_nowSuf++}
+	elseif _nowSuf == 33 {_nowSuf++}
+	elseif _nowSuf == 37 {_nowSuf++}
+	else {_nowSuf = 0}
 
 	_nowSuf
 }
 
-Y.CSAS // Cambio de Superficie con Sincronizacion
+// Cambio de Superficie con Sincronizacion
+Y.CSAS
 {
-	if _argc == 2{
-		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "setsync", _argv[0], _argv[1] )
-	}elseif _argc == 3{
-		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "setsync", _argv[0], _argv[1], _argv[2] )
-	}
+	if _argc == 2 { FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "setsync", _argv[0], _argv[1]) }
+	elseif _argc == 3 { FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "setsync", _argv[0], _argv[1], _argv[2]) }
 }
 
-Y.CS // Cambio de Modelo 3D
+// Cambio de Modelo 3D
+Y.CS
 {
 	if _argv[0] == 0
 	{
-		if _argc == 2
-		{
-			FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "set", 0, _argv[1] )
-		}
+		if _argc == 2 { FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "set", 0, _argv[1]) }
 		else
 		{
-			_argv[0] = Y.CSZeroMove
-			if _argv[0] == -1
-			{
-				return
-			}
-			elseif _argv[0] == 0
-			{
-				FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "set", 0, 200 )
-			}
-			else
-			{
-				FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "set", _argv[0] )
-			}
+			_argv[0] = Y.CSZeroMove // Regresar a posicion estatica
+			if _argv[0] == -1 { return }
+			elseif _argv[0] == 0 { FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "set", 0, 200) }
+			else { FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "set", _argv[0]) }
 		}
 	}
 	else
 	{
-		if _argc == 1
+		if _argc == 1 { FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "set", _argv[0]) }
+		elseif _argc == 2 { FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "set", _argv[0], _argv[1]) }
+	}
+}
+
+UNLOCK_ACHIEVEMENT
+{
+	// Obtener ID del logro a desbloquear
+    _id = _argv[0]
+
+	// Verificar que NO este desbloqueado
+    if achievements[_id] == 0
+    {
+		// Cambiar valor a Desbloqueado
+        achievements[_id] = 1
+		// "\![sound,play,sound/unlock_achievement.mp3,--sound-only=true,--window=false]"
+        "\1Nuevo logro desbloqueado\e"
+
+		// Contar logros obtenidos para desbloquear Completista
+		_achievements_unlocked = 0
+		for _i = 0; _i < ARRAYSIZE(achievements); _i++
 		{
-			FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "set", _argv[0] )
+			// Omitir logro 10 (Completista)
+			if _i == 10 {continue}
+
+			// Si no es el logro 10, sumar contador
+			elseif achievements[_i] == 1 {_achievements_unlocked++}
 		}
-		elseif _argc == 2
+		
+		// Si tiene 14 logros, desbloquear Completista
+		if _achievements_unlocked >= 14 {UNLOCK_ACHIEVEMENT(10)}
+    }
+}
+
+INCREASE_TALKS
+{
+	dailyconversations++
+	totalconversations++
+
+	if totalconversations >= 100 {UNLOCK_ACHIEVEMENT(3)}
+	
+	if dailyconversations >= 10
+	{
+		--
+		"\0\![raise,On_Lip]Creo ya platicamos suficiente por hoy \w3. \w3. \w3. \![raise,On_Lip]\e"
+		--
+	}
+	else
+	{
+		--
+		"\0\![raise,On_Lip]Conversacion 1\![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]Conversacion 2\![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]Conversacion 3\![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]Conversacion 4\![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]Conversacion 5\![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]Conversacion 6\![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]Conversacion 7\![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]Conversacion 8\![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]Conversacion 9\![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]Conversacion 10\![raise,On_Lip]\e"
+		--
+		CHANGE_STATS(0,1)
+		if dailyconversations == 4 || dailyconversations == 8 {CHANGE_STATS(1,0)}
+	}
+}
+
+CHANGE_STATS
+{
+	// Recibir cuando incrementar
+	_trust = _argv[0]
+	_attitude = _argv[1]
+
+	// Incrementar valores
+	trust += _trust
+	attitude += _attitude
+
+	// Verificar que no sobrepase el limite
+	if attitude > 100 {attitude = 100}
+	elseif attitude < 0 {attitude = 0}
+
+	if trust > 100 {trust = 100}
+	elseif trust < 0 {trust = 0}
+
+	// Desbloquear logro si ambos son 100
+	if attitude >= 100 && trust >= 100 {UNLOCK_ACHIEVEMENT(0)}
+}
+
+INCREASE_STROKES
+{
+	_body = _argv[0]
+	totalstrokes++
+	dailystrokes++
+
+	// Verificar si alcanzo 100 caricias desbloquear logro
+	if totalstrokes >= 100 {UNLOCK_ACHIEVEMENT(2)}
+
+	// Checar que parte del cuerpo es
+	if _body == "Head"
+	{
+		// Dialogo normal
+		if dailystrokes < 8
 		{
-			FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "surface", "set", _argv[0], _argv[1] )
+			--
+			"\0\![raise,On_Lip]\![raise,On,CS,2]\s[2]Creo que me empiezo a sentir mejor \![raise,On_Lip]\e"
+			--
+			CHANGE_STATS(0,2)
+
+			// Subir confianza +1 si llega a 3 o 7 caricias en el dia
+			if dailystrokes == 3 || dailystrokes == 7 {CHANGE_STATS(1,0)}
 		}
+
+		// Molesta fase 1
+		elseif dailystrokes >= 8 && dailystrokes <= 10
+		{
+			--
+			"\0\![raise,On_Lip]\![raise,On,CS,5]\s[5]Esto empieza a ser molesto \w3E\w3E\w3EB \![raise,On_Lip]\e"
+			--
+		}
+
+		// Molesta fase 2
+		else
+		{
+			--
+			"\0\![raise,On_Lip]\![raise,On_CS,23]\s[23]Mmmm \w3E\w3E\w3EPodrias dejar de hacerlo, por favor \![raise,On_Lip]\e"
+			--
+			CHANGE_STATS(0,-1)
+		}
+	}
+
+	elseif _body == "Bust"
+	{
+		bustcounter++
+		if bustcounter >= 10 {UNLOCK_ACHIEVEMENT(4)}
+
+		--
+		"\0\![raise,On_Lip]\![raise,On_CS,29\s[29]Eyyy ... \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,29\s[29]Oyyeee \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,29\s[29]Eso no es muy caballero de tu parte \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Baka \![raise,On_Lip]\e"
+		--
+		CHANGE_STATS(0,-2)
+	}
+
+	elseif _body == "Pantsu" || _body == "Leg"
+	{
+		Y.CS(5)
+		UNLOCK_ACHIEVEMENT(8)
+	}
+}
+
+STOPDANCE
+{
+	// Verificar si esta bailando
+	if danceflag == 1
+	{
+		// Regresar tamano anterior y terminar baile
+		CHANGE_SIZE(aux_size)
+		danceflag = 0
+		Y.CS(99)
+		"\0\![sound,stop]\e"
 	}
 }
 
 CHANGE_SIZE
 {
-	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll","camera","set","num",_argv[0],500)
+	if __argc == 2
+	{
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll","camera","set","num",_argv[0], _argv[1])
+	}
+	else
+	{
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll","camera","set","num",_argv[0],500)
+	}
 }
 
 RESET_SURFACE
 {
 	"\![raise,On_CC,%bodycloth]\![raise,On_AC,0,%meganeflag]\c\![raise,On_CS,99]\e"
+}
+
+GETFILETYPE
+{
+	_filepath = SPLITPATH(_argv)
+	_size = (ARRAYSIZE(_filepath))-1
+	if _size == -1
+	{
+		_size
+		return
+	}
+	_filetype = ERASE(_filepath[_size],0,1)
+	_filetype
 }
 
 // Cambio de Animacion
@@ -324,18 +440,6 @@ GetTimeSlot
 
 //**** Funciones Generales para Creacion de Yasi *****************************************************************
 //---- Obtener ExtensionyArgumento:Ruta del ArchivozyRetorno:exito/Extension o Fallo/-1z -------------------
-Y.GetFileType
-{
-	_filepath = SPLITPATH(_argv)
-	_size = (ARRAYSIZE(_filepath))-1
-	if _size == -1
-	{
-		_size
-		return
-	}
-	_filetype = ERASE(_filepath[_size],0,1)
-	_filetype
-}
 
 //---- Convertir Expresion a Numero RealyArgumento:ExpresionzyRetorno:Expresion Numerica Realz ---------------------------------
 Y.ChangeRealNumEx
@@ -503,5 +607,7 @@ OnTranslate
 // Detener Sincronizacion Labial cuando se Rompe el Globo
 OnBalloonBreak
 {
+	interruptioncounter++
+	if interruptioncounter >= 5 {UNLOCK_ACHIEVEMENT(9)}
 	On_LipEnd
 }

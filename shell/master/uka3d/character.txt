@@ -293,6 +293,9 @@ character00
     collision,6,Head
     collision,13,Head
     collision,14,Head
+    collision,22,Head
+    collision,10,Pantsu
+    collision,30,Back
 
     lipsync,shape,25,0.8
     lipsync,shape,26,0.8
@@ -541,14 +544,18 @@ character01
     constraint.mmdeyes,13,23,0
 
     // Configuracion de deteccion de colisiones
-    collision,9,Leg
-    collision,29,Bust
-    collision,17,Face
-    collision,22,Face
-    collision,24,Face
-    collision,6,Head
-    collision,13,Head
+    collision,6,Leg
+    collision,7,Pantsu
+    collision,13,Face
+    collision,15,Face
+    collision,18,Face
+    collision,9,Head
+    collision,10,Head
     collision,14,Head
+    collision,5,Face
+    collision,17,Face
+    collision,20,Face
+    collision,3,Head
 
     lipsync,shape,25,0.8
     lipsync,shape,26,0.8
@@ -1313,9 +1320,12 @@ character04
     // Configuracion de deteccion de colisiones
     collision,11,Face
     collision,13,Face
+    collision,16,Face
     collision,43,Head
     collision,4,Face
     collision,3,Head
+    collision,6,Head
+    collision,8,Pantsu
 
     lipsync,shape,26,0.8
     lipsync,shape,27,0.8
