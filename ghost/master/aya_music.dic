@@ -29,11 +29,18 @@ OpenDetailsDanceMenu
 	--
 	menucount = 0
 	--
-	"%(DispMenu)\![*]\q[%(MenuItemHalf('Detener Baile')),STOPDANCE]/
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Detener Baile')),StopDance]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Continuar')),UWU]\e"
 }
 OnChoiceSelect_OpenDanceMenu
 {
+	if bodycloth != 0
+	{
+		"\0\![raise,On_Lip]\![raise,On_CS,14]\s[14]Lo siento, esta no es mi ropa de baile  \w3・\w3・\w3・。/
+		\![raise,On_CS,17]\s[17]Pero puedes cambiar de ropa y seleccionar el modelo original \![raise,On_Lip]\e"
+		return
+	}
+
 	menucount = 0
 	--
 	"\0\![raise,On_Lip]Menu de Baile \![raise,On_Lip]\n"
@@ -47,7 +54,9 @@ OnChoiceSelect_OpenDanceMenu
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nico Nico Nii')),DANCE(56)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Triple Baka')),DANCE(57)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Dance of Corpse')),DANCE(58)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Freely Tomorrow')),DANCE(59)]\n"
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Freely Tomorrow')),DANCE(59)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Around the World')),DANCE(60)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Aishite')),DANCE(61)]\n"
 	--
 	menucount = 0
 	--
@@ -64,7 +73,7 @@ OnChoiceSelect_DANCE
 	foreach songs_listen; _actual 
 	{
 		if _actual == 1 {_listen++}
-		if _listen >= 10 {UNLOCK_ACHIEVEMENT(7)}
+		if _listen >= 12 {UnlockAchievement(7)}
 	}
 
 	danceflag = 1
@@ -95,14 +104,14 @@ OnChoiceSelect_DANCE
 		}
 		when 53
 		{
-			if sizemiku <= 1 {CHANGE_SIZE(1)}
+			if sizemiku <= 1 {ChangeSize(1)}
 			current_song = "Gangnam Style"
 			author_song = "PSY"
 			duration_song = "3:39"
 		}
 		when 54
 		{
-			if sizemiku <= 2 {CHANGE_SIZE(2)}
+			if sizemiku <= 2 {ChangeSize(2)}
 			current_song = "Billie Jean"
 			author_song = "Michael Jackson"
 			duration_song = "5:16"
@@ -121,29 +130,43 @@ OnChoiceSelect_DANCE
 		}
 		when 57
 		{
-			if sizemiku <= 2 {CHANGE_SIZE(2)}
+			if sizemiku <= 2 {ChangeSize(2)}
 			current_song = "Triple Baka"
 			author_song = "Hatsune Miku"
 			duration_song = "2:53"
 		}
 		when 58
 		{
-			if sizemiku <= 1 {CHANGE_SIZE(1)}
+			if sizemiku <= 1 {ChangeSize(1)}
 			current_song = "Dance of Corpse"
 			author_song = "Hatsune Miku"
 			duration_song = "3:40"
 		}
 		when 59
 		{
-			if sizemiku <= 1 {CHANGE_SIZE(1)}
+			if sizemiku <= 1 {ChangeSize(1)}
 			current_song = "Freely Tomorrow"
 			author_song = "Hatsune Miku"
 			duration_song = "4:04"
 		}
+		when 60
+		{
+			if sizemiku <= 1 {ChangeSize(1)}
+			current_song = "Around the World"
+			author_song = "Hatsune Miku"
+			duration_song = "3:47"
+		}
+		when 61
+		{
+			if sizemiku <= 1 {ChangeSize(2)}
+			current_song = "Aishite"
+			author_song = "Hatsune Miku"
+			duration_song = "2:18"
+		}
 	}
 
 	// Reproducir animacion y musica 
-	Y.CS(_option)
+	ChangeSurface(_option)
 	song = "song" + _option + ".mp3"
 	"\0\![sound,play,sound/%(song),--volume=%(current_volume),--sound-only=true,--window=false]\s[%_option]\e"
 }
@@ -152,14 +175,5 @@ OnChoiceSelect_CHANGEVOLUME
 	input_mode = "changevolume"
 	"\0\![open,sliderinput,ID,-1,%(current_volume),1,100]\e"
 }
-OnChoiceSelect_STOPDANCE {STOPDANCE}
-OnSoundStop
-{
-	if danceflag == 1
-	{
-		CHANGE_SIZE(aux_size)
-		danceflag = 0
-		Y.CS(99)
-		"\0Finalizo cancion\e"
-	}
-}
+OnChoiceSelect_StopDance {StopDance}
+OnSoundStop {if danceflag == 1 {StopDance} }

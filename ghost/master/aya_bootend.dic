@@ -36,11 +36,13 @@ OnFirstBoot
 	secondsplayed    = 0    // Segundos transcurridos
 	minutesplayed    = 0	// Minutos jugados
 	hoursplayed      = 0	// Horas jugadas
+	show_dances      = 1    // Mostrar bailes
 	input_mode       = "name" 	// Bandera para ver que editar
 	state            = "happy"  // Estado de Miku
 	level_state      = 3        // 3=happy   2=neutral     1=angry
+	custom_model 	 = 0
 	cloths_used      = (0, 0, 0, 0, 0, 0) // Bandera de ropas usadas
-	songs_listen    = (0, 0, 0, 0, 0, 0, 0, 0, 0) // Bandera de canciones escuchadas
+	songs_listen    = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) // Bandera de canciones escuchadas
 	achievements = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) // Lista de logros
 	achievement_name = ("", "", "", "", "", "", "", "", "", "", "", "", "", "", "")
 	achievement_desc = ("", "", "", "", "", "", "", "", "", "", "", "", "", "", "")
@@ -235,33 +237,33 @@ On3DBoot
 		_timeslot = GetTimeSlot
 		if _timeslot == "Madrugada" || _timeslot == "Manana"
 		{ 
-			Y.CS(39)
+			ChangeSurface(39)
 			"\0\s[39]Buenos dias, %username.\e"
 		}
 		elseif _timeslot == "Mediodia" || _timeslot == "Dia"
 		{
-			Y.CS(39)
+			ChangeSurface(39)
 			"\0\s[39]Buenas tardes, %username.\e"
 		}
 		else
 		{
-			Y.CS(39)
+			ChangeSurface(39)
 			"\0\s[39]Buenas noches, %username.\e"
 		}
 	}
 	elseif reference0 == 'update'
 	{
-		Y.CS(0)
+		ChangeSurface(0)
 		"\0\s[0]\![raise,On_Lip]He vuelto normalmente.\![raise,On_Lip]\e"
 	}
 	elseif reference0 == 'shellchange'
 	{
-		Y.CS(5)
+		ChangeSurface(5)
 		"\0\s[5]\![raise,On_Lip]Me he cambiado. Me queda bien?\![raise,On_Lip]\w3・\s3・\w3・\w3\e"
 	}
 	elseif reference0 == 'vanished'
 	{
-		Y.CS(36)
+		ChangeSurface(36)
 		"\0\s[36]\![raise,On_Lip]Otra vez,\![raise,On_Lip]\w3\![raise,On_Lip]otra era ha pasado\![raise,On_Lip]\w3・\w3・\w3・\w3.\e"
 	}
 	else
@@ -309,7 +311,7 @@ On3DBoot
 		}
 	}
 
-	if hour >= 1 && hour <= 3 {UNLOCK_ACHIEVEMENT(1)}
+	if hour >= 1 && hour <= 3 {UnlockAchievement(1)}
 }
 
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnClose
@@ -321,12 +323,7 @@ OnClose
 
 
 	// Verificar si estaba bailando, detener musica y baile
-	if danceflag == 1
-	{
-		danceflag = 0
-		Y.CS(99)
-		"\s[99]\![sound,stop]"
-	}
+	if danceflag == 1 {StopDance}
 
 	// Animacion de Adios
 	Y.CSAS("uka3d_suf", 4)
@@ -360,7 +357,7 @@ OnClose
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnWindowStateRestore
 OnWindowStateRestore
 {
-	Y.CS(0)
+	ChangeSurface(0)
 	"\0\s[0]\![raise,On_Lip]He vuelto desde los huecos de la memoria!\![raise,On_Lip]\e"
 }
 
@@ -378,7 +375,7 @@ OnGhostChanging
 	else
 	{
 		// Cambio automatico
-		Y.CS(17)
+		ChangeSurface(17)
 		"\s[17]\![raise,On_Lip]Bueno, %reference0 quiere aparecer, asi que me retiro.\![raise,On_Lip]\w9\w9\w9"
 	}
 	--
@@ -394,7 +391,7 @@ OnGhostChanged
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnShellChanging
 OnShellChanging
 {
-	Y.CS(5)
+	ChangeSurface(5)
 	"\0\s[5]\![raise,On_Lip]Voy a cambiarme un momento.\![raise,On_Lip]\w9\w9\![embed,OnAllReset,0]\w9\e"
 }
 

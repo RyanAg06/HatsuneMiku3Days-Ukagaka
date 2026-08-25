@@ -1,6 +1,6 @@
 
 # Sistema de Animaciones 
-Para usar estas animaciones se debe de llamar usando "Y.CS(ID)"
+Para usar estas animaciones se debe de llamar usando "ChangeSurface(ID)"
 
 ## Animaciones base
 ID:
@@ -42,4 +42,6 @@ si deseas sustitutir alguna, procura NO borrar/sustituir las animaciones base ya
 - 57: Triple Baka
 - 58: Dance of Corpse
 - 59: Freely Tomorrow
+- 60: Around the World
+- 61: Aishite
 - 99: Estatica con algo de delay para suavizar cambio

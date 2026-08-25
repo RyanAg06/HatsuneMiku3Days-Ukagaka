@@ -9,7 +9,7 @@
 
 Puede ser utilizado libremente sin restricciones de uso.
 
-Todos los archivos incluidos en el paquete de distribuci?n pueden ser manejados libremente.
+Todos los archivos incluidos en el paquete de distribucion pueden ser manejados libremente.
 Puede extraer algunos archivos o partes de su contenido para incluirlos en otras configuraciones.
 El autor no se hace responsable por cualquier da?o que pueda resultar del uso de este programa.
 

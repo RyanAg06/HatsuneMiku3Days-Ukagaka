@@ -1,0 +1,90 @@
+
+
+
+OnChoiceSelect_OpenCameraMenu
+{
+    _camera_text = ""
+
+	// Mensaje Topmost
+	if topmost == 1
+	{
+		_camera_text = "Desactivar Controles"
+	}
+	else
+	{
+		_camera_text = "Activar Controles"
+	}
+
+
+    menucount = 0
+	--
+	"\0\![raise,On_Lip]Configuracion de camara \![raise,On_Lip]\n"
+	--
+    "%(DispMenu)\![*]\q[%(MenuItemHalf('Ver Manual')),CAMERAMANUAL]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf(_camera_text)),CHANGECAMERA]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Restablecer Camara')),RESETCAMERA]\n\n\n\n"
+	--
+	menucount = 0
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenMainMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
+}
+OnChoiceSelect_CHANGECAMERA
+{
+	menucount = 0
+
+	// Activar/Desactivar control de camara
+	if cameraflag == 1
+	{
+		cameraflag = 0
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "camera", "false" )
+		"\0\![raise,On_Lip]He desactivado el control de camara.\![raise,On_Lip]\n\n\n\n\n\n\n/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenCameraMenu]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
+	}
+	else
+	{
+		cameraflag = 1
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "camera", "true" )
+		"\0\![raise,On_Lip]He activado el control de camara. \nToca el cuerpo de Miku y usa los controles de camara\![raise,On_Lip]\n\n\n\n\n/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Ver manual de camara')),CAMERAMANUAL]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenCameraMenu]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
+	}
+}
+OnChoiceSelect_CAMERAMANUAL
+{
+	menucount = 0
+	"\0\![raise,On_Lip]■Manual de control de camara\n/
+	\_l[10]Puedes activar/desactivar el control.\n\n/
+	【Teclas de control de camara】\n/
+	○Teclas ↑↓←→/Rotacion de camara\n/
+	\_l[10]Rota la camara alrededor del punto de mira.\n\n/
+	○Alt+↑↓/Cambio de altura de punto de mira y camara\n/
+	\_l[10]Cambia la altura del punto de mira y la camara juntos.\n\n/
+	○Alt+←→/Cambio de distancia de camara\n/
+	\_l[10]Cambia la distancia de la camara desde el punto de mira.\n\n/
+	○Ctrl+↑↓/Cambio de valor Far\n/
+	\_l[10]Cambia la distancia maxima de renderizado.\n\n/
+	○Ctrl+←→/Cambio de valor Near\n/
+	\_l[10]Cambia la distancia minima de renderizado.\n\n/
+	○Shift+↑↓/Cambio de angulo de vision\n/
+	\_l[10]Cambia el angulo de vision vertical.  \![raise,On_Lip]\n\n"
+	--
+	menucount = 0
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenCameraMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIt]\e"
+}
+OnChoiceSelect_RESETCAMERA
+{
+	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "camera", "set", "num", 0, 500 )
+	ChangeSize(sizemiku)
+
+    "\0\![raise,On_CS,17]\![raise,On_Lip]De acuerdo, camara restablecida \w3・\w3・\w3・。 \![raise,On_Lip]\n\n\n\n\n\n\n"
+    --
+	menucount = 0
+    --
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenCameraMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIt]\e"
+}

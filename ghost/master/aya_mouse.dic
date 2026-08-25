@@ -22,7 +22,7 @@ OnMouseMove
 				if stroke >= 64
 				{
 					_touch = reference4
-					INCREASE_STROKES(_touch)
+					IncreaseStrokes(_touch)
 					stroke = 0
 				}
 			}
@@ -55,10 +55,10 @@ OnMouseDoubleClick
 			// Golpear en la cara
 			if reference4 == "Face"
 			{
-				Y.CS(3)
+				ChangeSurface(3)
 
 				hitcounter++
-				if hitcounter >= 10 {UNLOCK_ACHIEVEMENT(13)}
+				if hitcounter >= 10 {UnlockAchievement(13)}
 				--
 				"\0\s[3]Auuh..\e"
 				"\0\s[3]:c\e"

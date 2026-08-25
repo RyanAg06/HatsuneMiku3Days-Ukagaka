@@ -69,14 +69,14 @@ RandomTalk0
 			// Numero Par: Arreglar cabello izquierdo
 			if _rand % 2 == 0
 			{
-				Y.CS(40)
+				ChangeSurface(40)
 				"\0\s[40]\e"
 			}
 
 			// Numero Impar: Arreglar cabello agitando
 			else
 			{
-				Y.CS(41)
+				ChangeSurface(41)
 				"\0\s[41]\e"
 			}
 		}
@@ -91,21 +91,21 @@ RandomTalk0
 			// Bostezar si es de madrugada (11pm - 6am)
 			if _rand > 60 && _timeslot == "Madrugada"
 			{
-				Y.CS(35)
+				ChangeSurface(35)
 				"\0\s[35]\e"
 			}
 
 			// Estiramiento si es de manana (7am - 11am)
 			elseif _rand > 60 && _timeslot == "Manana"
 			{
-				Y.CS(1)
+				ChangeSurface(1)
 				"\0\s[1]\e"
 			}
 
 			// Balancear de lado a lado (Resto del Dia)
 			else
 			{
-				Y.CS(42)
+				ChangeSurface(42)
 				"\0\s[42]\e"
 			}
 		}
@@ -140,7 +140,7 @@ OnSecondChange
 		if minutesplayed >= 60
 		{
 			hoursplayed++
-			if hoursplayed >= 50 {UNLOCK_ACHIEVEMENT(6)}
+			if hoursplayed >= 50 {UnlockAchievement(6)}
 			minutesplayed = 0
 		}
 	}
@@ -169,6 +169,8 @@ OnSecondChange
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnMinuteChange
 OnMinuteChange
 {
+	// Salir si esta bailando
+	if danceflag == 1 {return}
 
 	// Verificar los minutos si es 0 entonces cambio de hora. En otros casos realizar superposicion
 	if minute == 0
@@ -240,12 +242,13 @@ mikirego
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnSurfaceRestore
 OnSurfaceRestore
 {
-	if danceflag != 1
+	// Salir si esta bailando
+	if danceflag == 1 {return}
+
+	// Regresar a pocision estatica despues de 30s
+	if mikuSurface != 0
 	{
-		if mikuSurface != 0
-		{
-			Y.CS(0)
-			"\0\s[0]\e"
-		}
+		ChangeSurface(0)
+		"\0\s[0]\e"
 	}
 }

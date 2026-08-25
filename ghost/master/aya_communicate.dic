@@ -16,7 +16,7 @@ StartCommunicate
 	if res_reference0 != ""
 	{
 		//---- Hablar con alguien
-		Y.CS(39)
+		ChangeSurface(39)
 		"\0\s[39]Hola, %res_reference0.\e"
 	}
 	else
@@ -33,7 +33,7 @@ OnCommunicate
 {
 	if reference0 == "user" || reference0 == "User"
 	{
-		Y.CS(11)
+		ChangeSurface(11)
 		"\0\s[11]\![raise,On_Lip]Lo siento la funcion de entrada aun no funciona correctamente\![raise,On_Lip]\w3・\w3・\w3・。\e"
 	}
 	else
@@ -51,7 +51,7 @@ ReplyToGhost
 		//---- Responder a alguien
 		if "Hola" _in_ reference1 || "Buenas noches" _in_ reference1
 		{
-			Y.CS(39)
+			ChangeSurface(39)
 			"\0\s[39]Hola %reference0.\e"
 		}
 		res_reference0 = ""

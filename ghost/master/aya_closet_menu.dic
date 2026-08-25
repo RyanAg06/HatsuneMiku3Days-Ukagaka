@@ -4,7 +4,8 @@
 // ARMARIO
 ToolTip_OpenClosetMenu {"Cambiar apariencia de Miku"}
 ToolTip_OpenClothMenu {"Ver conjuntos de ropa"}
-ToolTip_CHANGE_ACCESORY {"Haz que Miku use lentes"}
+ToolTip_CHANGE_ACCESORY {"Haz que Miku use gafas"}
+ToolTip_ToggleSpecialModel{"Usar modelo especial, (Solo para default)"}
 OnChoiceSelect_OpenClosetMenu
 {
 	menucount = 0
@@ -12,14 +13,20 @@ OnChoiceSelect_OpenClosetMenu
 	"\0\![raise,On_Lip]Bienvenido a mi armario \![raise,On_Lip]\n"
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar de ropa')),OpenClothMenu]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Lentes')),CHANGE_ACCESORY]\n\n\n\n\n"
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Gafas')),CHANGE_ACCESORY]"
 	--
+	if achievements[10] == 1 {"%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar atuendo especial')),ToggleSpecialModel]\n\n\n\n"}
+	else {"\n\n\n\n\n"}
 	menucount = 0
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenMainMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
-
+OnChoiceSelect_ToggleSpecialModel
+{
+	bodycloth = 0
+	"\0\![notify,On_ToggleSpecialModel]\![rai1se,On_Lip]Aplicando cambios\w3. \w3. \w3.\![raise,On_Lip]\![change,ghost,MIKU3Day's]\e"
+}
 OnChoiceSelect_OpenClothMenu
 {
 	menucount = 0
@@ -49,10 +56,10 @@ OnChoiceSelect_CLOTH
 	foreach cloths_used; _actual
 	{
 		if _actual = 1 {_used++}
-		if _used >= 6 {UNLOCK_ACHIEVEMENT(11)}
+		if _used >= 6 {UnlockAchievement(11)}
 	}
 
-	// Evaluar parametro
+	// Verificar si es cambio aleatorio
 	if _option == 99
 	{
 		// No repetir de ropa al generar numero
@@ -62,15 +69,60 @@ OnChoiceSelect_CLOTH
 			bodycloth = RAND(6)
 		}
 	}
+
+	// Si lo escogio manual
 	else
 	{
 		bodycloth = _option
 	}
 
-	// Evaluar bodycloth
+	// Evaluar que sea opcion valida
 	if bodycloth >= 0 && bodycloth <= 5
 	{
-		"\0\![raise,On_CC,%bodycloth]\![raise,On_AC,0,%meganeflag]\c\![raise,On_CS,5]\s[5]\e"
+		// Mensaje antes de cambiar de ropa
+		--
+		case bodycloth
+		{
+			// Default Miku
+			when 0
+			{
+				"\![raise,On_CS,26]\![raise,On_Lip]Asi que te gustaria verme bailar eh?\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,0]\![raise,On_Lip]De acuerdo, te mostrare mis mejores pasos.\![raise,On_Lip]\w5\n"
+			}
+			// White Miku
+			when 1
+			{
+				
+			}
+			// Winter Miku
+			when 2
+			{
+				"\![raise,On_CS,26]\![raise,On_Lip]Ultimamente hace frio verdad?\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,0]\![raise,On_Lip]Me cambiare a algo mas abrigado.\![raise,On_Lip]\w5\n"
+			}
+			// Summer Miku
+			when 3
+			{
+				"\![raise,On_CS,26]\![raise,On_Lip]Ultimamente hace frio verdad?\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,0]\![raise,On_Lip]Me cambiare a algo mas abrigado.\![raise,On_Lip]\w5\n"
+			}
+			// Rolling Miku
+			when 4
+			{
+
+			}
+			// School Miku
+			when 5
+			{
+				"\![raise,On_CS,26]\![raise,On_Lip]Asi que te gustaria verme bailar eh?\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,0]\![raise,On_Lip]De acuerdo, te mostrare mis mejores pasos.\![raise,On_Lip]\w5\n"
+			}
+		}
+		--
+	
+		"\![raise,On_CS,17]\![raise,On_Lip]Espera un momento.\![raise,On_Lip]\w9\w9\w9\c/
+		\![raise,On_CC,%bodycloth]\![raise,On_AC,0,%meganeflag]Rustle rustle\w3・\w3・\w3・\w9\w9\w9\c/
+		\![raise,On_CS,5]\![raise,On_Lip]Listo!\![raise,On_Lip]\w5\n\![raise,On_Lip]Umm\![raise,On_Lip]\w3・\w3・\w3・\w3\![raise,On_Lip]Me queda bien?\![raise,On_Lip]\w3・\w3・\w3・\w3？\e"
 	}
 	else
 	{
@@ -117,7 +169,7 @@ OnChoiceSelect_GLASSESOFF
 	}
 	else
 	{
-		Y.CS(26)
+		ChangeSurface(26)
 		"\0\s[26]\![raise,On_Lip]M-%username...\![raise,On_Lip]\w9\w3\n\![raise,On_Lip]Quizas necesite unas gafas nuevas?\![raise,On_Lip]\e"
 	}
 }

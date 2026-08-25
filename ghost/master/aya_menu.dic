@@ -15,15 +15,16 @@ On_balloon_tooltip
 	if SUBSTR(reference1,0,7) == "http://" ||  SUBSTR(reference1,0,8) == "https://" { "Abrir URL en el navegador: " + reference1 }
 	
 	// Verificar si existe la funcion
+	_tx = EVAL(_f + '(reference1)')
 	if ISFUNC(_f)
 	{
-		_tx = EVAL(_f + '(reference1)')
 		if _tx != ''
 		{
 			if SUBSTR(_tx,0,1) == '!' { SUBSTR(_tx,1,STRLEN(_tx)-1) }
 			else { "■%(_r0)■\n%(_tx)" }
 		}
 	}
+	// else {"■%(_r0)■\n%(_tx)"}
 }
 MenuItem
 {
@@ -57,6 +58,7 @@ ToolTip_EXIT {"Salir del menu"}
 OnChoiceSelect_OpenMainMenu {OpenMainMenu}
 OpenMainMenu
 {
+	// Mostrar menu
     menucount = 0
 	"\0\![raise,On_CS,0]\s[0]"
 	--
@@ -69,6 +71,8 @@ OpenMainMenu
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Ver Logros')),OpenAchievementsMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Estado de Miku')),MIKUSTATE]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Opciones')),OpenOptionsMenu]"
+
+	// Mostrar opcion si esta activado el modo debug
 	--
 	if debugmenu == 1
 	{
@@ -80,12 +84,12 @@ OpenMainMenu
 }
 OnChoiceSelect_CANCEL
 {
-	Y.CS(36)
+	ChangeSurface(36)
 	"\0\s[36]Eh?\e"
 }
 OnChoiceSelect_EXIT
 {
-	Y.CS(20)
+	ChangeSurface(20)
 	"\0\s[20]\e"
 }
 
@@ -107,7 +111,6 @@ OnUserInput
 	// Activar Modo Debug
 	elseif input_mode == "debug"
 	{
-
 		_input = reference0
 		if _input == "YES" || _input == "yes" || _input == "Yes" || _input == "y"
 		{
@@ -128,7 +131,7 @@ OnUserInput
 		if _input == "YES" || _input == "yes" || _input == "Yes" || _input == "y"
 		{  
 			OnFirstBoot
-			UNLOCK_ACHIEVEMENT(14)
+			UnlockAchievement(14)
 			"\0Eliminando datos por favor espere\w3・\w3・\w3・。\e"
 		}
 		else
@@ -160,6 +163,6 @@ OnChoiceSelect
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnChoiceTimeout
 OnChoiceTimeout
 {
-	Y.CS(36)
+	ChangeSurface(36)
 	"\0\s[36]・\w3・\w3・\w3? \e"
 }

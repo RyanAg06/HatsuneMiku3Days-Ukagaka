@@ -25,20 +25,22 @@ OnChoiceSelect_OpenInteractMenu
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Tocar')),OpenTouchMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Jugar Minijuego')),OpenGamesMenu]"
 	--
-	if bodycloth == 0
+	if show_dances == 1
 	{
 		"%(DispMenu)\![*]\q[%(MenuItemHalf('Bailar')),OpenDanceMenu]"
 	}
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Observar')),WATCH]\n\n\n"
+
+	
 	--
 	menucount = 0
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenMainMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
-OnChoiceSelect_TALK {INCREASE_TALKS}
-OnChoiceSelect_STROKE {INCREASE_STROKES}
+OnChoiceSelect_TALK {IncreaseTalks}
+OnChoiceSelect_STROKE {IncreaseStrokes("Head")}
 OnChoiceSelect_OpenTouchMenu
 {
 	menucount = 0
@@ -256,7 +258,7 @@ OnChoiceSelect_WATCH
 {
 	menucount = 0
 	watchcounter++
-	if watchcounter >= 10 {UNLOCK_ACHIEVEMENT(5)}
+	if watchcounter >= 10 {UnlockAchievement(5)}
 
 	// Generar numero aleatorio
 	_rand = RAND(4)
@@ -292,5 +294,5 @@ OnChoiceSelect_WATCH
 	}
 
 	// Reproducir animacion seleccionada
-	Y.CS(_animation)
+	ChangeSurface(_animation)
 }

@@ -3,7 +3,7 @@
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnInstallBegin
 OnInstallBegin
 {
-	Y.CS(0)
+	ChangeSurface(0)
 	"\0\s[0]Instalando en este momento.\e"
 }
 
@@ -11,7 +11,7 @@ OnInstallBegin
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnInstallComplete
 OnInstallComplete
 {
-	Y.CS(17)
+	ChangeSurface(17)
 	"\0\s[17]"
 	--
 	if reference0 == "shell"
@@ -38,7 +38,7 @@ OnInstallComplete
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnInstallFailure
 OnInstallFailure
 {
-	Y.CS(11)
+	ChangeSurface(11)
 	"\0\s[11]\![raise,On_Lip]La instalacion ha fallado.\![raise,On_Lip]\w9\n\n\![raise,On_Lip]La razon parece ser %reference0\![raise,On_Lip]\w3・\w3・\w3・。\e"
 }
 
@@ -52,7 +52,7 @@ OnInstallRefuse
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnVanishSelecting
 OnVanishSelecting
 {
-	Y.CS(20)
+	ChangeSurface(20)
 	"\0\s[20]\![raise,On_Lip]Entonces\![raise,On_Lip]\w3・\w3・\w3・\![raise,On_Lip]es hora de despedirnos.\![raise,On_Lip]\e"
 }
 
@@ -60,7 +60,7 @@ OnVanishSelecting
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnVanishSelected
 OnVanishSelected
 {
-	Y.CS(0)
+	ChangeSurface(0)
 	"\0\s[0]\![raise,On_Lip]Entendido.\![raise,On_Lip]\w5/
 	\![raise,On_CS,17]\s[17]\![raise,On_Lip]Gracias por todo hasta ahora.\![raise,On_Lip]\w6\![raise,On_Lip]Nos vemos en algun lugar.\![raise,On_Lip]\w9\w9\![embed,OnUnload,0]\e"
 }
@@ -69,8 +69,8 @@ OnVanishSelected
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnVanishCancel
 OnVanishCancel
 {
-	Y.CS(17)
-	UNLOCK_ACHIEVEMENT(12)
+	ChangeSurface(17)
+	UnlockAchievement(12)
 	"\0\s[17]\![raise,On_Lip]Gracias. Podre quedarme un poco mas al lado del %username\![raise,On_Lip]\w3・\w3・\w3・。\e"
 }
 
@@ -85,7 +85,7 @@ OnVanished
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnBIFFBegin
 OnBIFFBegin
 {
-	Y.CS(0)
+	ChangeSurface(0)
 	"\0\s[0]\![raise,On_Lip]Voy a verificar si hay cartas.\![raise,On_Lip]\e"
 }
 
@@ -96,13 +96,13 @@ OnBIFFComplete
 	if reference0 == 0
 	{
 		//---- No habia correo
-		Y.CS(26)
+		ChangeSurface(26)
 		"\0\s[26]\![raise,On_Lip]Parece que no hay cartas.\![raise,On_Lip]\e"
 	}
 	else
 	{
 		//---- Habia correo
-		Y.CS(17)
+		ChangeSurface(17)
 		"\0\s[17]\![raise,On_Lip]%username parece que hay %reference0 cartas.\![raise,On_Lip]\e"
 	}
 }
@@ -114,25 +114,25 @@ OnBIFFFailure
 	if reference0 == "timeout"
 	{
 		//---- Timeout
-		Y.CS(36)
+		ChangeSurface(36)
 		"\0\s[36]\![raise,On_Lip]Parece que hubo un timeout. Que paso?\![raise,On_Lip]\e"
 	}
 	elseif reference0 == "kick"
 	{
 		//---- Expulsado
-		Y.CS(8)
+		ChangeSurface(8)
 		"\0\s[8]Que?!\w6\n\![raise,On_Lip]Fui expulsado del servidor\![raise,On_Lip]\w3・\w3・\w3・\w3。\e"
 	}
 	elseif reference0 == "defect"
 	{
 		//---- Error de configuracion
-		Y.CS(26)
+		ChangeSurface(26)
 		"\0\s[26]\![raise,On_Lip]Umm... parece que la configuracion del servidor es incorrecta.\n%username por favor verifique la configuracion nuevamente.\![raise,On_Lip]\e"
 	}
 	else
 	{
 		//---- Causa desconocida
-		Y.CS(14)
+		ChangeSurface(14)
 		"\0\s[14]\![raise,On_Lip]Fallo por causa desconocida\![raise,On_Lip]\w3・\w3・\w3・\w3。\e"
 	}
 }
@@ -141,7 +141,7 @@ OnBIFFFailure
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnUpdateBegin
 OnUpdateBegin
 {
-	Y.CS(20)
+	ChangeSurface(20)
 	"\0\s[20]\![raise,On_Lip]Iniciando actualizacion de red.\![raise,On_Lip]\w9\n/
 	\![raise,On_Lip]Por proteccion del visualizador me retirare temporalmente.\![raise,On_Lip]\w9\w6\![embed,OnAllReset,0]\w9\e"
 }
@@ -229,7 +229,7 @@ OnUpdate.OnMD5CompareFailure
 //---- Inicio de Headline Sense -----------------------------------------------------------
 OnHeadlinesenseBegin
 {
-	Y.CS(0)
+	ChangeSurface(0)
 	"\0\s[0]\![raise,On_Lip]Obteniendo headlines de %reference0.\![raise,On_Lip]\e"
 }
 
@@ -240,19 +240,19 @@ OnHeadlinesense.OnFind
 	if reference2 == "First" || reference2 == "First and Last"
 	{
 		//---- Primera pagina
-		Y.CS(0)
+		ChangeSurface(0)
 		"\0\b2\s[0]\![raise,On_Lip]Estos son los headlines de %reference0.\![raise,On_Lip]"
 	}
 	elseif reference2 == "Next"
 	{
 		//---- Pagina intermedia
-		Y.CS(0)
+		ChangeSurface(0)
 		"\0\b2\s[0]\![raise,On_Lip]Continuacion de los headlines de %reference0.\![raise,On_Lip]"
 	}
 	elseif reference2 == "Last"
 	{
 		//---- ultima pagina
-		Y.CS(0)
+		ChangeSurface(0)
 		"\0\b2\s[0]\![raise,On_Lip]Estos son los ultimos headlines de %reference0.\![raise,On_Lip]"
 	}
 	--
@@ -278,14 +278,14 @@ OnHeadlinesense.OnFind
 //---- No hubo actualizacion de headlines -------------------------------------------------------
 OnHeadlinesenseComplete
 {
-	Y.CS(0)
+	ChangeSurface(0)
 	"\0\s[0]\![raise,On_Lip]Parece que no hay actualizaciones en %reference0.\![raise,On_Lip]\e"
 }
 
 //---- Fallo en Headline Sense -----------------------------------------------------------
 OnHeadlinesenseFailure
 {
-	Y.CS(11)
+	ChangeSurface(11)
 	"\0\s[11]\![raise,On_Lip]Fallo el Headline Sense.\![raise,On_Lip]\n\n\![raise,On_Lip]La razon parece ser"
 	--
 	if reference0 == "can't download"
@@ -315,28 +315,28 @@ OnAnchorSelectEx
 //---- Inicio de creacion de updates2.dau -------------------------------------------------------------
 OnUpdatedataCreating
 {
-	Y.CS(0)
+	ChangeSurface(0)
 	"\0\s[0]\![raise,On_Lip]Creando archivo de datos de actualizacion.\![raise,On_Lip]\e"
 }
 
 //---- Finalizacion de creacion de updates2.dau -------------------------------------------------------------
 OnUpdatedataCreated
 {
-	Y.CS(0)
+	ChangeSurface(0)
 	"\0\s[0]\![raise,On_Lip]Se ha completado la creacion del archivo de datos de actualizacion.\![raise,On_Lip]\e"
 }
 
 //---- Inicio de creacion de NAR ----------------------------------------------------------------------
 OnNarCreating
 {
-	Y.CS(0)
+	ChangeSurface(0)
 	"\0\s[0]\![raise,On_Lip]Creando archivo nar.\![raise,On_Lip]\e"
 }
 
 //---- Finalizacion de creacion de NAR ----------------------------------------------------------------------
 OnNarCreated
 {
-	Y.CS(0)
+	ChangeSurface(0)
 	"\0\s[0]\![raise,On_Lip]He creado el archivo nar '%reference1' para '%reference0'!\![raise,On_Lip]\e"
 }
 
@@ -346,14 +346,14 @@ OnNarCreated
 //---- Inicio de sincronizacion de reloj ------------------------------------------------------------------
 OnSNTPBegin
 {
-	Y.CS(0)
+	ChangeSurface(0)
 	"\0\s[0]\![raise,On_Lip]Voy a sincronizar el reloj, conectando a %reference0.\![raise,On_Lip]\e"
 }
 
 //---- exito en obtencion de hora, inicio de comparacion ----------------------------------------------------------
 OnSNTPCompare
 {
-	Y.CS(0)
+	ChangeSurface(0)
 	"\0\s[0]\![raise,On_Lip]/
 	Hora real %reference1[0]/%reference1[1]/%reference1[2] %reference1[3]:%reference1[4]:%reference1[5]\w2\n/
 	Hora PC %reference2[0]/%reference2[1]/%reference2[2] %reference2[3]:%reference2[4]:%reference2[5]\w2\n/
@@ -374,21 +374,21 @@ OnSNTPCompare
 //---- Ejecucion de sincronizacion de reloj ------------------------------------------------------------------
 OnSNTPEXECUTE
 {
-	Y.CS(0)
+	ChangeSurface(0)
 	"\0\s[0]\![raise,On_Lip]He sincronizado la hora.\![raise,On_Lip]\6\e"
 }
 
 //---- Cancelacion de sincronizacion de reloj ------------------------------------------------------------------
 OnSNTPCANCEL
 {
-	Y.CS(26)
+	ChangeSurface(26)
 	"\0\s[26]\![raise,On_Lip]Cancelando.\![raise,On_Lip]\e"
 }
 
 //---- Fallo en sincronizacion de reloj ------------------------------------------------------------------
 OnSNTPFailure
 {
-	Y.CS(14)
+	ChangeSurface(14)
 	"\0\s[14]\![raise,On_Lip]Fallo la sincronizacion del reloj\![raise,On_Lip]…。\e"
 }
 
@@ -408,34 +408,34 @@ OnDisplayChange
 //---- Tambien se llama cuando se inicia la instalacion de un fantasma desde el instalador de fantasmas CROW ----
 OnURLDropping
 {
-	Y.CS(0)
+	ChangeSurface(0)
 	"\0\s[0]\![raise,On_Lip]Obteniendo datos de %reference0.\![raise,On_Lip]\e"
 }
 
 //---- Detectar MATERIA al inicio ----------------------------------------------------------
 OnEmbryoExist
 {
-	Y.CS(0)
+	ChangeSurface(0)
 	"\0\s[0]\![raise,On_Lip]Ya esta ejecutandose 'Ukagaka'.\![raise,On_Lip]\e"
 }
 
 //---- Detectar Nekodorif al inicio -----------------------------------------------------------
 OnNekodorifExist
 {
-	Y.CS(8)
+	ChangeSurface(8)
 	"\0\s[8]Ah!\w5 Nekodorif esta\w3・\w3・\w3・!!\e"
 }
 
 //---- Inicio de protector de pantalla -------------------------------------------------------
 OnScreenSaverStart
 {
-	Y.CS(0)
+	ChangeSurface(0)
 	"\0\s[0]\![raise,On_Lip]El protector de pantalla ha comenzado!\![raise,On_Lip]\e"
 }
 
 //---- Fin de protector de pantalla -------------------------------------------------------
 OnScreenSaverEnd
 {
-	Y.CS(17)
+	ChangeSurface(17)
 	"\0\s[17]\![raise,On_Lip]Bienvenido de vuelta, %username.\![raise,On_Lip]\e"
 }

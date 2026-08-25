@@ -43,15 +43,8 @@ OnChoiceSelect_OpenOptionsMenu
 	"%(DispMenu)\![*]\q[%(MenuItemHalf(_topmost_text)),CHANGETOPMOST]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar Nombre')),CHANGENAME]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Frecuencia de Habla')),OpenTalkIntervalMenu]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Control de Camara')),CHANGECAMERA]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Restablecer Camara')),RESETCAMERA]"
-	--
-	if cameraflag == 1
-	{
-		"%(DispMenu)\![*]\q[%(MenuItemHalf('Manual de Camara')),CAMERAMANUAL]"
-	}
-	--
-	"%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar tamano de Miku')),OpenSizeMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Configurar Camara')),OpenCameraMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar Tamano de Miku')),OpenSizeMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf(_debug_text)),CHANGEDEBUG]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Restablecer Miku')),RESETMIKU]\n\n"
 	--
@@ -90,7 +83,7 @@ OnChoiceSelect_TALKINTERVAL
 
 	if aitalkinterval == 0
 	{
-		Y.CS(20)
+		ChangeSurface(20)
 		"\0\s[20]Haaah~\w3・\w3・\w3・\w3。\w6\n/
 		\![raise,On_Lip]Entendido me quedare en silencio.\nHablame si necesitas algo.\![raise,On_Lip]\n\n\n\n\n/
 		%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenTalkIntervalMenu]/
@@ -98,7 +91,7 @@ OnChoiceSelect_TALKINTERVAL
 	}
 	else
 	{
-		Y.CS(17)
+		ChangeSurface(17)
 		"\0\s[17]\![raise,On_Lip]Entendido %username_san, frecuencia de habla cambiado a %aitalkinterval min.\![raise,On_Lip]\n\n\n\n\n\n/
 		%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenTalkIntervalMenu]/
 		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
@@ -123,57 +116,6 @@ OnChoiceSelect_CHANGETOPMOST
 		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
 	}
 }
-OnChoiceSelect_RESETCAMERA
-{
-	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "camera", "set", "num", 0, 500 )
-}
-OnChoiceSelect_CHANGECAMERA
-{
-	menucount = 0
-
-	// Activar/Desactivar control de camara
-	if cameraflag == 1
-	{
-		cameraflag = 0
-		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "camera", "false" )
-		"\0\![raise,On_Lip]He desactivado el control de camara.\![raise,On_Lip]\n\n\n\n\n\n\n/
-		%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenOptionsMenu]/
-		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
-	}
-	else
-	{
-		cameraflag = 1
-		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "camera", "true" )
-		"\0\![raise,On_Lip]He activado el control de camara. \nToca el cuerpo de Miku y usa los controles de camara\![raise,On_Lip]\n\n\n\n\n/
-		%(DispMenu)\![*]\q[%(MenuItemHalf('Ver manual de camara')),CAMERAMANUAL]/
-		%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenOptionsMenu]/
-		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
-	}
-}
-OnChoiceSelect_CAMERAMANUAL
-{
-	menucount = 0
-	"\0■Manual de control de camara\n/
-	\_l[10]Puedes activar/desactivar el control.\n\n/
-	【Teclas de control de camara】\n/
-	○Teclas ↑↓←→/Rotacion de camara\n/
-	\_l[10]Rota la camara alrededor del punto de mira.\n\n/
-	○Alt+↑↓/Cambio de altura de punto de mira y camara\n/
-	\_l[10]Cambia la altura del punto de mira y la camara juntos.\n\n/
-	○Alt+←→/Cambio de distancia de camara\n/
-	\_l[10]Cambia la distancia de la camara desde el punto de mira.\n\n/
-	○Ctrl+↑↓/Cambio de valor Far\n/
-	\_l[10]Cambia la distancia maxima de renderizado.\n\n/
-	○Ctrl+←→/Cambio de valor Near\n/
-	\_l[10]Cambia la distancia minima de renderizado.\n\n/
-	○Shift+↑↓/Cambio de angulo de vision\n/
-	\_l[10]Cambia el angulo de vision vertical.\n\n"
-	--
-	menucount = 0
-	--
-	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenOptionsMenu]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIt]\e"
-}
 OnChoiceSelect_OpenSizeMenu
 {
 	menucount = 0
@@ -191,8 +133,8 @@ OnChoiceSelect_OpenSizeMenu
 }
 OnChoiceSelect_SIZE
 {
-	sizemiku = TOINT(SUBSTR("%reference0",5,1))
-	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll","camera","set","num",sizemiku,500)
+	_option = TOINT(SUBSTR("%reference0",5,1))
+	ChangeSize(_option)
 }
 OnChoiceSelect_CHANGEDEBUG
 {

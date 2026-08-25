@@ -1,11 +1,11 @@
-
 // Miku Default
 character00
 {
     // Configuracion basica
     physics,1,1.0
+    
+    //Custom model
     filename,default/miku.pmd
-    // filename,default_2/miku.pmx // CORTAR (no copiar) todas las animaciones miku0XX.vmd de "default" dentro de "default_2"
     camera,0
 
     // Animacion Estatica
@@ -275,6 +275,14 @@ character00
     // Freely Tomorrow
     mothion59.animation,54,0,0,1000
     mothion59.nextmothion,99
+
+    // Around the World
+    mothion60.animation,55,0,0,1000
+    mothion60.nextmothion,99
+
+    // Aishite
+    mothion61.animation,56,0,0,1000
+    mothion61.nextmothion,99
 
     // Configuracion de accesorios
     accessories.num,2

@@ -6,7 +6,7 @@ ToolTip_MIKUSTATE {"Ver estado de animo de Miku"}
 OnChoiceSelect_MIKUSTATE
 {
 	menucount = 0
-	"\0Estado de Miku\n\n/
+	"\0\![raise,On_Lip]Estado de Miku\n\n/
 	Confianza: %trust\n/
 	Actitud: %attitude\n/
 	Estado de Animo: %state\n/
@@ -16,11 +16,11 @@ OnChoiceSelect_MIKUSTATE
 	--
 	if trust <= 10
 	{
-		"Miku esta feliz pero tal vez debas convivir mas con ella"
+		"No tienes mucha confianza con Miku aun \w3E\w3E\w3E"
 	}
 	elseif trust > 10 && trust <= 20
 	{
-		"Mensaje confianza 10-20"
+		"Miku esta feliz pero tal vez debas convivir mas con ella"
 	}
 	elseif trust > 20 && trust <= 30
 	{
@@ -28,32 +28,32 @@ OnChoiceSelect_MIKUSTATE
 	}
 	elseif trust > 30 && trust <= 40
 	{
-		"Mensaje confianza 30-40"
+		"Miku se siente comoda platicando contigo"
 	}
 	elseif trust > 40 && trust <= 50
 	{
-		"Mensaje confianza 40-50"
+		"Actualmente eres alguien en quien puede confiar"
 	}
 	elseif trust > 50 && trust <= 60
 	{
-		"Mensaje confianza 50-60"
+		"Miku disfruta pasar tiempo contigo en el escritorio"
 	}
 	elseif trust > 60 && trust <= 70
 	{
-		"Mensaje confianza 60-70"
+		"Empiezas a ser importante para Miku"
 	}
 	elseif trust > 70 && trust <= 80
 	{
-		"Mensaje confianza 70-80"
+		"Miku te considera uno de sus mejores amigos"
 	}
 	elseif trust > 80 && trust <= 90
 	{
-		"Mensaje confianza 80-90"
+		"Miku confia plenamente en ti y disfruta cada momento juntos"
 	}
 	elseif trust > 90
 	{
 		"Miku te ve como alguien muy especial"
 	}
 	--
-	"\e"
+	"\![raise,On_Lip]\e"
 }

@@ -20,27 +20,30 @@ OnApplicationFileOpen
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnBatteryLow
 OnBatteryLow
 {
-	// Verificar que no este bailando
-	if danceflag != 1 {
-		Y.CS(11)
-		"\0\s[11]\![raise,On_Lip]Se ha detectado bateria baja. %username, tenga cuidado.\![raise,On_Lip]\e"
-	}
+	// Salir si esta bailando
+	if danceflag == 1 {return}
+
+	ChangeSurface(11)
+	"\0\s[11]\![raise,On_Lip]Se ha detectado bateria baja. %username, tenga cuidado.\![raise,On_Lip]\e"
 }
 
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnBatteryChargingStart
 OnBatteryChargingStart
 {
-	// Verificar que no este bailando
-	if danceflag != 1 {
-		Y.CS(1)
-		"Comenzando carga de bateria"
-	}
+	// Salir si esta bailando
+	if danceflag == 1 {return}
+
+	ChangeSurface(1)
+	"Comenzando carga de bateria"
 }
 
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnCPULoadLow
 OnCPULoadLow
 {
-	Y.CS(0)
+	// Salir si esta bailando
+	if danceflag == 1 {return}
+
+	ChangeSurface(0)
 	"\0\s[0]\![raise,On_Lip]Se han detectado recursos del sistema bajos.\![raise,On_Lip]\9\n/
 	\![raise,On_CS,8]\![raise,On_Lip]Oh!\w3 Sera por mi procesamiento pesado\![raise,On_Lip]\w3・\w3・\w3・\w3？\e"
 }

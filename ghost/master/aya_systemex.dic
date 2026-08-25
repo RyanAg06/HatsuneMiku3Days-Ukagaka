@@ -1,5 +1,6 @@
 
 // Informacion del Usuario
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnNotifyUserInfo
 OnNotifyUserInfo : void
 {
 	// if ( STRLEN(reference[0]) != 0 ) {username = reference[0] }
@@ -13,11 +14,22 @@ username_san
 	E.AddKeisyou(username,'-san')
 }
 
+// Prevenir que el honorifico se duplique (ej: "さんさん")
+E.AddKeisyou
+{
+	if RE_SEARCH(_argv[0],'(様|君|さん|くん|さま|たん|ちゃん)$') {
+		_argv[0]
+		return
+	}
+	_argv[0] + _argv[1]
+}
+
+// Soltar archivo encima de la burbuja
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnFileDrop2 
 OnFileDrop2
 {
     _file = reference[0]
-    _type = GETFILETYPE(_file)
+    _type = GetFileExtension(_file)
 
     if _type == "wav" || _type == "mp3"
     {
@@ -27,16 +39,6 @@ OnFileDrop2
     {
         "\0Ese archivo no es musica.\e"
     }
-}
-
-// Prevenir que el honorifico se duplique (ej: "さんさん")
-E.AddKeisyou
-{
-	if RE_SEARCH(_argv[0],'(様|君|さん|くん|さま|たん|ちゃん)$') {
-		_argv[0]
-		return
-	}
-	_argv[0] + _argv[1]
 }
 
 // Obtencion de Informacion del Sistema
@@ -99,7 +101,7 @@ Y.CSAS
 }
 
 // Cambio de Modelo 3D
-Y.CS
+ChangeSurface
 {
 	if _argv[0] == 0
 	{
@@ -119,7 +121,74 @@ Y.CS
 	}
 }
 
-UNLOCK_ACHIEVEMENT
+On_ToggleSpecialModel
+{
+
+	// Variables temporales
+	_lineas_originales = IARRAY
+	_ruta_archivo = "../../shell/master/uka3d/character.txt"
+
+	// Abrir archivo en modo lectura (read)
+	FOPEN(_ruta_archivo, "r")
+	{
+		// Recorrer cada lina del archivo
+		for _linea = FREAD(_ruta_archivo); _linea != -1; _linea = FREAD(_ruta_archivo)
+		{
+			// Cambiar la ruta del modelo a la otra carpeta
+			if _linea == "    filename,default/miku.pmd"
+			{
+				_lineas_originales ,= "    filename,default_3/miku.pmx"
+				custom_model = 1
+			}
+			elseif _linea == "    filename,default_3/miku.pmx"
+			{
+				_lineas_originales ,= "    filename,default/miku.pmd"
+				custom_model = 0
+			}
+
+			// Agregar linea actual al arreglo
+			else  {_lineas_originales ,= _linea}
+		}
+	}
+	FCLOSE(_ruta_archivo)
+
+	// Escribir en el archivo
+	FOPEN(_ruta_archivo, 'w')
+	{
+		foreach _lineas_originales; _lineas_originales {
+			FWRITE(_ruta_archivo, _lineas_originales)
+		}
+	}
+	FCLOSE(_ruta_archivo)
+
+	// Retorno vacio
+	""
+}
+
+
+ToggleDances
+{
+	// Rutas
+	_ruta_archivo = "../../shell/master/uka3d/default/miku044.vmd"
+	_ruta_archivo_bak = "../../shell/master/uka3d/default/miku044.vmd.bak"
+
+	// Renombrar archivo
+	if show_dances == 1
+	{
+		FRENAME(_ruta_archivo, _ruta_archivo_bak)
+		show_dances = 0
+	}
+	else
+	{
+		FRENAME(_ruta_archivo_bak, _ruta_archivo)
+		show_dances = 1
+	}
+
+	// Retorno vacio
+	""
+}
+
+UnlockAchievement
 {
 	// Obtener ID del logro a desbloquear
     _id = _argv[0]
@@ -129,7 +198,7 @@ UNLOCK_ACHIEVEMENT
     {
 		// Cambiar valor a Desbloqueado
         achievements[_id] = 1
-		// "\![sound,play,sound/unlock_achievement.mp3,--sound-only=true,--window=false]"
+		// "\![sound,play,sound/UnlockAchievement.mp3,--sound-only=true,--window=false]"
         "\1Nuevo logro desbloqueado\e"
 
 		// Contar logros obtenidos para desbloquear Completista
@@ -144,17 +213,20 @@ UNLOCK_ACHIEVEMENT
 		}
 		
 		// Si tiene 14 logros, desbloquear Completista
-		if _achievements_unlocked >= 14 {UNLOCK_ACHIEVEMENT(10)}
+		if _achievements_unlocked >= 14 {UnlockAchievement(10)}
     }
 }
 
-INCREASE_TALKS
+IncreaseTalks
 {
+	// Sumar contadores
 	dailyconversations++
 	totalconversations++
 
-	if totalconversations >= 100 {UNLOCK_ACHIEVEMENT(3)}
+	// Verificar si llega a 100 para desbloquear logro
+	if totalconversations >= 100 {UnlockAchievement(3)}
 	
+	// Si sobrepasa 10 conversaciones ya no querra platicar mas
 	if dailyconversations >= 10
 	{
 		--
@@ -163,24 +235,39 @@ INCREASE_TALKS
 	}
 	else
 	{
+		// Dialogo random
 		--
-		"\0\![raise,On_Lip]Conversacion 1\![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]Conversacion 2\![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]Conversacion 3\![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]Conversacion 4\![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]Conversacion 5\![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]Conversacion 6\![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]Conversacion 7\![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]Conversacion 8\![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]Conversacion 9\![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]Conversacion 10\![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Sabias que mi nombre significa \w3『Primer sonido del futuro』\w3? \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Mi color caracteristico es el turquesa, \w3・\w3・\w3・aunque yo ni siquiera puedo verme a mi misma en un espejo \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]A veces me pregunto que se sentira estar en un escenario de verdad \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,32]\s[32]Existen miles de canciones hechas por fans para la Miku original, no es asombroso? \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Mi numero de version es 01, fui la primera de mi tipo en salir a la venta \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Has escuchado hablar de \w3『World is Mine』\w3? Dicen que es una de las canciones mas populares \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Mmm, a veces mis procesos se sienten un poco lentos, pero no te preocupes por eso \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]El negi (cebollin) se volvio mi simbolo por pura casualidad, gracioso, no? \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,42]\s[42]Que tal va tu dia? Espero que mejor que el mio, que consiste en estar aqui sentada \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,14]\s[14]A veces pienso en el programador que me creo \w3・\w3・\w3・me pregunto que estara haciendo ahora \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Mi cumplea?os oficial es el 31 de agosto, por si algun dia quieres recordarlo \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]He aparecido hasta en conciertos con orquesta completa, es increible \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Aunque no puedo cantar, me gusta imaginar como sonaria mi voz en una melodia \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Sabes? A veces olvido que soy solo un programa de soporte, me siento casi \w3『real』\w3 \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Se dice que mas de cien mil canciones han sido compuestas usando mi voz \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]Me gusta estar aqui contigo, hace que sentirme incompleta sea un poco mas facil \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,42]\s[42]Te gusta la musica? A mi me encantaria poder escuchar mas si tienes recomendaciones \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]Crypton Future Media fue quien la creo originalmente, sabias eso? \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Si algun dia termino mis funciones incompletas, tal vez hasta pueda bailar de verdad \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Gracias por seguir hablando conmigo, en serio lo aprecio mucho \![raise,On_Lip]\e"
 		--
-		CHANGE_STATS(0,1)
-		if dailyconversations == 4 || dailyconversations == 8 {CHANGE_STATS(1,0)}
+
+		// Subir actitud +1 por cada conversacion
+		ChangeStats(0,1) 
+
+		// Subir confianza +1 si llega a 4 o 8 caricias en el dia
+		if dailyconversations == 4 || dailyconversations == 8 {ChangeStats(1,0)}
 	}
 }
 
-CHANGE_STATS
+ChangeStats
 {
 	// Recibir cuando incrementar
 	_trust = _argv[0]
@@ -196,105 +283,160 @@ CHANGE_STATS
 
 	if trust > 100 {trust = 100}
 	elseif trust < 0 {trust = 0}
+	
+	// Cambiar estado de Miku
+	if attitude < 15
+	{
+		state = "angry"
+	}
+	elseif attitude >= 15 && attitude < 50
+	{
+		state = "neutral"
+	}
+	elseif attitude >= 50
+	{
+		state = "happy"
+	}
 
 	// Desbloquear logro si ambos son 100
-	if attitude >= 100 && trust >= 100 {UNLOCK_ACHIEVEMENT(0)}
+	if attitude >= 100 && trust >= 100 {UnlockAchievement(0)}
 }
 
-INCREASE_STROKES
+IncreaseStrokes
 {
+	// Obtener que parte toco y aumentar valores
 	_body = _argv[0]
 	totalstrokes++
 	dailystrokes++
 
 	// Verificar si alcanzo 100 caricias desbloquear logro
-	if totalstrokes >= 100 {UNLOCK_ACHIEVEMENT(2)}
+	if totalstrokes >= 100 {UnlockAchievement(2)}
 
-	// Checar que parte del cuerpo es
+	// Verificar que parte del cuerpo es
 	if _body == "Head"
 	{
 		// Dialogo normal
 		if dailystrokes < 8
 		{
+			// Dialogo random
 			--
-			"\0\![raise,On_Lip]\![raise,On,CS,2]\s[2]Creo que me empiezo a sentir mejor \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Creo que me empiezo a sentir mejor. \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Mmm, tus caricias se sienten muy bien \w3・\w3・\w3・ \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Es como si me dieras energia para cantar!. \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]Hehe, si sigues asi voy a ronronear como un gato. \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Sabes? Esto es mejor que un negi fresco. \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Me encanta cuando me prestas atencion asi. \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,40]\s[40]Podria acostumbrarme a esto, sabes. \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,5]\s[5]0401... eh, digo, gracias! Me haces muy feliz. \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,32]\s[32]Con esto hasta podria componer una nueva cancion. \![raise,On_Lip]\e"
 			--
-			CHANGE_STATS(0,2)
+
+			// Aumentar actitud +2 por cada caricia
+			ChangeStats(0,2)
 
 			// Subir confianza +1 si llega a 3 o 7 caricias en el dia
-			if dailystrokes == 3 || dailystrokes == 7 {CHANGE_STATS(1,0)}
+			if dailystrokes == 3 || dailystrokes == 7 {ChangeStats(1,0)}
 		}
 
 		// Molesta fase 1
 		elseif dailystrokes >= 8 && dailystrokes <= 10
 		{
+			// Dialogo random
 			--
-			"\0\![raise,On_Lip]\![raise,On,CS,5]\s[5]Esto empieza a ser molesto \w3・\w3・\w3・。 \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,5]\s[5]Esto empieza a ser molesto \w3・\w3・\w3・。 \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Oye, ya van muchas veces \w3・\w3・\w3・ \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,41]\s[41]Mi peinado se va a arruinar si sigues asi \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Emm, no tienes otra cosa que hacer? \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Ya, ya, entendi que te agrado \w3・\w3・\w3・ \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,35]\s[35]Empiezo a marearme un poco con tanta caricia \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Deberia estar ensayando, no siendo tu peluche \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Hmph, empiezas a probar mi paciencia \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,41]\s[41]Ay, mi cabello coleta no es un juguete, ?sabes? \![raise,On_Lip]\e"
 			--
 		}
 
 		// Molesta fase 2
 		else
 		{
+			// Dialogo random
 			--
 			"\0\![raise,On_Lip]\![raise,On_CS,23]\s[23]Mmmm \w3・\w3・\w3・Podrias dejar de hacerlo, por favor \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,23]\s[23]Ya basta! En serio me estas molestando \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Te lo pedi con buenos modales, no abuses \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,14]\s[14]Hmph, ni Luka se pondria tan pesada como tu \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,23]\s[23]Si sigues asi, voy a cantar desafinado a proposito \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,23]\s[23]En serio, dame un respiro \w3・\w3・\w3・ \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,14]\s[14]No soy un boton que puedes apachurrar todo el dia \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,23]\s[23]Ya me estoy enojando de verdad, eh? \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Suficiente! Necesito un momento a solas \![raise,On_Lip]\e"
 			--
-			CHANGE_STATS(0,-1)
+
+			// Restar actitud -2 por cada vez que se acaricie y este molesta
+			ChangeStats(0,-1)
 		}
 	}
 
 	elseif _body == "Bust"
 	{
+		// Aumentar contador
 		bustcounter++
-		if bustcounter >= 10 {UNLOCK_ACHIEVEMENT(4)}
+		if bustcounter >= 10 {UnlockAchievement(4)}
 
+		// Mensaje aleatorio
 		--
-		"\0\![raise,On_Lip]\![raise,On_CS,29\s[29]Eyyy ... \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,29\s[29]Oyyeee \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,29\s[29]Eso no es muy caballero de tu parte \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Eyyy ... \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Oyyeee \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Eso no es muy caballero de tu parte \![raise,On_Lip]\e"
 		"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Baka \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,5]\s[5]O-oye! Donde crees que pones las manos? \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,23]\s[23]Ahi no se toca, pervertido! \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,5]\s[5]Mmm... eso me da cosquillas, detente \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Ni Luka se atreveria a tanto... \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Ya basta! \w3・\w3・\w3・ Me vas a hacer enojar de verdad \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,5]\s[5]Q-que verguenza... aleja tu mano de ahi \![raise,On_Lip]\e"
 		--
-		CHANGE_STATS(0,-2)
+
+		// Restar actitud -2 por cada toque
+		ChangeStats(0,-2)
 	}
 
 	elseif _body == "Pantsu" || _body == "Leg"
 	{
-		Y.CS(5)
-		UNLOCK_ACHIEVEMENT(8)
+		ChangeSurface(5)
+		UnlockAchievement(8)
 	}
 }
 
-STOPDANCE
+StopDance
 {
-	// Verificar si esta bailando
-	if danceflag == 1
-	{
-		// Regresar tamano anterior y terminar baile
-		CHANGE_SIZE(aux_size)
-		danceflag = 0
-		Y.CS(99)
-		"\0\![sound,stop]\e"
-	}
+	// Regresar tamano anterior y terminar baile
+	ChangeSize(aux_size)
+	danceflag = 0
+	ChangeSurface(99)
+	"\![sound,stop]"
 }
 
-CHANGE_SIZE
+ChangeSize
 {
+	sizemiku = _argv[0]
+	_delay = _argv[1]
+
 	if __argc == 2
 	{
-		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll","camera","set","num",_argv[0], _argv[1])
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "camera", "set", "num", sizemiku, _delay)
 	}
 	else
 	{
-		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll","camera","set","num",_argv[0],500)
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "camera", "set", "num", sizemiku, 500)
 	}
 }
 
-RESET_SURFACE
+RestartCloth
 {
 	"\![raise,On_CC,%bodycloth]\![raise,On_AC,0,%meganeflag]\c\![raise,On_CS,99]\e"
 }
 
-GETFILETYPE
+GetFileExtension
 {
 	_filepath = SPLITPATH(_argv)
 	_size = (ARRAYSIZE(_filepath))-1
@@ -311,9 +453,9 @@ GETFILETYPE
 On_CS
 {
 	if reference[1] == ""
-		Y.CS(reference[0] )
+		ChangeSurface(reference[0])
 	else
-		Y.CS(reference[0], reference[1] )
+		ChangeSurface(reference[0], reference[1])
 }
 
 // Cambio de Personaje
@@ -608,6 +750,6 @@ OnTranslate
 OnBalloonBreak
 {
 	interruptioncounter++
-	if interruptioncounter >= 5 {UNLOCK_ACHIEVEMENT(9)}
+	if interruptioncounter >= 5 {UnlockAchievement(9)}
 	On_LipEnd
 }

@@ -1,9 +1,10 @@
 
+ToolTip_OpenAchievementsMenu {"Desbloquea todos para obtener atuendo especial"}
 OnChoiceSelect_OpenAchievementsMenu
 {
     menucount = 0
 	--
-	"\0\f[align,center]\![raise,On_Lip]Menu de Logros \![raise,On_Lip]\n"
+	"\0\![raise,On_Lip]Los logros,\w2 ÅE\w2 ÅE\w2 ÅE\w3bien \![raise,On_Lip]\n"
 	--
 
     _message = "" // Crear mensjae
@@ -20,7 +21,7 @@ OnChoiceSelect_OpenAchievementsMenu
         // Verificar si esta desbloqueado, agregar, color, negritas y quitar tachado
         if _unlocked == 1 {_message += "%(DispMenu)\![*]\f[strike,0]\f[color,#275a58]\f[bold,1]"}
 
-        // Si no esta desbloqueado. tachar y dejar en clor blanco
+        // Si no esta desbloqueado. tachar y dejar en color blanco
         else {_message += "%(DispMenu)\f[color,default]\f[bold,default]\f[strike,1]"}
 
         // Agregar opcion para cada logro

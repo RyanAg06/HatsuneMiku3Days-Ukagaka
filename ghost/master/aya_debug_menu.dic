@@ -4,28 +4,38 @@
 ToolTip_OpenDebugMenu {"Ver opciones avanzadas"}
 ToolTip_DEBUGINFO {"Mostrar info debug"}
 ToolTip_OpenMotionTester {"Prueba todas las animaciones disponibles"}
-ToolTip_OpenAchievementsDebugMenu {"Activa o desactiva los logros"}
+ToolTip_OpenAchievementsDebugMenu {"Activa/Desactiva los logros"}
 ToolTip_OpenVariablesMenu {"Cambia todas las variables del sistema"}
+ToolTip_FPS {"Mostrar/Ocultar FPS"}
+ToolTip_REBOOT {"Recargar Miku"}
 OnChoiceSelect_OpenDebugMenu
 {
 	menucount = 0
+
+	// Cambiar texto de Modelo
+	_model_text = ""
+	if custom_model == 1 {_model_text = "Des. Ropa Especial"}
+	else {_model_text = "Act. Ropa Especial"}
+
+	// Cambiar texto de Bailes
+	_dance_text = ""
+	if show_dances == 1 {_dance_text = "Ocultar Bailes"}
+	else {_dance_text = "Ocultar Bailes"}
+
+	// Cambiar texto de FPS
 	_fps_text = ""
-	if fpsflag == 1
-	{
-		_fps_text = "Ocultar FPS"
-	}
-	else
-	{
-		_fps_text = "Mostrar FPS"
-	}
+	if fpsflag == 1 {_fps_text = "Ocultar FPS"}
+	else {_fps_text = "Mostrar FPS"}
+
+	// Mostrar Menu
 	--
 	"\0\![raise,On_Lip]Menu Debug \![raise,On_Lip]\n"
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Probar Animaciones')),OpenMotionTester]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Gestionar Logros')),OpenAchievementsDebugMenu]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Gestionar Variables')),OpenVariablesMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf(_fps_text)),FPS]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Reiniciar')),REBOOT]\n\n"
+	%(DispMenu)\![*]\q[%(MenuItemHalf(_model_text)),ToggleSpecialModel]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf(_dance_text)),TOGGLEDANCES]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Reiniciar')),REBOOT]\n\n\n"
 	--
 	menucount = 0
 	--
@@ -38,10 +48,12 @@ OnChoiceSelect_FPS
 	if fpsflag == 1 {fpsflag = 0}
 	else {fpsflag = 1}
 }
-OnChoiceSelect_REBOOT
+OnChoiceSelect_REBOOT {"\![change,ghost,MIKU3Day's]"}
+OnChoiceSelect_TOGGLEDANCES
 {
-	"\![reload,ghost]"
+	"\0\![notify,ToggleDances]\![raise,On_Lip]Aplicando cambios\w3 ÅE\w3 ÅE\w3 ÅE\![raise,On_Lip]\![change,ghost,MIKU3Day's]\e"
 }
+
 OnChoiceSelect_OpenMotionTester
 {
 	menucount = 0
@@ -90,63 +102,32 @@ OnChoiceSelect_OpenMotionTester
 OnChoiceSelect_PLAYMOTHION
 {
 	_mothion = TOINT(SUBSTR("%reference0",12,13))
-	Y.CS(_mothion)
+	ChangeSurface(_mothion)
 	OnChoiceSelect_OpenMotionTester
 }
 OnKeyPress
 {
-	key = ""
-	if debugmenu == 1
-	{
-		key = reference0
-	}
+	// Salir si no esta activado el modo debug
+	if debugmenu == 0 {return}
 
+	// Guardar tecla
+	key = reference0
 
-	if key == "h"
+	// Evaluar tecla
+	case key
 	{
-		"\0%hour\e"
-	}
-	elseif key == "-"
-	{
-		CHANGE_STATS(0,-2)
-	}
-	elseif key == "+"
-	{
-		CHANGE_STATS(0,2)
-	}
-	elseif key == "r"
-	{
-		_lineas_originales = IARRAY
-		_ruta_archivo = "animations.md"
-		_nueva_ruta_archivo = "%(_ruta_archivo)_copy.md"
-
-		FOPEN(_ruta_archivo, 'r')
+		when "h"
 		{
-			for _texto = FREAD(_ruta_archivo); _texto != -1; _texto = FREAD(_ruta_archivo)
-			{
-				if _texto == "###PEGAR"
-				{
-					_lineas_originales ,= "// Adios"
-					_lineas_originales ,= "mothion4.animation,4,0,0,100/"
-    				_lineas_originales ,= "mothion4.lipsync,shape,-1/"
-    				_lineas_originales ,= "mothion4.nextmothion,0"
-				}
-				else
-				{
-					_lineas_originales ,= _texto
-				}
-        	}
+			"\0%hour\e"
 		}
-        FCLOSE(_ruta_archivo)
-
-
-
-		FOPEN(_nueva_ruta_archivo, 'w')
+		when "r"
 		{
-			foreach _lineas_originales; _lineas_originales {
-				FWRITE(_nueva_ruta_archivo, _lineas_originales)
-			}
-        }
-        FCLOSE(_nueva_ruta_archivo)
+			"\![change,ghost,MIKU3Day's]"
+		}
+		when "d"
+		{
+			ToggleDances
+			"\![change,ghost,MIKU3Day's]"
+		}
 	}
 }

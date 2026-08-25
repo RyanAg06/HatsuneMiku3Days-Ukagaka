@@ -12,3 +12,5 @@ Estas son las siguientes canciones disponibles para el modelo de Hatsune Miku co
 - song57: Triple Baka
 - song58: Dance of Corpse
 - song59: Freely Tomorrow
+- song60: Around the World
+- song61: Aishite
