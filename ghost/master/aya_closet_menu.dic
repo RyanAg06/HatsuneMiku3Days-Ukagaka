@@ -22,11 +22,6 @@ OnChoiceSelect_OpenClosetMenu
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenMainMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
-OnChoiceSelect_ToggleSpecialModel
-{
-	bodycloth = 0
-	"\0\![notify,On_ToggleSpecialModel]\![rai1se,On_Lip]Aplicando cambios\w3. \w3. \w3.\![raise,On_Lip]\![change,ghost,MIKU3Day's]\e"
-}
 OnChoiceSelect_OpenClothMenu
 {
 	menucount = 0

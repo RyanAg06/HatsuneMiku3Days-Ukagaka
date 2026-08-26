@@ -121,6 +121,12 @@ ChangeSurface
 	}
 }
 
+
+OnChoiceSelect_ToggleSpecialModel
+{
+	bodycloth = 0
+	"\0\![notify,On_ToggleSpecialModel]\![rai1se,On_Lip]Aplicando cambios\w3. \w3. \w3.\![raise,On_Lip]\![change,ghost,MIKU3Day's]\e"
+}
 On_ToggleSpecialModel
 {
 
@@ -165,6 +171,13 @@ On_ToggleSpecialModel
 	""
 }
 
+CheckDances {
+	FOPEN(_ruta_archivo) {show_dances = 1}
+	FCLOSE(_ruta_archivo)
+
+	FOPEN(_ruta_archivo_bak) {show_dances = 0}
+	FCLOSE(_ruta_archivo_bak)
+}
 
 ToggleDances
 {

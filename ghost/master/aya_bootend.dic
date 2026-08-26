@@ -118,7 +118,8 @@ On3DBoot
 	lipflag = 0
 	_session_start = lastboot
 
-
+	// Verificar si estan bailes activados
+	CheckDances
 
 	// Generar estado de animo aleatorio cada dia
 	if actualday != day
