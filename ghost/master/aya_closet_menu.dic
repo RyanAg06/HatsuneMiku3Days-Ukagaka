@@ -2,6 +2,7 @@
 
 
 // ARMARIO
+ToolTip_OpenMainMenu {"Volver a menu principal"}
 ToolTip_OpenClosetMenu {"Cambiar apariencia de Miku"}
 ToolTip_OpenClothMenu {"Ver conjuntos de ropa"}
 ToolTip_CHANGE_ACCESORY {"Haz que Miku use gafas"}
@@ -45,6 +46,9 @@ OnChoiceSelect_CLOTH
 {
 	_option = TOINT(SUBSTR("%reference0",6,7))
 
+	// Salir si es la misma ropa
+	if _option == bodycloth {"\![raise,On_CS,36]\![raise,On_Lip]Ya estoy usando ese conjunto %username_san!\![raise,On_Lip]"}
+
 	// Activar bandera de ropa para desbloqueo de logro
 	cloths_used[_option] = 1
 	_used = 0
@@ -78,39 +82,92 @@ OnChoiceSelect_CLOTH
 		--
 		case bodycloth
 		{
-			// Default Miku
 			when 0
 			{
+				// Default Miku
+				--
 				"\![raise,On_CS,26]\![raise,On_Lip]Asi que te gustaria verme bailar eh?\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,0]\![raise,On_Lip]De acuerdo, te mostrare mis mejores pasos.\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,17]\![raise,On_Lip]Este es mi look de siempre\w3・\w3・\w3・el original.\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,0]\![raise,On_Lip]Aunque he cambiado de ropa muchas veces, siempre vuelvo a este.\![raise,On_Lip]\w5\n"
+				--
 			}
 			// White Miku
 			when 1
 			{
-				
+				--
+				"\![raise,On_CS,1]\![raise,On_Lip]Con este conjunto siento que puedo sentir el brillo de su pantalla\w3・\w3・\w3・\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,0]\![raise,On_Lip]Solo espero no ser una molestia en la noche\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,20]\![raise,On_Lip]Este outfit blanco me hace sentir mas ligera, casi como si flotara\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,0]\![raise,On_Lip]Es perfecto para acompa?arte durante la noche.\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,17]\![raise,On_Lip]El blanco es un color dificil de mantener limpio, sabes?\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,26]\![raise,On_Lip]Asi que ten cuidado si me vas a abrazar con las manos sucias.\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,17]\![raise,On_Lip]Este conjunto se siente distinto, mas simple pero elegante\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,0]\![raise,On_Lip]Creo que es de los que menos me estorban para moverme.\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,36]\![raise,On_Lip]Sabias que el blanco puede significar muchas cosas distintas?\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,17]\![raise,On_Lip]Pureza, simplicidad\w3・\w3・\w3・o tal vez solo me gusta como se ve.\![raise,On_Lip]\w5\n"
+				--
 			}
 			// Winter Miku
 			when 2
 			{
+				--
 				"\![raise,On_CS,26]\![raise,On_Lip]Ultimamente hace frio verdad?\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,0]\![raise,On_Lip]Me cambiare a algo mas abrigado.\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,17]\![raise,On_Lip]Me encanta esta epoca del a?o, todo se ve tan blanco y tranquilo\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,0]\![raise,On_Lip]Este abrigo me mantendra calientita mientras estoy contigo.\![raise,On_Lip]\w5\n"
+				--
 			}
 			// Summer Miku
 			when 3
 			{
-				"\![raise,On_CS,26]\![raise,On_Lip]Ultimamente hace frio verdad?\![raise,On_Lip]\w9\w9\n/
-				\![raise,On_CS,0]\![raise,On_Lip]Me cambiare a algo mas abrigado.\![raise,On_Lip]\w5\n"
+				--
+				"\![raise,On_CS,17]\![raise,On_Lip]Uf, este calor es insoportable\w3・\w3・\w3・\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,0]\![raise,On_Lip]Mejor me cambio a algo mas fresco para el verano.\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,8]\![raise,On_Lip]No hace mucho calor hoy? A mi tambien me lo parece\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,0]\![raise,On_Lip]Con este conjunto de verano me siento mucho mas comoda.\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,36]\![raise,On_Lip]?Como sera eso de tener tarea y examenes?\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,0]\![raise,On_Lip]Aunque tal vez sea mejor no saberlo, jeje.\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,8]\![raise,On_Lip]Este uniforme me hace sentir parte de algo mas grande\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,17]\![raise,On_Lip]Como si tuviera compa?eros de clase esperandome.\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,20]\![raise,On_Lip]Si fuera una estudiante de verdad, seguro llegaria tarde todos los dias\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,26]\![raise,On_Lip]Buena razon para quedarme mejor aqui contigo.\![raise,On_Lip]\w5\n"
+				--
 			}
 			// Rolling Miku
 			when 4
 			{
+				--
+				"\![raise,On_CS,17]\![raise,On_Lip]Este conjunto es mucho mas comodo para andar por ahi\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,0]\![raise,On_Lip]Aunque creo que me cai un par de veces poniendomelo \w3・\w3・\w3・\![raise,On_Lip]\w5\n"
 
+				"\![raise,On_CS,5]\![raise,On_Lip]Eh, no mires mucho mis rodillas, si?\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,26]\![raise,On_Lip]Digamos que este look tiene su historia detras.\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,17]\![raise,On_Lip]Con esta falda y el sueter me siento lista para correr por todos lados\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,0]\![raise,On_Lip]Es de mis conjuntos favoritos para los dias relajados.\![raise,On_Lip]\w5\n"
+				--
 			}
 			// School Miku
 			when 5
 			{
-				"\![raise,On_CS,26]\![raise,On_Lip]Asi que te gustaria verme bailar eh?\![raise,On_Lip]\w9\w9\n/
-				\![raise,On_CS,0]\![raise,On_Lip]De acuerdo, te mostrare mis mejores pasos.\![raise,On_Lip]\w5\n"
+				--
+				"\![raise,On_CS,26]\![raise,On_Lip]Me gusta pensar que voy a la escuela temprano\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,14]\![raise,On_Lip]Ojala un dia se haga realidad\w3.\w3.\w3.\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,17]\![raise,On_Lip]Este uniforme me recuerda a como serian mis dias si fuera una estudiante normal\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,14]\![raise,On_Lip]Aunque, en el fondo, prefiero estar aqui contigo\w3.\w3.\w3.\![raise,On_Lip]\w5\n"
+				--
 			}
 		}
 		--
