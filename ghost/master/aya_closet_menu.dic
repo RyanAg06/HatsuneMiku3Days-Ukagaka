@@ -89,6 +89,15 @@ OnChoiceSelect_CLOTH
 				"\![raise,On_CS,26]\![raise,On_Lip]Asi que te gustaria verme bailar eh?\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,0]\![raise,On_Lip]De acuerdo, te mostrare mis mejores pasos.\![raise,On_Lip]\w5\n"
 
+				"\![raise,On_CS,8]\![raise,On_Lip]?Sabes? A pesar de tener otros conjuntos, siempre regreso a este\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,0]\![raise,On_Lip]Supongo que es el que mejor me representa.\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,20]\![raise,On_Lip]Este es el look con el que la gente me reconoce mas facil\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,17]\![raise,On_Lip]Me da algo de orgullo, la verdad.\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,36]\![raise,On_Lip]A veces me pregunto si deberia cambiar mi estilo por completo\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,0]\![raise,On_Lip]Pero, no se, este conjunto se siente como mi hogar.\![raise,On_Lip]\w5\n"
+
 				"\![raise,On_CS,17]\![raise,On_Lip]Este es mi look de siempre\w3・\w3・\w3・el original.\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,0]\![raise,On_Lip]Aunque he cambiado de ropa muchas veces, siempre vuelvo a este.\![raise,On_Lip]\w5\n"
 				--
@@ -120,6 +129,15 @@ OnChoiceSelect_CLOTH
 				"\![raise,On_CS,26]\![raise,On_Lip]Ultimamente hace frio verdad?\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,0]\![raise,On_Lip]Me cambiare a algo mas abrigado.\![raise,On_Lip]\w5\n"
 
+				"\![raise,On_CS,20]\![raise,On_Lip]Con este abrigo hasta podria quedarme dormida aqui mismo\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,0]\![raise,On_Lip]Es tan comodo y calientito\w3・\w3・\w3・\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,8]\![raise,On_Lip]?Sabes? Nunca he sentido el frio de verdad, pero me gusta imaginar como se siente\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,17]\![raise,On_Lip]Este conjunto me ayuda a imaginarlo un poco mejor.\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,26]\![raise,On_Lip]El invierno tiene algo especial, ?no crees?\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,0]\![raise,On_Lip]Tal vez sea la excusa perfecta para acurrucarse mas tiempo contigo.\![raise,On_Lip]\w5\n"
+
 				"\![raise,On_CS,17]\![raise,On_Lip]Me encanta esta epoca del a?o, todo se ve tan blanco y tranquilo\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,0]\![raise,On_Lip]Este abrigo me mantendra calientita mientras estoy contigo.\![raise,On_Lip]\w5\n"
 				--
@@ -134,22 +152,28 @@ OnChoiceSelect_CLOTH
 				"\![raise,On_CS,8]\![raise,On_Lip]No hace mucho calor hoy? A mi tambien me lo parece\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,0]\![raise,On_Lip]Con este conjunto de verano me siento mucho mas comoda.\![raise,On_Lip]\w5\n"
 
-				"\![raise,On_CS,36]\![raise,On_Lip]?Como sera eso de tener tarea y examenes?\![raise,On_Lip]\w9\w9\n/
+				"\![raise,On_CS,36]\![raise,On_Lip]Como sera eso de tener tarea y examenes?\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,0]\![raise,On_Lip]Aunque tal vez sea mejor no saberlo, jeje.\![raise,On_Lip]\w5\n"
 
 				"\![raise,On_CS,8]\![raise,On_Lip]Este uniforme me hace sentir parte de algo mas grande\![raise,On_Lip]\w9\w9\n/
-				\![raise,On_CS,17]\![raise,On_Lip]Como si tuviera compa?eros de clase esperandome.\![raise,On_Lip]\w5\n"
+				\![raise,On_CS,17]\![raise,On_Lip]Como si tuviera companeros de clase esperandome.\![raise,On_Lip]\w5\n"
 
 				"\![raise,On_CS,20]\![raise,On_Lip]Si fuera una estudiante de verdad, seguro llegaria tarde todos los dias\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,26]\![raise,On_Lip]Buena razon para quedarme mejor aqui contigo.\![raise,On_Lip]\w5\n"
 				--
 			}
-			// Rolling Miku
+			// Rolling Girl Miku
 			when 4
 			{
 				--
 				"\![raise,On_CS,17]\![raise,On_Lip]Este conjunto es mucho mas comodo para andar por ahi\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,0]\![raise,On_Lip]Aunque creo que me cai un par de veces poniendomelo \w3・\w3・\w3・\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,8]\![raise,On_Lip]?Viste? Tengo curitas en las rodillas, ?no se ven geniales?\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,17]\![raise,On_Lip]Digamos que tuve una peque?a aventura antes de llegar aqui.\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,36]\![raise,On_Lip]Este conjunto no es muy formal, pero es de los que mas me gustan\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,0]\![raise,On_Lip]Me hace sentir como si pudiera hacer cualquier cosa hoy.\![raise,On_Lip]\w5\n"
 
 				"\![raise,On_CS,5]\![raise,On_Lip]Eh, no mires mucho mis rodillas, si?\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,26]\![raise,On_Lip]Digamos que este look tiene su historia detras.\![raise,On_Lip]\w5\n"
@@ -167,6 +191,15 @@ OnChoiceSelect_CLOTH
 
 				"\![raise,On_CS,17]\![raise,On_Lip]Este uniforme me recuerda a como serian mis dias si fuera una estudiante normal\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,14]\![raise,On_Lip]Aunque, en el fondo, prefiero estar aqui contigo\w3.\w3.\w3.\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,36]\![raise,On_Lip]?Como sera eso de tener tarea y examenes?\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,0]\![raise,On_Lip]Aunque tal vez sea mejor no saberlo, jeje.\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,8]\![raise,On_Lip]Este uniforme me hace sentir parte de algo mas grande\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,17]\![raise,On_Lip]Como si tuviera compa?eros de clase esperandome.\![raise,On_Lip]\w5\n"
+
+				"\![raise,On_CS,20]\![raise,On_Lip]Si fuera una estudiante de verdad, seguro llegaria tarde todos los dias\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,26]\![raise,On_Lip]Buena razon para quedarme mejor aqui contigo.\![raise,On_Lip]\w5\n"
 				--
 			}
 		}
