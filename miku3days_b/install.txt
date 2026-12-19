@@ -1,0 +1,4 @@
+charset,Shift_JIS
+type,balloon
+name,MIKU3Day's Default
+directory,miku3days_b

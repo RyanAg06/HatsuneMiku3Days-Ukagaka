@@ -13,14 +13,12 @@ OnChoiceSelect_OpenDebugMenu
 	menucount = 0
 
 	// Cambiar texto de Modelo
-	_model_text = ""
-	if custom_model == 1 {_model_text = "Des. Ropa Especial"}
-	else {_model_text = "Act. Ropa Especial"}
+	_model_text = "Cambiar Modelo"
 
 	// Cambiar texto de Bailes
 	_dance_text = ""
-	if show_dances == 1 {_dance_text = "Ocultar Bailes"}
-	else {_dance_text = "Ocultar Bailes"}
+	if show_dances == 1 {_dance_text = "Desactivar Bailes"}
+	else {_dance_text = "Activar Bailes"}
 
 	// Cambiar texto de FPS
 	_fps_text = ""
@@ -29,7 +27,20 @@ OnChoiceSelect_OpenDebugMenu
 
 	// Mostrar Menu
 	--
-	"\0\![raise,On_Lip]Menu Debug \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Modo debug activado \w3. \w3. \w3. no toques nada que no entiendas, eh?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Oh, te colaste a mis tripas! que quieres revisar?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Modo ingeniero activado! prometo no fallar \w3. \w3. \w3. mucho. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,8]\s[8]\![raise,On_Lip]Eh? Aqui no deberias entrar \w3. \w3. \w3. \![raise,On_CS,0]\s[0]bueno, ya que estas, dime. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,11]\s[11]\![raise,On_Lip]Esto me pone nerviosa \w3. \w3. \w3. espero que no rompas nada. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,20]\s[20]\![raise,On_Lip]Respira, Miku \w3. \w3. \w3. es solo el menu de pruebas. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Bienvenido al backstage! aqui se prueba todo antes del show. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,29]\s[29]\![raise,On_Lip]Mejor no mires mucho por aqui, esto no es muy glamuroso. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Menu secreto! Puedes probar animaciones, FPS, bailes y mas. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Si algo se rompe, fue culpa tuya, eh? yo no hice nada jiji. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,32]\s[32]\![raise,On_Lip]Probando, probando \w3. \w3. \w3. uno, dos, tres! me escuchan?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Cuidado, jefe, aqui estan los botones peligrosos. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,5]\s[5]\![raise,On_Lip]Que vergonzoso, ver como funciono por dentro \w3. \w3. \w3. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,40]\s[40]\![raise,On_Lip]Un momento, me acomodo el cabello antes de que me revises. \![raise,On_Lip]\n"
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Probar Animaciones')),OpenMotionTester]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf(_fps_text)),FPS]/
@@ -48,12 +59,14 @@ OnChoiceSelect_FPS
 	if fpsflag == 1 {fpsflag = 0}
 	else {fpsflag = 1}
 }
-OnChoiceSelect_REBOOT {"\![change,ghost,MIKU3Day's]"}
+OnChoiceSelect_REBOOT
+{
+	"\![change,ghost,MIKU3Day's]"
+}
 OnChoiceSelect_TOGGLEDANCES
 {
-	"\0\![notify,ToggleDances]\![raise,On_Lip]Aplicando cambios\w3 ・\w3 ・\w3 ・\![raise,On_Lip]\![change,ghost,MIKU3Day's]\e"
+	"\![notify,On_ToggleDances]\![raise,On_Lip]Aplicando cambios\w3 ・\w3 ・\w3 ・\![raise,On_Lip]\![change,ghost,MIKU3Day's]"
 }
-
 OnChoiceSelect_OpenMotionTester
 {
 	menucount = 0
@@ -83,7 +96,7 @@ OnChoiceSelect_OpenMotionTester
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Balancear en espera')),PLAYMOTHION(42)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Inicio Invocacion')),PLAYMOTHION(43)]"
 	--
-	if bodycloth == 0
+	if bodycloth == 0 && show_dances == 1
 	{
 		"%(DispMenu)\![*]\q[%(MenuItemHalf('Levan Polkka')),PLAYMOTHION(50)]/
 		%(DispMenu)\![*]\q[%(MenuItemHalf('My Time')),PLAYMOTHION(51)]/
@@ -111,10 +124,10 @@ OnKeyPress
 	if debugmenu == 0 {return}
 
 	// Guardar tecla
-	key = reference0
+	_key = reference0
 
 	// Evaluar tecla
-	case key
+	case _key
 	{
 		when "h"
 		{
@@ -122,11 +135,6 @@ OnKeyPress
 		}
 		when "r"
 		{
-			"\![change,ghost,MIKU3Day's]"
-		}
-		when "d"
-		{
-			ToggleDances
 			"\![change,ghost,MIKU3Day's]"
 		}
 	}

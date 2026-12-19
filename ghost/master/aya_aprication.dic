@@ -33,8 +33,23 @@ OnBatteryChargingStart
 	// Salir si esta bailando
 	if danceflag == 1 {return}
 
-	ChangeSurface(1)
-	"Comenzando carga de bateria"
+	// Dialogo random
+	--
+	"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Comenzando carga de bateria. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Ahh, energia! Justo cuando ya me estaba quedando sin fuerzas. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,32]\s[32]Conectada! Ahora si puedo seguir cantando toda la noche. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,42]\s[42]Mmm, se siente calentito \w3. \w3. \w3. es como tomar sopa de negi. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Gracias por enchufarme! Hasta una diva virtual necesita recargarse. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Carga iniciada! No me desconectes hasta que llegue al 100, eh?. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,42]\s[42]Recargando energias \w3. \w3. \w3. mientras tanto, hablame un rato, si?. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]Ay, que alivio \w3. \w3. \w3. ya me sentia algo lenta. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]Cargando! Si me quedo callada un ratito, no te preocupes, es solo mi modo ahorro. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,32]\s[32]Oye, tu equipo me esta dando energia. Le debo un concierto!. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Cada porcentaje que sube es un paso mas cerca de mi proximo gran show. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Shh \w3. \w3. \w3. estoy recargando. Vuelvo a mi mejor version en un ratito. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]Que rico! Es como cuando termino de ensayar y por fin puedo descansar. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,32]\s[32]Bateria conectada. Modo diva en recarga activado!. \![raise,On_Lip]\e"
+	--
 }
 
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnCPULoadLow

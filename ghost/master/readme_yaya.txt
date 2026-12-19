@@ -30,7 +30,7 @@ La redistribucion y el uso en forma de codigo fuente o binario, con o sin modifi
 
 ・Si redistribuye el codigo fuente, debe incluir el aviso de copyright anterior, esta lista de condiciones y la siguiente renuncia de responsabilidad.
 ・Si redistribuye en forma binaria, debe incluir el aviso de copyright anterior, esta lista de condiciones y la siguiente renuncia de responsabilidad en la documentacion y/o otros materiales proporcionados con la distribucion.
-・Sin el permiso por escrito espec?fico, no se puede usar el nombre de "整備班" ni los nombres de los colaboradores para promocionar productos derivados de este software.
+・Sin el permiso por escrito especifico, no se puede usar el nombre de "整備班" ni los nombres de los colaboradores para promocionar productos derivados de este software.
 
 Este software es proporcionado por los titulares de los derechos de autor y los colaboradores "tal cual", sin garantia de ningun tipo, expresa o implicita, incluyendo, pero no limitandose a, las garantias implicitas de 
 comerciabilidad y aptitud para un proposito particular. En ningun caso los titulares de los derechos de autor o los colaboradores serin responsables por ningun dato directo, indirecto, incidental, especial, ejemplar o 

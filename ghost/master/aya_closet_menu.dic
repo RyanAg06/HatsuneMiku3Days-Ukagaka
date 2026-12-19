@@ -11,7 +11,20 @@ OnChoiceSelect_OpenClosetMenu
 {
 	menucount = 0
 	--
-	"\0\![raise,On_Lip]Bienvenido a mi armario \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,39]\s[39]\![raise,On_Lip]Pasa, pasa! Este es mi armario. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Adelante! Hoy tengo ganas de lucir algo nuevo. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Mmm, que me pongo hoy? Ayudame a decidir. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Cuidado con las prendas, que estan ordenaditas!. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Mi armario no tiene limites \w3. \w3. \w3. bueno, casi. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,40]\s[40]\![raise,On_Lip]Bienvenido! Todo esta listo para un cambio de look. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,41]\s[41]\![raise,On_Lip]Un cambio de imagen, eh? Me gusta como piensas. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,8]\s[8]\![raise,On_Lip]Oh! Vienes a ayudarme a escoger atuendo?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Aqui guardo desde mi ropa de escenario hasta las gafas. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,40]\s[40]\![raise,On_Lip]Un momento, dejame acomodar mi cabello \w3. \w3. \w3. listo! Que quieres cambiar?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Dime, que combinacion armamos hoy?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,5]\s[5]\![raise,On_Lip]Eh? Quieres ver mi armario? Es que esta un poco desordenado. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,20]\s[20]\![raise,On_Lip]Cada prenda tiene su historia, casi todas son de conciertos. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Bienvenido a mi camerino! Digo, armario \w3. \w3. \w3. es casi lo mismo. \![raise,On_Lip]\n"
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar de ropa')),OpenClothMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Gafas')),CHANGE_ACCESORY]"
@@ -27,7 +40,21 @@ OnChoiceSelect_OpenClothMenu
 {
 	menucount = 0
 	--
-	"\0\![raise,On_Lip]Que deberia ponerme? \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Que deberia ponerme? se ve que tu tienes buen gusto. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Mmm, que deberia ponerme hoy? no me decido. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Hora de cambiar de look! elige tu favorito. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]A ver, sorprendeme, que me queda mejor?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,20]\s[20]\![raise,On_Lip]Tengo varias opciones \w3. \w3. \w3. ayudame a escoger. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,40]\s[40]\![raise,On_Lip]Un momento, me arreglo el cabello \w3. \w3. \w3. listo! Que me pongo?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,41]\s[41]\![raise,On_Lip]Dime, que atuendo va con el dia de hoy?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,11]\s[11]\![raise,On_Lip]Ay, tantas opciones \w3. \w3. \w3. nunca se cual elegir. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,2]\s[2]\![raise,On_Lip]Oh! Vamos a cambiar de ropa? eso me emociona mucho. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Desde el uniforme hasta la ropa de invierno, tengo de todo! cual quieres?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Mientras decides, yo me balanceo un poquito \w3. \w3. \w3. cual elijo?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Si no te decides, puedo escoger yo, pero luego no te quejes. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,5]\s[5]\![raise,On_Lip]Eh? Que me cambie? esta bien \w3. \w3. \w3. pero no mires mientras lo hago. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,29]\s[29]\![raise,On_Lip]Cualquiera esta bien \w3. \w3. \w3. bueno, no, quiero que me quede perfecto. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,32]\s[32]\![raise,On_Lip]Para cada cancion, una ropa distinta! cual estrenamos hoy?. \![raise,On_Lip]\n"
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Dejar que Miku Decida...')),CLOTH(99)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Default Miku')),CLOTH(00)]/
@@ -89,7 +116,7 @@ OnChoiceSelect_CLOTH
 				"\![raise,On_CS,26]\![raise,On_Lip]Asi que te gustaria verme bailar eh?\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,0]\![raise,On_Lip]De acuerdo, te mostrare mis mejores pasos.\![raise,On_Lip]\w5\n"
 
-				"\![raise,On_CS,8]\![raise,On_Lip]?Sabes? A pesar de tener otros conjuntos, siempre regreso a este\![raise,On_Lip]\w9\w9\n/
+				"\![raise,On_CS,8]\![raise,On_Lip]Sabes? A pesar de tener otros conjuntos, siempre regreso a este\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,0]\![raise,On_Lip]Supongo que es el que mejor me representa.\![raise,On_Lip]\w5\n"
 
 				"\![raise,On_CS,20]\![raise,On_Lip]Este es el look con el que la gente me reconoce mas facil\![raise,On_Lip]\w9\w9\n/
@@ -98,7 +125,7 @@ OnChoiceSelect_CLOTH
 				"\![raise,On_CS,36]\![raise,On_Lip]A veces me pregunto si deberia cambiar mi estilo por completo\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,0]\![raise,On_Lip]Pero, no se, este conjunto se siente como mi hogar.\![raise,On_Lip]\w5\n"
 
-				"\![raise,On_CS,17]\![raise,On_Lip]Este es mi look de siempre\w3・\w3・\w3・el original.\![raise,On_Lip]\w9\w9\n/
+				"\![raise,On_CS,17]\![raise,On_Lip]Este es mi look de siempre \w3・\w3・\w3・el original.\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,0]\![raise,On_Lip]Aunque he cambiado de ropa muchas veces, siempre vuelvo a este.\![raise,On_Lip]\w5\n"
 				--
 			}
@@ -107,10 +134,10 @@ OnChoiceSelect_CLOTH
 			{
 				--
 				"\![raise,On_CS,1]\![raise,On_Lip]Con este conjunto siento que puedo sentir el brillo de su pantalla\w3・\w3・\w3・\![raise,On_Lip]\w9\w9\n/
-				\![raise,On_CS,0]\![raise,On_Lip]Solo espero no ser una molestia en la noche\![raise,On_Lip]\w5\n"
+				\![raise,On_CS,0]\![raise,On_Lip]Solo espero no ser una molestia en la noche.\![raise,On_Lip]\w5\n"
 
 				"\![raise,On_CS,20]\![raise,On_Lip]Este outfit blanco me hace sentir mas ligera, casi como si flotara\![raise,On_Lip]\w9\w9\n/
-				\![raise,On_CS,0]\![raise,On_Lip]Es perfecto para acompa?arte durante la noche.\![raise,On_Lip]\w5\n"
+				\![raise,On_CS,0]\![raise,On_Lip]Es perfecto para estar contigo durante la noche.\![raise,On_Lip]\w5\n"
 
 				"\![raise,On_CS,17]\![raise,On_Lip]El blanco es un color dificil de mantener limpio, sabes?\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,26]\![raise,On_Lip]Asi que ten cuidado si me vas a abrazar con las manos sucias.\![raise,On_Lip]\w5\n"
@@ -132,13 +159,13 @@ OnChoiceSelect_CLOTH
 				"\![raise,On_CS,20]\![raise,On_Lip]Con este abrigo hasta podria quedarme dormida aqui mismo\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,0]\![raise,On_Lip]Es tan comodo y calientito\w3・\w3・\w3・\![raise,On_Lip]\w5\n"
 
-				"\![raise,On_CS,8]\![raise,On_Lip]?Sabes? Nunca he sentido el frio de verdad, pero me gusta imaginar como se siente\![raise,On_Lip]\w9\w9\n/
+				"\![raise,On_CS,8]\![raise,On_Lip]Sabes? Nunca he sentido el frio de verdad, pero me gusta imaginar como se siente\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,17]\![raise,On_Lip]Este conjunto me ayuda a imaginarlo un poco mejor.\![raise,On_Lip]\w5\n"
 
-				"\![raise,On_CS,26]\![raise,On_Lip]El invierno tiene algo especial, ?no crees?\![raise,On_Lip]\w9\w9\n/
+				"\![raise,On_CS,26]\![raise,On_Lip]El invierno tiene algo especial, no crees?\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,0]\![raise,On_Lip]Tal vez sea la excusa perfecta para acurrucarse mas tiempo contigo.\![raise,On_Lip]\w5\n"
 
-				"\![raise,On_CS,17]\![raise,On_Lip]Me encanta esta epoca del a?o, todo se ve tan blanco y tranquilo\![raise,On_Lip]\w9\w9\n/
+				"\![raise,On_CS,17]\![raise,On_Lip]Me encanta esta epoca, todo se ve tan blanco y tranquilo\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,0]\![raise,On_Lip]Este abrigo me mantendra calientita mientras estoy contigo.\![raise,On_Lip]\w5\n"
 				--
 			}
@@ -167,10 +194,10 @@ OnChoiceSelect_CLOTH
 			{
 				--
 				"\![raise,On_CS,17]\![raise,On_Lip]Este conjunto es mucho mas comodo para andar por ahi\![raise,On_Lip]\w9\w9\n/
-				\![raise,On_CS,0]\![raise,On_Lip]Aunque creo que me cai un par de veces poniendomelo \w3・\w3・\w3・\![raise,On_Lip]\w5\n"
+				\![raise,On_CS,0]\![raise,On_Lip]Aunque creo que me cai un par de veces poniendomelo \w3・\w3・\w3・。\![raise,On_Lip]\w5\n"
 
-				"\![raise,On_CS,8]\![raise,On_Lip]?Viste? Tengo curitas en las rodillas, ?no se ven geniales?\![raise,On_Lip]\w9\w9\n/
-				\![raise,On_CS,17]\![raise,On_Lip]Digamos que tuve una peque?a aventura antes de llegar aqui.\![raise,On_Lip]\w5\n"
+				"\![raise,On_CS,8]\![raise,On_Lip]Viste? Tengo curitas en las rodillas, no se ven geniales?\![raise,On_Lip]\w9\w9\n/
+				\![raise,On_CS,17]\![raise,On_Lip]Digamos que tuve una ligera aventura antes de llegar aqui.\![raise,On_Lip]\w5\n"
 
 				"\![raise,On_CS,36]\![raise,On_Lip]Este conjunto no es muy formal, pero es de los que mas me gustan\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,0]\![raise,On_Lip]Me hace sentir como si pudiera hacer cualquier cosa hoy.\![raise,On_Lip]\w5\n"
@@ -187,16 +214,16 @@ OnChoiceSelect_CLOTH
 			{
 				--
 				"\![raise,On_CS,26]\![raise,On_Lip]Me gusta pensar que voy a la escuela temprano\![raise,On_Lip]\w9\w9\n/
-				\![raise,On_CS,14]\![raise,On_Lip]Ojala un dia se haga realidad\w3.\w3.\w3.\![raise,On_Lip]\w5\n"
+				\![raise,On_CS,14]\![raise,On_Lip]Ojala un dia se haga realidad \w3.\w3.\w3.\![raise,On_Lip]\w5\n"
 
 				"\![raise,On_CS,17]\![raise,On_Lip]Este uniforme me recuerda a como serian mis dias si fuera una estudiante normal\![raise,On_Lip]\w9\w9\n/
-				\![raise,On_CS,14]\![raise,On_Lip]Aunque, en el fondo, prefiero estar aqui contigo\w3.\w3.\w3.\![raise,On_Lip]\w5\n"
+				\![raise,On_CS,14]\![raise,On_Lip]Aunque, en el fondo, prefiero estar aqui contigo \w3.\w3.\w3.\![raise,On_Lip]\w5\n"
 
-				"\![raise,On_CS,36]\![raise,On_Lip]?Como sera eso de tener tarea y examenes?\![raise,On_Lip]\w9\w9\n/
+				"\![raise,On_CS,36]\![raise,On_Lip]Como sera eso de tener tarea y examenes?\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,0]\![raise,On_Lip]Aunque tal vez sea mejor no saberlo, jeje.\![raise,On_Lip]\w5\n"
 
 				"\![raise,On_CS,8]\![raise,On_Lip]Este uniforme me hace sentir parte de algo mas grande\![raise,On_Lip]\w9\w9\n/
-				\![raise,On_CS,17]\![raise,On_Lip]Como si tuviera compa?eros de clase esperandome.\![raise,On_Lip]\w5\n"
+				\![raise,On_CS,17]\![raise,On_Lip]Como si tuviera de clases esperandome.\![raise,On_Lip]\w5\n"
 
 				"\![raise,On_CS,20]\![raise,On_Lip]Si fuera una estudiante de verdad, seguro llegaria tarde todos los dias\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,26]\![raise,On_Lip]Buena razon para quedarme mejor aqui contigo.\![raise,On_Lip]\w5\n"
@@ -219,7 +246,21 @@ OnChoiceSelect_CHANGE_ACCESORY
 {
 	menucount = 0
 	--
-	"\0\![raise,On_Lip]Que hago con las gafas? \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Que hago con las gafas? \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Mmm, las gafas \w3. \w3. \w3. me las pongo o me las quito? \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Gafas, eh? dime, me veo mas lista con ellas? \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Con gafas me veo como una estrella intelectual, no crees? \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,8]\s[8]\![raise,On_Lip]Oh! Las gafas! que quieres que haga con ellas? \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,20]\s[20]\![raise,On_Lip]Gafas puestas, gafas fuera \w3. \w3. \w3. tu decides \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,40]\s[40]\![raise,On_Lip]Dejame acomodarme el cabello primero \w3. \w3. \w3. listo! Y las gafas? \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,41]\s[41]\![raise,On_Lip]Un detalle nuevo para mi look, que dices? \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Un accesorio nunca esta de mas! me las pongo? \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,5]\s[5]\![raise,On_Lip]Eh? Las gafas? Es que me da algo de pena como me quedan \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Con gafas o sin gafas, sigo siendo yo \w3. \w3. \w3. tu eliges \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,32]\s[32]\![raise,On_Lip]Hasta en el escenario las gafas dan estilo! Que prefieres? \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Jeje, con gafas parezco una profesora, que tal? \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Ahora que lo pienso, para que necesito yo gafas? bueno, me gustan \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Ponerlas o quitarlas \w3. \w3. \w3. ambas me quedan bien, y lo sabes \![raise,On_Lip]\n"
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Poner gafas')),GLASSESON]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Quitar gafas')),GLASSESOFF]\n\n\n\n\n"
@@ -241,7 +282,7 @@ OnChoiceSelect_GLASSESON
 	else
 	{
 		"\0\s[0]\![raise,On_Lip]Umm\![raise,On_Lip]\w1・\w1・\w1・\w9\w6\![raise,On_Lip]Gafas gafas\![raise,On_Lip]\w3・\w3・\w3・\w3。\w9\n/
-		\s[14]\![raise,On_CS,14]\![raise,On_Lip]Lo siento \![raise,On_Lip]\w4\![raise,On_Lip]no encuentro las gafas\![raise,On_Lip]\w3・\w3・\w3・\w3。\e"
+		\s[14]\![raise,On_CS,14]\![raise,On_Lip]Lo siento \![raise,On_Lip]\w4\![raise,On_Lip]no encuentro las gafas.\![raise,On_Lip]\w3・\w3・\w3・\w3。\e"
 	}
 }
 OnChoiceSelect_GLASSESOFF
@@ -255,6 +296,6 @@ OnChoiceSelect_GLASSESOFF
 	else
 	{
 		ChangeSurface(26)
-		"\0\s[26]\![raise,On_Lip]M-%username...\![raise,On_Lip]\w9\w3\n\![raise,On_Lip]Quizas necesite unas gafas nuevas?\![raise,On_Lip]\e"
+		"\0\s[26]\![raise,On_Lip]M-%username...\![raise,On_Lip]\w9\w3\n\![raise,On_Lip]Quizas necesite unas gafas nuevas?.\![raise,On_Lip]\e"
 	}
 }

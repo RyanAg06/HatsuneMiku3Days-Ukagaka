@@ -1,16 +1,46 @@
 
 // Lectura del nombre de la cancion
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event_ex.html#OnMusicPlay
 OnMusicPlay
 {
-	if danceflag != 1
+	// Verificar que no este bailando y no este en primer inicio
+	if danceflag != 1 && firstboot_complete == 1
 	{
+		// Solo titulo
 		if reference1 == ''
 		{
-			"\0\s[0]\![raise,On_Lip]La cancion que esta sonando es\![raise,On_Lip]....\n\![raise,On_Lip]%reference0.\![raise,On_Lip]\w9\w9\s[32]\e"
+			--
+			"\0\s[0]\![raise,On_Lip]La cancion que esta sonando es\![raise,On_Lip]....\n\![raise,On_Lip]%reference0.\![raise,On_Lip]\e"
+			"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Oh! Empezo algo nuevo \w3. \w3. \w3. se llama\![raise,On_Lip]\n\![raise,On_Lip]%(reference0).\![raise,On_Lip]\e"
+			"\0\![raise,On_CS,20]\s[20]\![raise,On_Lip]Cierro los ojos para escuchar mejor \w3. \w3. \w3. es\![raise,On_Lip]\n\![raise,On_Lip]%(reference0).\![raise,On_Lip]\e"
+			"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Eh? Esa me suena! Dicen que es\![raise,On_Lip]\n\![raise,On_Lip]%(reference0).\![raise,On_Lip]\e"
+			"\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Mientras escucho me balanceo un poquito \w3. \w3. \w3. suena\![raise,On_Lip]\n\![raise,On_Lip]%(reference0).\![raise,On_Lip]\e"
+			"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Jeje, buen gusto. Esta sonando\![raise,On_Lip]\n\![raise,On_Lip]%(reference0).\![raise,On_Lip]\e"
+			"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Ya llego la musica! Te presento\![raise,On_Lip]\n\![raise,On_Lip]%(reference0)!\![raise,On_Lip]\e"
+			"\0\![raise,On_CS,20]\s[20]\![raise,On_Lip]Subele un poquito, que esta me gusta \w3. \w3. \w3. se trata de\![raise,On_Lip]\n\![raise,On_Lip]%(reference0).\![raise,On_Lip]\w9\w9\![raise,On_CS,42]\s[42]\e"
+			"\0\![raise,On_CS,32]\s[32]\![raise,On_Lip]Tengo ganas de cantar con esta \w3. \w3. \w3. es\![raise,On_Lip]\n\![raise,On_Lip]%(reference0)!\![raise,On_Lip]\e"
+			"\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Atencion, atencion \w3. \w3. \w3. entra a escena\![raise,On_Lip]\n\![raise,On_Lip]%(reference0)!\![raise,On_Lip]\e"
+			"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Mi parte favorita del dia: musica! Ahora toca\![raise,On_Lip]\n\![raise,On_Lip]%(reference0).\![raise,On_Lip]\e"
+			"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Mmm, no se si la conozco \w3. \w3. \w3. dice\![raise,On_Lip]\n\![raise,On_Lip]%(reference0).\![raise,On_Lip]\e"
+			--
 		}
+		// Artista y titulo
 		else
 		{
-			"\0\s[0]\![raise,On_Lip]La cancion que esta sonando es\![raise,On_Lip]....\n\![raise,On_Lip]%reference1 - %reference0.\![raise,On_Lip]\w9\w9\s[32]\e"
+			--
+			"\0\s[0]\![raise,On_Lip]La cancion que esta sonando es\![raise,On_Lip]....\n\![raise,On_Lip]%reference1 - %reference0.\![raise,On_Lip]\e"
+			"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Oh! Empezo una cancion nueva \w3. \w3. \w3. se llama\![raise,On_Lip]\n\![raise,On_Lip]%(reference0), de %(reference1).\![raise,On_Lip]\e"
+			"\0\![raise,On_CS,20]\s[20]\![raise,On_Lip]Cierro los ojos para escucharla mejor \w3. \w3. \w3.\![raise,On_Lip]\n\![raise,On_Lip]%(reference1) - %(reference0).\![raise,On_Lip]\e"
+			"\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Oh! Estoy escuchando a %(reference1)!\![raise,On_Lip]\n\![raise,On_Lip]La cancion se llama %(reference0).\![raise,On_Lip]\e"
+			"\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Me balanceo un poquito con esta \w3. \w3. \w3.\![raise,On_Lip]\n\![raise,On_Lip]%(reference0), de %(reference1).\![raise,On_Lip]\e"
+			"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Jeje, buen gusto. Suena\![raise,On_Lip]\n\![raise,On_Lip]%(reference0), de %(reference1).\![raise,On_Lip]\e"
+			"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Ya llego la musica! Te presento a %(reference1) con\![raise,On_Lip]\n\![raise,On_Lip]%(reference0)!\![raise,On_Lip]\e"
+			"\0\![raise,On_CS,32]\s[32]\![raise,On_Lip]Tengo ganas de cantar con %(reference1) \w3. \w3. \w3.\![raise,On_Lip]\n\![raise,On_Lip]%(reference0), vamos!\![raise,On_Lip]\e"
+			"\0\![raise,On_CS,20]\s[20]\![raise,On_Lip]Subele un poquito, que esta me gusta \w3. \w3. \w3.\![raise,On_Lip]\n\![raise,On_Lip]%(reference0), de %(reference1).\![raise,On_Lip]\![raise,On_CS,42]\s[42]\e"
+			"\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Atencion, atencion \w3. \w3. \w3. entra a escena %(reference1)\![raise,On_Lip]\n\![raise,On_Lip]con %(reference0)!\![raise,On_Lip]\e"
+			"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Mmm, no estoy segura si la conozco \w3. \w3. \w3. dice\![raise,On_Lip]\n\![raise,On_Lip]%(reference1) - %(reference0).\![raise,On_Lip]\e"
+			"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Mi parte favorita del dia: la musica! Ahora toca\![raise,On_Lip]\n\![raise,On_Lip]%(reference1) - %(reference0).\![raise,On_Lip]\e"
+			--
 		}
 	}
 }
@@ -34,13 +64,15 @@ OpenDetailsDanceMenu
 }
 OnChoiceSelect_OpenDanceMenu
 {
+	// Si quiere bailar con ropa que no es la Default
 	if bodycloth != 0
 	{
 		"\0\![raise,On_Lip]\![raise,On_CS,14]\s[14]Lo siento, esta no es mi ropa de baile  \w3・\w3・\w3・。/
-		\![raise,On_CS,17]\s[17]Pero puedes cambiar de ropa y seleccionar el modelo original \![raise,On_Lip]\e"
+		\![raise,On_CS,17]\s[17]Pero puedes cambiar de ropa y selecciona mi ropa default \![raise,On_Lip]\e"
 		return
 	}
 
+	// Mostrar menu de baile si tiene la ropa correcta
 	menucount = 0
 	--
 	"\0\![raise,On_Lip]Menu de Baile \![raise,On_Lip]\n"
@@ -65,6 +97,7 @@ OnChoiceSelect_OpenDanceMenu
 }
 OnChoiceSelect_DANCE
 {
+	// Obtener numero de la cancion
 	_option = TOINT(SUBSTR("%reference0",6,7))
 
 	// Activar bandera de cancion para desbloqueo de logro
@@ -77,11 +110,11 @@ OnChoiceSelect_DANCE
 	}
 
 	danceflag = 1
-	aux_size = sizemiku
+	aux_size = sizemiku // Guardar tamano actual
 	second_song = 0
 	minute_song = 0
 
-	// Metadatos cancion
+	// Detalles de la cancion
 	case _option
 	{
 		when 50

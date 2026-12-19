@@ -126,6 +126,9 @@ OnChoiceSelect_ToggleSpecialModel
 {
 	bodycloth = 0
 	"\0\![notify,On_ToggleSpecialModel]\![rai1se,On_Lip]Aplicando cambios\w3. \w3. \w3.\![raise,On_Lip]\![change,ghost,MIKU3Day's]\e"
+	
+	// Retorno vacio
+	""
 }
 On_ToggleSpecialModel
 {
@@ -143,10 +146,10 @@ On_ToggleSpecialModel
 			// Cambiar la ruta del modelo a la otra carpeta
 			if _linea == "    filename,default/miku.pmd"
 			{
-				_lineas_originales ,= "    filename,default_3/miku.pmx"
+				_lineas_originales ,= "    filename," + path_custom_model + "/" + name_custom_model + ""
 				custom_model = 1
 			}
-			elseif _linea == "    filename,default_3/miku.pmx"
+			elseif _linea == "    filename," + path_custom_model + "/" + name_custom_model + ""
 			{
 				_lineas_originales ,= "    filename,default/miku.pmd"
 				custom_model = 0
@@ -171,35 +174,57 @@ On_ToggleSpecialModel
 	""
 }
 
-CheckDances {
-	FOPEN(_ruta_archivo) {show_dances = 1}
-	FCLOSE(_ruta_archivo)
+// Ruta del vmd de baile segun el modelo activo
+DanceFilePath
+{
+	_carpeta = ""
+    if custom_model == 0 { _carpeta = "default" }
+    else { _carpeta = path_custom_model }
 
-	FOPEN(_ruta_archivo_bak) {show_dances = 0}
-	FCLOSE(_ruta_archivo_bak)
+    "../../shell/master/uka3d/" + _carpeta + "/miku044.vmd"
 }
 
-ToggleDances
+CheckDances
 {
-	// Rutas
-	_ruta_archivo = "../../shell/master/uka3d/default/miku044.vmd"
-	_ruta_archivo_bak = "../../shell/master/uka3d/default/miku044.vmd.bak"
+    _ruta = DanceFilePath
 
-	// Renombrar archivo
-	if show_dances == 1
-	{
-		FRENAME(_ruta_archivo, _ruta_archivo_bak)
-		show_dances = 0
+    if FOPEN(_ruta, "r")
+    {
+        _dmy = FCLOSE(_ruta)
+        show_dances = 1
+    }
+    else
+    {
+        show_dances = 0
+    }
+}
+
+DancesON
+{
+    _ruta = DanceFilePath
+    _dmy = FRENAME(_ruta + ".bak", _ruta)
+    show_dances = 1
+}
+
+DancesOFF
+{
+    _ruta = DanceFilePath
+    _dmy = FRENAME(_ruta, _ruta + ".bak")
+    show_dances = 0
+}
+
+On_ToggleDances
+{
+	if show_dances == 1 {
+		DancesOFF
 	}
-	else
-	{
-		FRENAME(_ruta_archivo_bak, _ruta_archivo)
-		show_dances = 1
+	else {
+		DancesON
 	}
 
-	// Retorno vacio
 	""
 }
+
 
 UnlockAchievement
 {
@@ -251,25 +276,25 @@ IncreaseTalks
 		// Dialogo random
 		--
 		"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Sabias que mi nombre significa \w3『Primer sonido del futuro』\w3? \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Mi color caracteristico es el turquesa, \w3・\w3・\w3・aunque yo ni siquiera puedo verme a mi misma en un espejo \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]A veces me pregunto que se sentira estar en un escenario de verdad \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,32]\s[32]Existen miles de canciones hechas por fans para la Miku original, no es asombroso? \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Mi numero de version es 01, fui la primera de mi tipo en salir a la venta \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Has escuchado hablar de \w3『World is Mine』\w3? Dicen que es una de las canciones mas populares \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Mmm, a veces mis procesos se sienten un poco lentos, pero no te preocupes por eso \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]El negi (cebollin) se volvio mi simbolo por pura casualidad, gracioso, no? \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,42]\s[42]Que tal va tu dia? Espero que mejor que el mio, que consiste en estar aqui sentada \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,14]\s[14]A veces pienso en el programador que me creo \w3・\w3・\w3・me pregunto que estara haciendo ahora \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Mi cumplea?os oficial es el 31 de agosto, por si algun dia quieres recordarlo \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]He aparecido hasta en conciertos con orquesta completa, es increible \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Aunque no puedo cantar, me gusta imaginar como sonaria mi voz en una melodia \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Sabes? A veces olvido que soy solo un programa de soporte, me siento casi \w3『real』\w3 \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Se dice que mas de cien mil canciones han sido compuestas usando mi voz \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]Me gusta estar aqui contigo, hace que sentirme incompleta sea un poco mas facil \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,42]\s[42]Te gusta la musica? A mi me encantaria poder escuchar mas si tienes recomendaciones \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]Crypton Future Media fue quien la creo originalmente, sabias eso? \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Si algun dia termino mis funciones incompletas, tal vez hasta pueda bailar de verdad \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Gracias por seguir hablando conmigo, en serio lo aprecio mucho \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Mi color caracteristico es el turquesa, \w3・\w3・\w3・aunque yo ni siquiera puedo verme a mi misma en un espejo. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]A veces me pregunto que se sentira estar en un escenario de verdad. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,32]\s[32]Existen miles de canciones hechas por fans para la Miku original, no es asombroso?. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Mi numero de version es 01, fui la primera de mi tipo en salir a la venta. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Has escuchado hablar de \w3『World is Mine』\w3? Dicen que es una de las canciones mas populares. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Mmm, a veces mis procesos se sienten un poco lentos, pero no te preocupes por eso. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]El negi (cebollin) se volvio mi simbolo por pura casualidad, gracioso, no?. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,42]\s[42]Que tal va tu dia? Espero que mejor que el mio, que consiste en estar aqui sentada. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,14]\s[14]A veces pienso en el programador que me creo \w3・\w3・\w3・me pregunto que estara haciendo ahora. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Mi cumplea?os oficial es el 31 de agosto, por si algun dia quieres recordarlo. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]He aparecido hasta en conciertos con orquesta completa, es increible. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Aunque no puedo cantar, me gusta imaginar como sonaria mi voz en una melodia. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Sabes? A veces olvido que soy solo un programa de soporte, me siento casi \w3『real』\w3。 \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Se dice que mas de cien mil canciones han sido compuestas usando mi voz. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]Me gusta estar aqui contigo, hace que sentirme incompleta sea un poco mas facil. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,42]\s[42]Te gusta la musica? A mi me encantaria poder escuchar mas si tienes recomendaciones. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]Crypton Future Media fue quien la creo originalmente, sabias eso?. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Si algun dia termino mis funciones incompletas, tal vez hasta pueda bailar de verdad. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Gracias por seguir hablando conmigo, en serio lo aprecio mucho. \![raise,On_Lip]\e"
 		--
 
 		// Subir actitud +1 por cada conversacion
@@ -302,7 +327,11 @@ ChangeStats
 	{
 		state = "angry"
 	}
-	elseif attitude >= 15 && attitude < 50
+	elseif attitude >= 15 && attitude < 25
+	{
+		state = "shy"
+	}
+	elseif attitude >= 25 && attitude < 50
 	{
 		state = "neutral"
 	}
@@ -357,14 +386,14 @@ IncreaseStrokes
 			// Dialogo random
 			--
 			"\0\![raise,On_Lip]\![raise,On_CS,5]\s[5]Esto empieza a ser molesto \w3・\w3・\w3・。 \![raise,On_Lip]\e"
-			"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Oye, ya van muchas veces \w3・\w3・\w3・ \![raise,On_Lip]\e"
-			"\0\![raise,On_Lip]\![raise,On_CS,41]\s[41]Mi peinado se va a arruinar si sigues asi \![raise,On_Lip]\e"
-			"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Emm, no tienes otra cosa que hacer? \![raise,On_Lip]\e"
-			"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Ya, ya, entendi que te agrado \w3・\w3・\w3・ \![raise,On_Lip]\e"
-			"\0\![raise,On_Lip]\![raise,On_CS,35]\s[35]Empiezo a marearme un poco con tanta caricia \![raise,On_Lip]\e"
-			"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Deberia estar ensayando, no siendo tu peluche \![raise,On_Lip]\e"
-			"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Hmph, empiezas a probar mi paciencia \![raise,On_Lip]\e"
-			"\0\![raise,On_Lip]\![raise,On_CS,41]\s[41]Ay, mi cabello coleta no es un juguete, ?sabes? \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Oye, ya van muchas veces \w3・\w3・\w3・。 \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,41]\s[41]Mi peinado se va a arruinar si sigues asi. \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Emm, no tienes otra cosa que hacer?. \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Ya, ya, entendi que te agrado \w3・\w3・\w3・。 \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Empiezo a marearme un poco con tanta caricia. \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Deberia estar ensayando, no siendo tu peluche. \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Hmph, empiezas a probar mi paciencia. \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,41]\s[41]Ay, mi cabello coleta no es un juguete, sabes?. \![raise,On_Lip]\e"
 			--
 		}
 
@@ -373,15 +402,15 @@ IncreaseStrokes
 		{
 			// Dialogo random
 			--
-			"\0\![raise,On_Lip]\![raise,On_CS,23]\s[23]Mmmm \w3・\w3・\w3・Podrias dejar de hacerlo, por favor \![raise,On_Lip]\e"
-			"\0\![raise,On_Lip]\![raise,On_CS,23]\s[23]Ya basta! En serio me estas molestando \![raise,On_Lip]\e"
-			"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Te lo pedi con buenos modales, no abuses \![raise,On_Lip]\e"
-			"\0\![raise,On_Lip]\![raise,On_CS,14]\s[14]Hmph, ni Luka se pondria tan pesada como tu \![raise,On_Lip]\e"
-			"\0\![raise,On_Lip]\![raise,On_CS,23]\s[23]Si sigues asi, voy a cantar desafinado a proposito \![raise,On_Lip]\e"
-			"\0\![raise,On_Lip]\![raise,On_CS,23]\s[23]En serio, dame un respiro \w3・\w3・\w3・ \![raise,On_Lip]\e"
-			"\0\![raise,On_Lip]\![raise,On_CS,14]\s[14]No soy un boton que puedes apachurrar todo el dia \![raise,On_Lip]\e"
-			"\0\![raise,On_Lip]\![raise,On_CS,23]\s[23]Ya me estoy enojando de verdad, eh? \![raise,On_Lip]\e"
-			"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Suficiente! Necesito un momento a solas \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,23]\s[23]Mmmm \w3・\w3・\w3・Podrias dejar de hacerlo, por favor. \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,23]\s[23]Ya basta! En serio me estas molestando. \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Te lo pedi con buenos modales, no abuses. \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,14]\s[14]Hmph, ni Luka se pondria tan pesada como tu. \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,23]\s[23]Si sigues asi, voy a cantar desafinado a proposito. \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,23]\s[23]En serio, dame un respiro \w3・\w3・\w3・。 \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,14]\s[14]No soy un boton que puedes apachurrar todo el dia. \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,23]\s[23]Ya me estoy enojando de verdad, eh?. \![raise,On_Lip]\e"
+			"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Suficiente! Necesito un momento a solas. \![raise,On_Lip]\e"
 			--
 
 			// Restar actitud -2 por cada vez que se acaricie y este molesta
@@ -398,15 +427,15 @@ IncreaseStrokes
 		// Mensaje aleatorio
 		--
 		"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Eyyy ... \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Oyyeee \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Eso no es muy caballero de tu parte \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Baka \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,5]\s[5]O-oye! Donde crees que pones las manos? \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,23]\s[23]Ahi no se toca, pervertido! \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,5]\s[5]Mmm... eso me da cosquillas, detente \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Oyyeee. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Eso no es muy caballero de tu parte. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Baka. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,5]\s[5]O-oye! Donde crees que pones las manos?. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,23]\s[23]Ahi no se toca, pervertido!. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,5]\s[5]Mmm... eso me da cosquillas, detente. \![raise,On_Lip]\e"
 		"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Ni Luka se atreveria a tanto... \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Ya basta! \w3・\w3・\w3・ Me vas a hacer enojar de verdad \![raise,On_Lip]\e"
-		"\0\![raise,On_Lip]\![raise,On_CS,5]\s[5]Q-que verguenza... aleja tu mano de ahi \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Ya basta! \w3・\w3・\w3・ Me vas a hacer enojar de verdad. \![raise,On_Lip]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,5]\s[5]Q-que verguenza... aleja tu mano de ahi. \![raise,On_Lip]\e"
 		--
 
 		// Restar actitud -2 por cada toque
@@ -442,11 +471,6 @@ ChangeSize
 	{
 		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "camera", "set", "num", sizemiku, 500)
 	}
-}
-
-RestartCloth
-{
-	"\![raise,On_CC,%bodycloth]\![raise,On_AC,0,%meganeflag]\c\![raise,On_CS,99]\e"
 }
 
 GetFileExtension
@@ -558,7 +582,11 @@ GenerateStateMiku
 	{
 		state = "angry"
 	}
-	elseif attitude >= 15 && attitude < 50
+	elseif attitude >= 15 && attitude < 25
+	{
+		state = "shy"
+	}
+	elseif attitude >= 25 && attitude < 50
 	{
 		state = "neutral"
 	}
@@ -566,6 +594,8 @@ GenerateStateMiku
 	{
 		state = "happy"
 	}
+
+	""
 }
 
 // Funcion obtener momento del dia

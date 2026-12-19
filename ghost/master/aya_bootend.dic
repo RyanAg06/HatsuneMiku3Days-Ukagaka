@@ -4,6 +4,7 @@ OnFirstBoot
 {
 	// Inicializacion de variables
 	username         = "Usuario"
+	firstboot_complete = 0  // Aun no ha configurado su nombre
 	stroke           = 0	// Para deteccion de caricias
 	dailystrokes     = 0	// Contador de caricias diarias
 	mikireflag       = 0	// Para procesamiento de corte
@@ -39,8 +40,9 @@ OnFirstBoot
 	show_dances      = 1    // Mostrar bailes
 	input_mode       = "name" 	// Bandera para ver que editar
 	state            = "happy"  // Estado de Miku
-	level_state      = 3        // 3=happy   2=neutral     1=angry
-	custom_model 	 = 0
+	custom_model 	 = 0		// Bandera de custom model
+	path_custom_model = "leon"	// Nombre de la carpeta del modelo
+	name_custom_model = "miku.pmx"  // Nombre del modelo 
 	cloths_used      = (0, 0, 0, 0, 0, 0) // Bandera de ropas usadas
 	songs_listen    = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) // Bandera de canciones escuchadas
 	achievements = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) // Lista de logros
@@ -90,7 +92,7 @@ OnFirstBoot
 On_FB
 {
 	Y.CSAS("uka3d_suf",43)
-	"\0\s[43]/
+	"\0\s[43]\![enter,nouserbreakmode]/
 	Visualizador\w2 ・\w2 ・\w2 ・\w3Normal\w5\n/
 	Protocolo de comunicacion\w2 ・\w2 ・\w2 ・\w3Abierto\w5\n/
 	Programa principal\w2 ・\w2 ・\w2 ・\w3Todo verde\w9\w3\n/
@@ -99,9 +101,9 @@ On_FB
 	\![raise,On_CSAS,uka3d_suf,39]\![raise,On_Lip]Hola mucho gusto mi nombre es Hatsune Miku. \w3 \![raise,On_Lip]\![wait,syncobject,uka3d_suf,5000]\n\n/
 	\![raise,On_Lip]Soy un programa de IA desarrollado como sistema de soporte UI para VOCALOID \w3『Hatsune Miku』.\![raise,On_Lip]\w9\w9\w9\w9\c/
 	\![raise,On_CS,20]\s[20]\![raise,On_Lip]El proyecto de desarrollo fue cancelado en el camino \![raise,On_Lip]\w3\![raise,On_Lip]y como IA quedo incompleta y nunca sali a la luz.\![raise,On_Lip]\w9\w9\n\n/
-	\![raise,On_Lip]No tengo muchas funciones como IA \![raise,On_Lip]\w5\![raise,On_Lip]ni siquiera puedo cantar\![raise,On_Lip]\w3・\w3・\w3・\w3.\w9\w9\w9\n\n/
+	\![raise,On_Lip]No tengo muchas funciones como IA \![raise,On_Lip]\w5\![raise,On_Lip]aunque si puedo cantar para ti\![raise,On_Lip]\w3・\w3・\w3・\w3.\w9\w9\w9\n\n/
 	\![raise,On_CS,0]\![raise,On_Lip]Si me lo permites \![raise,On_Lip]\w5\![raise,On_Lip]me gustaria quedarme en el escritorio\![raise,On_CS,17] aunque sea por un momento\![raise,On_Lip]\w3\![raise,On_Lip] seria feliz!\![raise,On_Lip]\w3・\w3・\w3・\w3.\n/
-	\e"
+	Antes de empezar \w3. \w3. \w3. como te llamo?\![raise,On_Lip]\n\![open,inputbox,OnUserInput,-1]\![leave,nouserbreakmode]"
 }
 
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnBoot
@@ -116,26 +118,31 @@ On3DBoot
 	mikuMothion = -1
 	aitalkthrough = 0
 	lipflag = 0
-	_session_start = lastboot
-
-	// Verificar si estan bailes activados
-	CheckDances
 
 	// Generar estado de animo aleatorio cada dia
 	if actualday != day
 	{
-		// Cambiar de ropa aleatoriamente cada dia
-		_nowcloth = bodycloth
-		while _nowcloth == bodycloth
-		{
-			bodycloth = RAND(6)
-		}
+		// Cambiar de ropa aleatoriamente cada dia (bugueado aun)
+		// _nowcloth = bodycloth
+		// while _nowcloth == bodycloth
+		// {
+		// 	bodycloth = RAND(6)
+		// }
 
 		actualday = day
 		dailystrokes = 0
 		dailyconversations = 0
-		GenerateStateMiku()
+		GenerateStateMiku
 	}
+
+
+
+
+
+	// Verificar si estan bailes activados
+	// CheckDances
+	_dmy = CheckDances
+
 
 
 
@@ -333,23 +340,72 @@ OnClose
 
 
 	// Mandar mensaje segun el momento del dia
-	--
-	if _timeslot == "Manana" || _timeslot == "Madrugada"
-	{
-		"\![raise,On_Lip]Te vas? Ten cuidado al salir~.\![raise,On_Lip]"
-	}
-	elseif _timeslot == "Mediodia" || _timeslot == "Dia"
-	{
-		"\![raise,On_Lip]Gracias por tu trabajo.\![raise,On_Lip]"
-		"\![raise,On_Lip]Si, nos vemos despues.\![raise,On_Lip]"
-	}
-	else
-	{
-		"\![raise,On_Lip]Gracias por trabajar hasta tarde.\![raise,On_Lip]\w6\n\![raise,On_Lip]Buenas noches.\![raise,On_Lip]"
-	}
-	--
-
-
+    --
+    if _timeslot == "Manana" || _timeslot == "Madrugada"
+    {
+        --
+        "\![raise,On_Lip]Te vas? Ten cuidado al salir~. \![raise,On_Lip]"
+        "\![raise,On_Lip]Hasta luego! Que todo te salga bien. \![raise,On_Lip]"
+        "\![raise,On_Lip]Nos vemos pronto\w3・\w3・\w3・ aqui te espero. \![raise,On_Lip]"
+        "\![raise,On_Lip]Cuidate mucho en el camino, si? \![raise,On_Lip]"
+        "\![raise,On_Lip]Ya te vas? Vuelve pronto, por favor. \![raise,On_Lip]"
+        "\![raise,On_Lip]Ve con cuidado %username_san\w3・\w3・\w3・ aqui estare cuando vuelvas. \![raise,On_Lip]"
+        "\![raise,On_Lip]Que tengas un dia genial, yo te esperare aqui. \![raise,On_Lip]"
+        "\![raise,On_Lip]Vuelve cuando quieras, no me ire a ningun lado. \![raise,On_Lip]"
+        "\![raise,On_Lip]Suerte con lo que tengas que hacer hoy! \![raise,On_Lip]"
+        "\![raise,On_Lip]Ya te echo de menos y ni siquiera te has ido\w3・\w3・\w3・ \![raise,On_Lip]"
+        "\![raise,On_Lip]No olvides tus llaves ni tu cartera antes de salir. \![raise,On_Lip]"
+        "\![raise,On_Lip]Que tengas un buen comienzo, hasta luego! \![raise,On_Lip]"
+        "\![raise,On_Lip]Cuando vuelvas me cuentas como te fue, si? \![raise,On_Lip]"
+        "\![raise,On_Lip]Ve con calma, no hay prisa. \![raise,On_Lip]"
+        "\![raise,On_Lip]Sera un dia largo? Aqui estare cuando regreses. \![raise,On_Lip]"
+        "\![raise,On_Lip]Hasta pronto %username_san, no tardes mucho\w3・\w3・\w3・ \![raise,On_Lip]"
+        --
+    }
+    elseif _timeslot == "Mediodia" || _timeslot == "Dia"
+    {
+        --
+        "\![raise,On_Lip]Gracias por tu trabajo. \![raise,On_Lip]"
+        "\![raise,On_Lip]Si, nos vemos despues. \![raise,On_Lip]"
+        "\![raise,On_Lip]Vuelve pronto, te estare esperando. \![raise,On_Lip]"
+        "\![raise,On_Lip]Descansa un poco de la pantalla, te hara bien. \![raise,On_Lip]"
+        "\![raise,On_Lip]Hasta luego, yo cuidare el escritorio mientras no estas. \![raise,On_Lip]"
+        "\![raise,On_Lip]Que todo salga bien, aqui estare cuando regreses. \![raise,On_Lip]"
+        "\![raise,On_Lip]Si sales, no te olvides de comer algo %username_san. \![raise,On_Lip]"
+        "\![raise,On_Lip]Que tengas una buena tarde, hasta luego! \![raise,On_Lip]"
+        "\![raise,On_Lip]No te olvides de tomar agua si vas a salir. \![raise,On_Lip]"
+        "\![raise,On_Lip]Ve tranquilo, yo me quedo vigilando todo por aqui. \![raise,On_Lip]"
+        "\![raise,On_Lip]Gracias por tu esfuerzo de hoy, te lo mereces. \![raise,On_Lip]"
+        "\![raise,On_Lip]Nos vemos en un rato, vuelve con energia. \![raise,On_Lip]"
+        "\![raise,On_Lip]Cuando regreses cuentame como te fue, si? \![raise,On_Lip]"
+        "\![raise,On_Lip]Si encuentras algo rico, piensa en mi\w3・\w3・\w3・ aunque no pueda comer. \![raise,On_Lip]"
+        "\![raise,On_Lip]Hasta luego %username_san, no tardes mucho. \![raise,On_Lip]"
+        "\![raise,On_Lip]Aprovecha tu descanso, te lo has ganado. \![raise,On_Lip]"
+        "\![raise,On_Lip]Un respiro lejos de la pantalla te hara muy bien, ve. \![raise,On_Lip]"
+        --
+    }
+    else
+    {
+        --
+        "\![raise,On_Lip]Gracias por trabajar hasta tarde.\![raise,On_Lip]\w6\n\![raise,On_Lip]Buenas noches. \![raise,On_Lip]"
+        "\![raise,On_Lip]Buenas noches, que descanses mucho. \![raise,On_Lip]"
+        "\![raise,On_Lip]Gracias por pasar el dia conmigo\w3・\w3・\w3・ hasta manana. \![raise,On_Lip]"
+        "\![raise,On_Lip]Ya es tarde, duerme bien, te lo mereces. \![raise,On_Lip]"
+        "\![raise,On_Lip]Descansa %username_san, manana sera otro dia. \![raise,On_Lip]"
+        "\![raise,On_Lip]Ve a dormir pronto, yo me quedo cuidando el escritorio. \![raise,On_Lip]"
+        "\![raise,On_Lip]Gracias por quedarte conmigo hasta tan tarde. \![raise,On_Lip]"
+        "\![raise,On_Lip]Que descanses y recuperes energias para manana. \![raise,On_Lip]"
+        "\![raise,On_Lip]Apaga la pantalla un rato, tus ojos lo agradeceran. \![raise,On_Lip]"
+        "\![raise,On_Lip]Hoy trabajaste mucho, ya es hora de descansar. \![raise,On_Lip]"
+        "\![raise,On_Lip]Buenas noches %username_san\w3・\w3・\w3・ yo cuidare todo mientras duermes. \![raise,On_Lip]"
+        "\![raise,On_Lip]No te acuestes tan tarde la proxima vez, si? \![raise,On_Lip]"
+        "\![raise,On_Lip]Fue un gusto estar contigo hoy, hasta manana. \![raise,On_Lip]"
+        "\![raise,On_Lip]Cierra los ojos y descansa, te lo mereces. \![raise,On_Lip]"
+        "\![raise,On_Lip]Buenas noches, vuelve cuando hayas descansado bien. \![raise,On_Lip]"
+        "\![raise,On_Lip]Ya es hora de dormir\w3・\w3・\w3・ hasta la proxima, %username_san. \![raise,On_Lip]"
+        --
+    }
+    --
 
 	// Desaparecer
 	"\![wait,syncobject,uka3d_suf,10000]\w9\w9\![embed,OnUnload,0]\-\e"

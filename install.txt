@@ -1,6 +1,6 @@
 charset,Shift_JIS
 type,ghost
-name,MIKUÇ≥ÇÒDay's
+name,MIKU3Day's
 directory,miku3days
 
 balloon.directory,miku3days_b

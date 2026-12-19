@@ -38,7 +38,21 @@ OnChoiceSelect_OpenOptionsMenu
 
 	menucount = 0
 	--
-	"\0\![raise,On_Lip]Menu de configuracion \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Quieres ajustar algo? dime y lo dejo a tu gusto. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Mmm, a ver que se puede cambiar por aqui \w3. \w3. \w3.\![raise,On_Lip]\n"
+	"\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Este es mi panel de control! todo a tu medida. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Quieres personalizarme? me gusta que te intereses. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,41]\s[41]\![raise,On_Lip]Oh! Vamos a ajustar cosas? dime que necesitas. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,20]\s[20]\![raise,On_Lip]Cada ajuste me hace funcionar mejor para ti. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Aqui puedes cambiar mi nombre, mi tamano, mi camara y mas. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,11]\s[11]\![raise,On_Lip]Ay, no vayas a cambiar algo que me rompa, eh?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,32]\s[32]\![raise,On_Lip]Afinando los detalles, como antes de un concierto!. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Mi menu de ajustes! con cuidado, que soy delicada. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Tantas opciones \w3. \w3. \w3. por donde quieres empezar?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,40]\s[40]\![raise,On_Lip]Un segundo, me acomodo el cabello \w3. \w3. \w3. lista! que ajustamos?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Hazme a tu manera, que yo me adapto. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,5]\s[5]\![raise,On_Lip]Eh? Quieres cambiar cosas de mi? me da algo de pena. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,29]\s[29]\![raise,On_Lip]Mejor no toques el reinicio si no estas seguro, eh?. \![raise,On_Lip]\n"
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf(_topmost_text)),CHANGETOPMOST]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar Nombre')),CHANGENAME]/
@@ -148,11 +162,11 @@ OnChoiceSelect_CHANGEDEBUG
 	else
 	{
 		input_mode = "debug"
-		"\0Estas seguro de activarlo?, se desactivaran los Logros!\nEscribe YES para activarlo o presiona X para cancelar \![open,inputbox,OnUserInput]\e"
+		"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Estas seguro de activarlo?\nEscribe YES para activarlo o presiona X para cancelar. \![raise,On_Lip]\![open,inputbox,OnUserInput]\e"
 	}
 }
 OnChoiceSelect_RESETMIKU
 {
 	input_mode = "resetmiku"
-	"\0Estas seguro que quieres borrar todos los datos? \nEscribe YES para confirmar o presiona X para cancelar \![open,inputbox,OnUserInput]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,11]\s[11]Estas seguro que quieres borrar todos los datos? \nEscribe YES para confirmar o presiona X para cancelar. \![raise,On_Lip]\![open,inputbox,OnUserInput]\e"
 }

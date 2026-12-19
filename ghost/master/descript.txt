@@ -1,9 +1,9 @@
 charset,Shift_JIS
 
-craftman,yasi
-craftmanw,yasi
-craftmanurl,http://www.mydimension.jp/
-homeurl,http://www.mydimension.jp/ukagaka/update/miku3days/
+craftman,ryanag
+craftmanw,ryanag
+craftmanurl,https://mystuff-ag.vercel.app/
+homeurl,https://raw.githubusercontent.com/RyanAg06/HatsuneMiku3Days-Ukagaka/master/
 
 name,MIKU3Day's
 type,ghost

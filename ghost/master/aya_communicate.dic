@@ -1,12 +1,11 @@
-///////// Archivo Plantilla de Fantasma
-///////// Diccionario de comunicacion
-///////// escrito por umeici.
 
-//**** Iniciar comunicacion *************************************************************
+//////////////////////
+//Iniciar comunicacion
+//////////////////////
 
 StartCommunicate
 {
-	//---- Primero decidir con quien hablar
+	// Primero decidir con quien hablar
 	if ghostexcount > 0
 	{
 		// Almacenar el nombre de la persona con la que hablar en res_reference0
@@ -15,20 +14,21 @@ StartCommunicate
 
 	if res_reference0 != ""
 	{
-		//---- Hablar con alguien
+		// Hablar con alguien
 		ChangeSurface(39)
 		"\0\s[39]Hola, %res_reference0.\e"
 	}
 	else
 	{
-		//---- No hay nadie en este caso realizar dialogo aleatorio
+		// No hay nadie en este caso realizar dialogo aleatorio
 		RandomTalk
 	}
 }
 
-//**** Responder cuando alguien habla *******************************************************
+/////////////////////////////////
+// Responder cuando alguien habla
+/////////////////////////////////
 
-//---- Evento OnCommunicate ------------------------------------------------------------
 OnCommunicate
 {
 	if reference0 == "user" || reference0 == "User"
@@ -38,17 +38,21 @@ OnCommunicate
 	}
 	else
 	{
-		//---- Habla de un fantasma
+		// Habla de un fantasma
 		ReplyToGhost
 	}
 }
 
-//---- Respuesta a un fantasma -----------------------------------------------------------
+////////////////////////////////////////
+// Respuesta a un fantasma por su nombre
+////////////////////////////////////////
+
 ReplyToGhost
 {
 	// Responder a quien hablo
-	if res_reference0 != reference0{
-		//---- Responder a alguien
+	if res_reference0 != reference0
+	{
+		// Responder a alguien
 		if "Hola" _in_ reference1 || "Buenas noches" _in_ reference1
 		{
 			ChangeSurface(39)

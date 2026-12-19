@@ -142,6 +142,9 @@ OnSecondChange
 			hoursplayed++
 			if hoursplayed >= 50 {UnlockAchievement(6)}
 			minutesplayed = 0
+
+			// Aumentar confianza +1 por cada hora que pasas con ella
+			ChangeStats(1,0)
 		}
 	}
 
@@ -176,29 +179,133 @@ OnMinuteChange
 	if minute == 0
 	{
 		// Aviso de Hora
-		"\0\![raise,On_Lip]Son las %hour12.\w9\![raise,On_Lip]"
+		if hour12 == 1 { "\0\![raise,On_Lip]Es la 1.\w9\![raise,On_Lip]" }
+		else { "\0\![raise,On_Lip]Son las %hour12.\w9\![raise,On_Lip]" }
 
 		// Mensaje adicional en horas especificas
 		--
-		if hour == 8
+		case hour
 		{
-			"\n\n\![raise,On_Lip]Buenos dias! no olvides tu desayuno antes de iniciar tu dia\w9\![raise,On_Lip]"
-		}
-		elseif hour == 12
-		{
-			"\n\n\![raise,On_Lip]Es hora de almorzar\![raise,On_Lip]\w5\![raise,On_Lip] aunque estas ocupado por favor come algo.\w9\![raise,On_Lip]"
-		}
-		elseif hour == 15
-		{
-			"\n\n\![raise,On_Lip]Es hora de la merienda.\w9\![raise,On_Lip]"
-		}
-		elseif hour == 18
-		{
-			"\n\n\![raise,On_Lip]Ya te tomaste tu merecido descanso? Vamos que tu puedes!\w9\![raise,On_Lip]"
-		}
-		elseif hour == 21
-		{
-			"\n\n\![raise,On_Lip]Trabajando tan tarde? No te olvides de descansar!\w9\![raise,On_Lip]"
+			// Medianoche
+			when 0
+			{
+				--
+				"\n\n\![raise,On_CS,35]\s[35]\![raise,On_Lip]Ya es medianoche \w3・\w3・\w3・ no crees que es hora de dormir?.\w9\![raise,On_Lip]"
+				"\n\n\![raise,On_CS,20]\s[20]\![raise,On_Lip]Un nuevo dia comienza \w3・\w3・\w3・ aunque yo preferiria que estuvieras durmiendo.\w9\![raise,On_Lip]"
+				--
+			}
+			when 1
+			{
+				"\n\n\![raise,On_CS,35]\s[35]\![raise,On_Lip]Sigues despierto? Tu cuerpo necesita descansar, sabes?.\w9\![raise,On_Lip]"
+			}
+			when 2
+			{
+				"\n\n\![raise,On_CS,11]\s[11]\![raise,On_Lip]Es muy tarde %username_san \w3・\w3・\w3・ me preocupa que no duermas.\w9\![raise,On_Lip]"
+			}
+			when 3
+			{
+				"\n\n\![raise,On_CS,20]\s[20]\![raise,On_Lip]A estas horas todo se siente tan silencioso \w3・\w3・\w3・ pero deberias estar durmiendo.\w9\![raise,On_Lip]"
+			}
+			when 4
+			{
+				"\n\n\![raise,On_CS,35]\s[35]\![raise,On_Lip]Ya casi amanece \w3・\w3・\w3・ pasaste toda la noche despierto?.\w9\![raise,On_Lip]"
+			}
+			when 5
+			{
+				"\n\n\![raise,On_CS,1]\s[1]\![raise,On_Lip]Que madrugador! O quizas todavia no te has dormido \w3・\w3・\w3・\w9。\![raise,On_Lip]"
+			}
+			when 6
+			{
+				"\n\n\![raise,On_CS,1]\s[1]\![raise,On_Lip]Buenos dias! Ya amanecio, espero que hayas descansado bien.\w9\![raise,On_Lip]"
+			}
+			when 7
+			{
+				"\n\n\![raise,On_CS,17]\s[17]\![raise,On_Lip]Un nuevo dia empieza, ya casi es hora de ponerse en marcha!.\w9\![raise,On_Lip]"
+			}
+			when 8
+			{
+				--
+				"\n\n\![raise,On_Lip]Buenos dias! no olvides tu desayuno antes de iniciar tu dia.\w9\![raise,On_Lip]"
+				"\n\n\![raise,On_CS,1]\s[1]\![raise,On_Lip]Buenos dias! Espero que hayas dormido bien, hoy sera un gran dia.\w9\![raise,On_Lip]"
+				"\n\n\![raise,On_CS,17]\s[17]\![raise,On_Lip]Ya amanecio hace rato \w3・\w3・\w3・ listo para empezar el dia? Yo estoy lista!.\w9\![raise,On_Lip]"
+				--
+			}
+			when 9
+			{
+				"\n\n\![raise,On_CS,17]\s[17]\![raise,On_Lip]Espero que tu dia vaya bien, yo estare aqui por si me necesitas.\w9\![raise,On_Lip]"
+			}
+			when 10
+			{
+				"\n\n\![raise,On_CS,17]\s[17]\![raise,On_Lip]Casi es medio dia, no olvides tomar agua, si?.\w9\![raise,On_Lip]"
+			}
+			when 11
+			{
+				"\n\n\![raise,On_CS,42]\s[42]\![raise,On_Lip]Ya casi es hora de almorzar, que se te antoja comer hoy?.\w9\![raise,On_Lip]"
+			}
+			when 12
+			{
+				--
+				"\n\n\![raise,On_Lip]Es hora de almorzar\![raise,On_Lip]\w5\![raise,On_Lip] aunque estas ocupado por favor come algo.\w9\![raise,On_Lip]"
+				"\n\n\![raise,On_CS,42]\s[42]\![raise,On_Lip]Ya es mediodia, dejar el trabajo un rato te hara bien.\w9\![raise,On_Lip]"
+				"\n\n\![raise,On_CS,26]\s[26]\![raise,On_Lip]No me hagas repetirlo \w3・\w3・\w3・ almuerza algo, de acuerdo?.\w9\![raise,On_Lip]"
+				--
+			}
+			when 13
+			{
+				"\n\n\![raise,On_CS,20]\s[20]\![raise,On_Lip]Ya almorzaste? Si no, aun estas a tiempo de comer algo.\w9\![raise,On_Lip]"
+			}
+			when 14
+			{
+				"\n\n\![raise,On_CS,35]\s[35]\![raise,On_Lip]Despues de comer suele dar mucha pereza\w3・\w3・\w3・ no te rindas!.\w9\![raise,On_Lip]"
+			}
+			when 15
+			{
+				--
+				"\n\n\![raise,On_Lip]Es hora de la merienda.\w9\![raise,On_Lip]"
+				"\n\n\![raise,On_CS,17]\s[17]\![raise,On_Lip]Un breve descanso con algo dulce siempre ayuda, no crees?.\w9\![raise,On_Lip]"
+				"\n\n\![raise,On_CS,8]\s[8]\![raise,On_Lip]Ya son las 3, que tal una bebida y algo ligero para recargar energias?.\w9\![raise,On_Lip]"
+				--
+			}
+			when 16
+			{
+				"\n\n\![raise,On_CS,17]\s[17]\![raise,On_Lip]Ya falta poco para terminar la tarde, sigue asi!.\w9\![raise,On_Lip]"
+			}
+			when 17
+			{
+				"\n\n\![raise,On_CS,20]\s[20]\![raise,On_Lip]Ya casi cae el sol \w3・\w3・\w3・ el tiempo pasa volando cuando estoy contigo.\w9\![raise,On_Lip]"
+			}
+			when 18
+			{
+				--
+				"\n\n\![raise,On_Lip]Ya te tomaste tu merecido descanso? Vamos que tu puedes!.\w9\![raise,On_Lip]"
+				"\n\n\![raise,On_CS,17]\s[17]\![raise,On_Lip]Ya casi termina el dia, lo estas haciendo muy bien.\w9\![raise,On_Lip]"
+				"\n\n\![raise,On_CS,26]\s[26]\![raise,On_Lip]Si sigues trabajando sin parar me voy a poner celosa de tu pantalla\w3・\w3・\w3・。\w9\![raise,On_Lip]"
+				--
+			}
+			when 19
+			{
+				"\n\n\![raise,On_CS,17]\s[17]\![raise,On_Lip]Ya es de noche, espero que hayas cenado algo rico.\w9\![raise,On_Lip]"
+			}
+			when 20
+			{
+				"\n\n\![raise,On_CS,42]\s[42]\![raise,On_Lip]La noche es tranquila, me gusta pasarla contigo aqui en el escritorio.\w9\![raise,On_Lip]"
+			}
+			when 21
+			{
+				--
+				"\n\n\![raise,On_Lip]Trabajando tan tarde? No te olvides de descansar!.\w9\![raise,On_Lip]"
+				"\n\n\![raise,On_CS,35]\s[35]\![raise,On_Lip]Ya es de noche, no olvides tomar agua y estirarte un poco.\w9\![raise,On_Lip]"
+				"\n\n\![raise,On_CS,11]\s[11]\![raise,On_Lip]Me preocupa que trabajes tan tarde \w3・\w3・\w3・ prometeme que descansaras pronto.\w9\![raise,On_Lip]"
+				--
+			}
+			when 22
+			{
+				"\n\n\![raise,On_CS,35]\s[35]\![raise,On_Lip]Ya es tarde, no te desveles mucho, si?.\w9\![raise,On_Lip]"
+			}
+			when 23
+			{
+				"\n\n\![raise,On_CS,35]\s[35]\![raise,On_Lip]Es casi medianoche \w3・\w3・\w3・ que tal si empiezas a pensar en descansar?.\w9\![raise,On_Lip]"
+			}
 		}
 		--
 
@@ -245,10 +352,7 @@ OnSurfaceRestore
 	// Salir si esta bailando
 	if danceflag == 1 {return}
 
-	// Regresar a pocision estatica despues de 30s
-	if mikuSurface != 0
-	{
-		ChangeSurface(0)
-		"\0\s[0]\e"
-	}
+	// Regresar a posicion estatica
+	ChangeSurface(0)
+	""
 }
