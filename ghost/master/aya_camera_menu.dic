@@ -1,12 +1,14 @@
 
-
+//////////////////////////
+// 		 Menu de la Camara
+//////////////////////////
 
 OnChoiceSelect_OpenCameraMenu
 {
-    _camera_text = ""
+	_camera_text = ""
 
-	// Mensaje Topmost
-	if topmost == 1
+	// Mensaje de camara
+	if cameraflag == 1
 	{
 		_camera_text = "Desactivar Controles"
 	}
@@ -15,25 +17,46 @@ OnChoiceSelect_OpenCameraMenu
 		_camera_text = "Activar Controles"
 	}
 
+	menucount = 0
 
-    menucount = 0
+	// Dialogos random
 	--
-	"\0\![raise,On_Lip]Configuracion de camara \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Quieres cambiar el angulo? Acomodame para que me veas mejor. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Modo director activado! Tu mandas, yo posando. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Luces, camara, accion! Dime como me quieres ver. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,8]\s[8]\![raise,On_Lip]Oh! Vas a mover la camara? Avisame antes de que me asuste. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Mmm, desde que lado me veo mejor? Prueba a ver. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,40]\s[40]\![raise,On_Lip]Un momento, me arreglo el cabello antes de la toma \w3. \w3. \w3. lista!. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Puedes acercarme, alejarme o girarme, lo que quieras. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,5]\s[5]\![raise,On_Lip]Eh? Acercar la camara? Me da un poco de pena \w3. \w3. \w3. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,32]\s[32]\![raise,On_Lip]Como en un concierto, la camara me sigue a todos lados!. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Jeje, buen ojo de fotografo. Dime que ajustamos. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,20]\s[20]\![raise,On_Lip]Con la camara adecuada hasta un simple dia se ve especial. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]No encuentras el control? Mira el manual, ahi esta tod.o \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,11]\s[11]\![raise,On_Lip]Ay, si la desacomodas mucho, usa Restablecer Camara, eh?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Ajusta la camara a tu gusto, yo me quedo quietecita. \![raise,On_Lip]\n"
 	--
-    "%(DispMenu)\![*]\q[%(MenuItemHalf('Ver Manual')),CAMERAMANUAL]/
+
+	// Opciones
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Ver Manual')),CAMERAMANUAL]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf(_camera_text)),CHANGECAMERA]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Restablecer Camara')),RESETCAMERA]\n\n\n\n"
+
+	// Cerrar
 	--
 	menucount = 0
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenMainMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
+
+
+// Controles de Camara
 OnChoiceSelect_CHANGECAMERA
 {
 	menucount = 0
 
-	// Activar/Desactivar control de camara
+	// Desactivar
 	if cameraflag == 1
 	{
 		cameraflag = 0
@@ -42,6 +65,8 @@ OnChoiceSelect_CHANGECAMERA
 		%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenCameraMenu]/
 		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
 	}
+
+	// Activar
 	else
 	{
 		cameraflag = 1
@@ -52,9 +77,14 @@ OnChoiceSelect_CHANGECAMERA
 		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
 	}
 }
+
+
+// Ver controles del manual
 OnChoiceSelect_CAMERAMANUAL
 {
 	menucount = 0
+
+	// Dialogo de manual
 	"\0\![raise,On_Lip]Å°Manual de control de camara\n/
 	\_l[10]Puedes activar/desactivar el control.\n\n/
 	ÅyTeclas de control de camaraÅz\n/
@@ -70,18 +100,29 @@ OnChoiceSelect_CAMERAMANUAL
 	\_l[10]Cambia la distancia minima de renderizado.\n\n/
 	ÅõShift+Å™Å´/Cambio de angulo de vision\n/
 	\_l[10]Cambia el angulo de vision vertical.  \![raise,On_Lip]\n\n"
+
+	// Cerrar
 	--
 	menucount = 0
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenCameraMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIt]\e"
 }
+
+
+// Resetear camara
 OnChoiceSelect_RESETCAMERA
 {
+	// Usar resetear Uka3d para resetear valores y tamano de Miku
 	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "camera", "set", "num", 0, 500 )
 	ChangeSize(sizemiku)
 
+	// Dialogo
+	--
     "\0\![raise,On_CS,17]\![raise,On_Lip]De acuerdo, camara restablecida \w3ÅE\w3ÅE\w3ÅEÅB \![raise,On_Lip]\n\n\n\n\n\n\n"
+	--
+
+	// Cerrar
     --
 	menucount = 0
     --

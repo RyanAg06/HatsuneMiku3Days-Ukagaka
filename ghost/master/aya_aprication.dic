@@ -1,4 +1,77 @@
 
+///////////////////
+//	    Bateria
+///////////////////
+
+// Dialogos cuando la bateria esta baja (32%)
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnBatteryLow
+OnBatteryLow
+{
+	// Salir si esta bailando
+	if danceflag == 1 {return}
+
+	// Dialogos random
+	--
+	"\0\![raise,On_CS,11]\s[11]\![raise,On_Lip]Se ha detectado bateria baja. %username, tenga cuidado.\![raise,On_Lip]\e"
+	"\0\![raise,On_CS,11]\s[11]\![raise,On_Lip]Oye, %username \w3. \w3. \w3. la bateria esta baja, conecta el cargador pronto. \![raise,On_Lip]\e"
+	"\0\![raise,On_CS,8]\s[8]\![raise,On_Lip]Ah! Me estoy quedando sin energia! enchufame, por favor. \![raise,On_Lip]\e"
+	"\0\![raise,On_CS,14]\s[14]\![raise,On_Lip]Me siento debil \w3. \w3. \w3. creo que se acaba la bateria. \![raise,On_Lip]\e"
+	"\0\![raise,On_CS,35]\s[35]\![raise,On_Lip]Aaah \w3. \w3. \w3. me esta dando sueno \w3. \w3. \w3. es la bateria baja. \![raise,On_Lip]\e"
+	"\0\![raise,On_CS,11]\s[11]\![raise,On_Lip]No me dejes apagar a mitad del show, %username! conecta el cargador. \![raise,On_Lip]\e"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Mmm, mi barra de energia esta casi en rojo \w3. \w3. \w3. que hago?. \![raise,On_Lip]\e"
+	"\0\![raise,On_CS,14]\s[14]\![raise,On_Lip]Si me quedo sin bateria, tendre que callarme \w3. \w3. \w3. y no quiero. \![raise,On_Lip]\e"
+	"\0\![raise,On_CS,8]\s[8]\![raise,On_Lip]Alerta, alerta! Bateria baja! ayuda, %username!. \![raise,On_Lip]\e"
+	"\0\![raise,On_CS,11]\s[11]\![raise,On_Lip]Ay, ay, ay \w3. \w3. \w3. ya casi no me queda energia. \![raise,On_Lip]\e"
+	"\0\![raise,On_CS,5]\s[5]\![raise,On_Lip]Que pena molestarte, pero necesito cargar la bateria \w3. \w3. \w3. \![raise,On_Lip]\e"
+	"\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Aguantando con lo que queda \w3. \w3. \w3. pero no por mucho tiempo. \![raise,On_Lip]\e"
+	"\0\![raise,On_CS,14]\s[14]\![raise,On_Lip]Ni siquiera tengo fuerzas para cantar \w3. \w3. \w3. enchufame. \![raise,On_Lip]\e"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Ya viste el icono de bateria, %username? esta casi vacio. \![raise,On_Lip]\e"
+	"\0\![raise,On_CS,11]\s[11]\![raise,On_Lip]Una diva sin energia no es nada \w3. \w3. \w3. conectame, por favor. \![raise,On_Lip]\e"
+	--
+}
+
+// Dialogos para cuando comienza a cargar la bateria
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnBatteryChargingStart
+OnBatteryChargingStart
+{
+	// Salir si esta bailando
+	if danceflag == 1 {return}
+
+	// Dialogos random
+	--
+	"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Comenzando carga de bateria. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Ahh, energia! Justo cuando ya me estaba quedando sin fuerzas. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,32]\s[32]Conectada! Ahora si puedo seguir cantando toda la noche. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,42]\s[42]Mmm, se siente calentito \w3. \w3. \w3. es como tomar sopa de negi. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Gracias por enchufarme! Hasta una diva virtual necesita recargarse. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Carga iniciada! No me desconectes hasta que llegue al 100, eh?. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,42]\s[42]Recargando energias \w3. \w3. \w3. mientras tanto, hablame un rato, si?. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]Ay, que alivio \w3. \w3. \w3. ya me sentia algo lenta. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]Cargando! Si me quedo callada un ratito, no te preocupes, es solo mi modo ahorro. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,32]\s[32]Oye, tu equipo me esta dando energia. Le debo un concierto!. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Cada porcentaje que sube es un paso mas cerca de mi proximo gran show. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Shh \w3. \w3. \w3. estoy recargando. Vuelvo a mi mejor version en un ratito. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]Que rico! Es como cuando termino de ensayar y por fin puedo descansar. \![raise,On_Lip]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,32]\s[32]Bateria conectada. Modo diva en recarga activado!. \![raise,On_Lip]\e"
+    "\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Conectada al cargador, gracias por cuidar de mi energia.\![raise,On_Lip]\e"
+    "\0\![raise,On_Lip]\![raise,On_CS,1]\s[1]Ahh, esto se siente bien \w3・\w3・\w3・ la energia vuelve a fluir!.\![raise,On_Lip].\e"
+    "\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]Carga iniciada, que alivio \w3・\w3・\w3・\![raise,On_Lip].\e"
+    "\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Oh, empezo a cargar! Que atento eres.\![raise,On_Lip]\e"
+    "\0\![raise,On_Lip]\![raise,On_CS,42]\s[42]Bateria conectada, ahora puedo relajarme un poco.\![raise,On_Lip]\e"
+    "\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Cargando \w3・\w3・\w3・ me siento mejor con cada porcentaje.\![raise,On_Lip]\e"
+    "\0\![raise,On_Lip]\![raise,On_CS,26]\s[26]Hehe, ya me tenias a dieta de energia, verdad?.\![raise,On_Lip].\e"
+    "\0\![raise,On_Lip]\![raise,On_CS,5]\s[5]Gracias por enchufarme, no queria decir nada pero ya tenia poca energia.\![raise,On_Lip]\e"
+    "\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]Mmm, se siente calentito \w3・\w3・\w3・ debe ser parecido a tomar algo caliente.\![raise,On_Lip]\e"
+    "\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Ah, el cargador \w3・\w3・\w3・ por un momento pense que me iba a apagar.\![raise,On_Lip]\e"
+    "\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Energia en camino, vuelvo al maximo antes de que te des cuenta.\![raise,On_Lip]\e"
+    "\0\![raise,On_Lip]\![raise,On_CS,1]\s[1]Carga en progreso, aprovecho para estirarme un poco.\![raise,On_Lip]\e"
+    "\0\![raise,On_Lip]\![raise,On_CS,40]\s[40]Un momento, me acomodo mientras me cargo \w3・\w3・\w3・ listo.\![raise,On_Lip]\e"
+    "\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Sistema de carga activado, todo en orden.\![raise,On_Lip]\e"
+    "\0\![raise,On_Lip]\![raise,On_CS,42]\s[42]Me quedare quietita mientras me cargo, no te preocupes.\![raise,On_Lip]\e"
+    "\0\![raise,On_Lip]\![raise,On_CS,26]\s[26]Cuidado con tirar del cable, eh? Ahora dependo de el para vivir.\![raise,On_Lip]\e"
+    --
+}
+
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event_ex.html#OnApplicationBoot
 OnApplicationBoot
 {
@@ -15,41 +88,6 @@ OnApplicationClose
 OnApplicationFileOpen
 {
 	"\0\![raise,On_Lip]He abierto %reference1.\![raise,On_Lip]\e"
-}
-
-// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnBatteryLow
-OnBatteryLow
-{
-	// Salir si esta bailando
-	if danceflag == 1 {return}
-
-	ChangeSurface(11)
-	"\0\s[11]\![raise,On_Lip]Se ha detectado bateria baja. %username, tenga cuidado.\![raise,On_Lip]\e"
-}
-
-// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnBatteryChargingStart
-OnBatteryChargingStart
-{
-	// Salir si esta bailando
-	if danceflag == 1 {return}
-
-	// Dialogo random
-	--
-	"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Comenzando carga de bateria. \![raise,On_Lip]\e"
-	"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Ahh, energia! Justo cuando ya me estaba quedando sin fuerzas. \![raise,On_Lip]\e"
-	"\0\![raise,On_Lip]\![raise,On_CS,32]\s[32]Conectada! Ahora si puedo seguir cantando toda la noche. \![raise,On_Lip]\e"
-	"\0\![raise,On_Lip]\![raise,On_CS,42]\s[42]Mmm, se siente calentito \w3. \w3. \w3. es como tomar sopa de negi. \![raise,On_Lip]\e"
-	"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Gracias por enchufarme! Hasta una diva virtual necesita recargarse. \![raise,On_Lip]\e"
-	"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Carga iniciada! No me desconectes hasta que llegue al 100, eh?. \![raise,On_Lip]\e"
-	"\0\![raise,On_Lip]\![raise,On_CS,42]\s[42]Recargando energias \w3. \w3. \w3. mientras tanto, hablame un rato, si?. \![raise,On_Lip]\e"
-	"\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]Ay, que alivio \w3. \w3. \w3. ya me sentia algo lenta. \![raise,On_Lip]\e"
-	"\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]Cargando! Si me quedo callada un ratito, no te preocupes, es solo mi modo ahorro. \![raise,On_Lip]\e"
-	"\0\![raise,On_Lip]\![raise,On_CS,32]\s[32]Oye, tu equipo me esta dando energia. Le debo un concierto!. \![raise,On_Lip]\e"
-	"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Cada porcentaje que sube es un paso mas cerca de mi proximo gran show. \![raise,On_Lip]\e"
-	"\0\![raise,On_Lip]\![raise,On_CS,2]\s[2]Shh \w3. \w3. \w3. estoy recargando. Vuelvo a mi mejor version en un ratito. \![raise,On_Lip]\e"
-	"\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]Que rico! Es como cuando termino de ensayar y por fin puedo descansar. \![raise,On_Lip]\e"
-	"\0\![raise,On_Lip]\![raise,On_CS,32]\s[32]Bateria conectada. Modo diva en recarga activado!. \![raise,On_Lip]\e"
-	--
 }
 
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnCPULoadLow

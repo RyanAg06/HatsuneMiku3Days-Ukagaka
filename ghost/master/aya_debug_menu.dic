@@ -1,6 +1,8 @@
 
+/////////////////
+// 		 ToolTips
+/////////////////
 
-// DEBUG
 ToolTip_OpenDebugMenu {"Ver opciones avanzadas"}
 ToolTip_DEBUGINFO {"Mostrar info debug"}
 ToolTip_OpenMotionTester {"Prueba todas las animaciones disponibles"}
@@ -8,24 +10,42 @@ ToolTip_OpenAchievementsDebugMenu {"Activa/Desactiva los logros"}
 ToolTip_OpenVariablesMenu {"Cambia todas las variables del sistema"}
 ToolTip_FPS {"Mostrar/Ocultar FPS"}
 ToolTip_REBOOT {"Recargar Miku"}
+
+
+///////////////////
+//		 Menu Debug
+///////////////////
+
 OnChoiceSelect_OpenDebugMenu
 {
-	menucount = 0
-
 	// Cambiar texto de Modelo
 	_model_text = "Cambiar Modelo"
+	_dance_text = ""
+	_fps_text = ""
 
 	// Cambiar texto de Bailes
-	_dance_text = ""
-	if show_dances == 1 {_dance_text = "Desactivar Bailes"}
-	else {_dance_text = "Activar Bailes"}
+	if show_dances == 1
+	{
+		_dance_text = "Desactivar Bailes"
+	}
+	else 
+	{
+		_dance_text = "Activar Bailes"
+	}
 
 	// Cambiar texto de FPS
-	_fps_text = ""
-	if fpsflag == 1 {_fps_text = "Ocultar FPS"}
-	else {_fps_text = "Mostrar FPS"}
+	if fpsflag == 1
+	{
+		_fps_text = "Ocultar FPS"
+	}
+	else
+	{
+		_fps_text = "Mostrar FPS"
+	}
 
-	// Mostrar Menu
+	menucount = 0
+
+	// Dialogos random
 	--
 	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Modo debug activado \w3. \w3. \w3. no toques nada que no entiendas, eh?. \![raise,On_Lip]\n"
 	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Oh, te colaste a mis tripas! que quieres revisar?. \![raise,On_Lip]\n"
@@ -42,37 +62,35 @@ OnChoiceSelect_OpenDebugMenu
 	"\0\![raise,On_CS,5]\s[5]\![raise,On_Lip]Que vergonzoso, ver como funciono por dentro \w3. \w3. \w3. \![raise,On_Lip]\n"
 	"\0\![raise,On_CS,40]\s[40]\![raise,On_Lip]Un momento, me acomodo el cabello antes de que me revises. \![raise,On_Lip]\n"
 	--
+
+	// Opciones
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Probar Animaciones')),OpenMotionTester]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf(_fps_text)),FPS]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf(_model_text)),ToggleSpecialModel]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf(_dance_text)),TOGGLEDANCES]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Reiniciar')),REBOOT]\n\n\n"
+
+	// Cerrar
 	--
 	menucount = 0
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenMainMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
-OnChoiceSelect_FPS
-{
-	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "debuginfo", "change" )
-	if fpsflag == 1 {fpsflag = 0}
-	else {fpsflag = 1}
-}
-OnChoiceSelect_REBOOT
-{
-	"\![change,ghost,MIKU3Day's]"
-}
-OnChoiceSelect_TOGGLEDANCES
-{
-	"\![notify,On_ToggleDances]\![raise,On_Lip]Aplicando cambios\w3 ・\w3 ・\w3 ・\![raise,On_Lip]\![change,ghost,MIKU3Day's]"
-}
+
+
+///////////////////////////
+// 		Menu de Animaciones
+///////////////////////////
+
 OnChoiceSelect_OpenMotionTester
 {
 	menucount = 0
 	--
 	"\0\![raise,On_Lip]Prueba de Animaciones \![raise,On_Lip]\n"
 	--
+
+	// Opciones
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Estatica')),PLAYMOTHION(00)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Estiramiento')),PLAYMOTHION(01)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Acariciar')),PLAYMOTHION(02)]/
@@ -95,6 +113,8 @@ OnChoiceSelect_OpenMotionTester
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Agitar Cabello')),PLAYMOTHION(41)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Balancear en espera')),PLAYMOTHION(42)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Inicio Invocacion')),PLAYMOTHION(43)]"
+
+	// Mostrar bailes si tiene ropa default
 	--
 	if bodycloth == 0 && show_dances == 1
 	{
@@ -107,6 +127,8 @@ OnChoiceSelect_OpenMotionTester
 		%(DispMenu)\![*]\q[%(MenuItemHalf('Nico Nico Nii')),PLAYMOTHION(56)]/
 		%(DispMenu)\![*]\q[%(MenuItemHalf('Triple Baka')),PLAYMOTHION(57)]"
 	}
+
+	// Cerrar
 	menucount = 0
 	--
 	"\n%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenDebugMenu]/
@@ -114,10 +136,46 @@ OnChoiceSelect_OpenMotionTester
 }
 OnChoiceSelect_PLAYMOTHION
 {
+	// Obtener ID de animacion
 	_mothion = TOINT(SUBSTR("%reference0",12,13))
 	ChangeSurface(_mothion)
 	OnChoiceSelect_OpenMotionTester
 }
+
+
+// Informacion de FPS
+OnChoiceSelect_FPS
+{
+	// Desactivar
+	if fpsflag == 1 
+	{
+		fpsflag = 0
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "debuginfo", "false" )
+	}
+	
+	// Activar
+	else 
+	{
+		fpsflag = 1
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "debuginfo", "true" )
+	}
+}
+
+// Reiniciar SSP
+OnChoiceSelect_REBOOT
+{
+	"\![change,ghost,MIKU3Day's]"
+}
+
+
+// Activar/Desactivar bailes
+OnChoiceSelect_TOGGLEDANCES
+{
+	"\![notify,On_ToggleDances]\![raise,On_Lip]Aplicando cambios\w3 ・\w3 ・\w3 ・\![raise,On_Lip]\![change,ghost,MIKU3Day's]"
+}
+
+
+// Mostrar informacion segun la tecla pulsada (dentro del globo)
 OnKeyPress
 {
 	// Salir si no esta activado el modo debug
@@ -129,10 +187,14 @@ OnKeyPress
 	// Evaluar tecla
 	case _key
 	{
+		// Mostrar hora
 		when "h"
 		{
-			"\0%hour\e"
+			_timeslot = GetTimeSlot
+			"\0%hour \n%timeslot\e"
 		}
+
+		// Reiniciar SSP
 		when "r"
 		{
 			"\![change,ghost,MIKU3Day's]"

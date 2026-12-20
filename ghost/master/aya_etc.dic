@@ -3,16 +3,15 @@
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnInstallBegin
 OnInstallBegin
 {
-	ChangeSurface(0)
-	"\0\s[0]Instalando en este momento.\e"
+	"\0\![raise,On_CS,20]\s[20]Instalando en este momento.\e"
 }
+
 
 // Mensaje de instalacion completada
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnInstallComplete
 OnInstallComplete
 {
-	ChangeSurface(17)
-	"\0\s[17]"
+	"\0\![raise,On_CS,17]\s[17]"
 	--
 	if reference0 == "shell"
 	{
@@ -34,13 +33,14 @@ OnInstallComplete
 	"La instalacion del '%reference1' se ha completado correctamente.\e"
 }
 
+
 // Mensaje de fallo en la instalacion
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnInstallFailure
 OnInstallFailure
 {
-	ChangeSurface(11)
-	"\0\s[11]\![raise,On_Lip]La instalacion ha fallado.\![raise,On_Lip]\w9\n\n\![raise,On_Lip]La razon parece ser %reference0\![raise,On_Lip]\w3・\w3・\w3・。\e"
+	"\0\![raise,On_CS,11]\s[11]\![raise,On_Lip]La instalacion ha fallado.\![raise,On_Lip]\w9\n\n\![raise,On_Lip]La razon parece ser %reference0\![raise,On_Lip]\w3・\w3・\w3・。\e"
 }
+
 
 // Rechazo de instalacion (era un archivo para otro fantasma)
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnInstallRefuse
@@ -48,31 +48,32 @@ OnInstallRefuse
 {
 }
 
+
 // Seleccion de borrado
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnVanishSelecting
 OnVanishSelecting
 {
-	ChangeSurface(20)
-	"\0\s[20]\![raise,On_Lip]Entonces\![raise,On_Lip]\w3・\w3・\w3・\![raise,On_Lip]es hora de despedirnos.\![raise,On_Lip]\e"
+	"\0\![raise,On_CS,20]\s[20]\![raise,On_Lip]Entonces\![raise,On_Lip]\w3・\w3・\w3・\![raise,On_Lip]es hora de despedirnos.\![raise,On_Lip]\e"
 }
+
 
 // Confirmacion de borrado
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnVanishSelected
 OnVanishSelected
 {
-	ChangeSurface(0)
-	"\0\s[0]\![raise,On_Lip]Entendido.\![raise,On_Lip]\w5/
+	"\0\![raise,On_CS,0]\s[0]\![raise,On_Lip]Entendido.\![raise,On_Lip]\w5/
 	\![raise,On_CS,17]\s[17]\![raise,On_Lip]Gracias por todo hasta ahora.\![raise,On_Lip]\w6\![raise,On_Lip]Nos vemos en algun lugar.\![raise,On_Lip]\w9\w9\![embed,OnUnload,0]\e"
 }
+
 
 // Cancelacion de borrado
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnVanishCancel
 OnVanishCancel
 {
-	ChangeSurface(17)
 	UnlockAchievement(12)
-	"\0\s[17]\![raise,On_Lip]Gracias. Podre quedarme un poco mas al lado del %username\![raise,On_Lip]\w3・\w3・\w3・。\e"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Gracias. Podre quedarme un poco mas al lado del %username\![raise,On_Lip]\w3・\w3・\w3・。\e"
 }
+
 
 // Otro fantasma desaparecio y cambio a mi
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnVanished
@@ -81,70 +82,71 @@ OnVanished
 	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "create", sakurahwnd, SHIORI3FW.ShellPath, 0, 0, "vanished")
 }
 
+
 // Inicio de verificacion de correo
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnBIFFBegin
 OnBIFFBegin
 {
-	ChangeSurface(0)
-	"\0\s[0]\![raise,On_Lip]Voy a verificar si hay cartas.\![raise,On_Lip]\e"
+	"\0\![raise,On_CS,0]\s[0]\![raise,On_Lip]Voy a verificar si hay cartas.\![raise,On_Lip]\e"
 }
+
 
 // Verificacion de correo exitosa
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnBIFFComplete
 OnBIFFComplete
 {
+	// No habia correo
 	if reference0 == 0
 	{
-		//---- No habia correo
-		ChangeSurface(26)
-		"\0\s[26]\![raise,On_Lip]Parece que no hay cartas.\![raise,On_Lip]\e"
+		"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Parece que no hay cartas.\![raise,On_Lip]\e"
 	}
+
+	// Habia correo
 	else
 	{
-		//---- Habia correo
-		ChangeSurface(17)
-		"\0\s[17]\![raise,On_Lip]%username parece que hay %reference0 cartas.\![raise,On_Lip]\e"
+		"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]%username parece que hay %reference0 cartas.\![raise,On_Lip]\e"
 	}
 }
+
 
 // Fallo en verificacion de correo
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnBIFFFailure
 OnBIFFFailure
 {
+	// Timeout
 	if reference0 == "timeout"
 	{
-		// Timeout
-		ChangeSurface(36)
-		"\0\s[36]\![raise,On_Lip]Parece que hubo un timeout, que paso?.\![raise,On_Lip]\e"
+		"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Parece que hubo un timeout, que paso?.\![raise,On_Lip]\e"
 	}
+
+	// Expulsado
 	elseif reference0 == "kick"
 	{
-		// Expulsado
-		ChangeSurface(8)
-		"\0\s[8]Que?!\w6\n\![raise,On_Lip]Fui expulsado del servidor\![raise,On_Lip]\w3・\w3・\w3・\w3。\e"
+		"\0\![raise,On_CS,8]\s[8]Que?!\w6\n\![raise,On_Lip]Fui expulsado del servidor\![raise,On_Lip]\w3・\w3・\w3・\w3。\e"
 	}
+
+	// Error de configuracion
 	elseif reference0 == "defect"
 	{
-		// Error de configuracion
-		ChangeSurface(26)
-		"\0\s[26]\![raise,On_Lip]Umm... parece que la configuracion del servidor es incorrecta.\n%username por favor verifique la configuracion nuevamente.\![raise,On_Lip]\e"
+		"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Umm... parece que la configuracion del servidor es incorrecta.\n%username por favor verifique la configuracion nuevamente.\![raise,On_Lip]\e"
 	}
+
+	// Causa desconocida
 	else
 	{
-		// Causa desconocida
-		ChangeSurface(14)
-		"\0\s[14]\![raise,On_Lip]Fallo por causa desconocida\![raise,On_Lip]\w3・\w3・\w3・\w3。\e"
+		"\0\![raise,On_CS,14]\s[14]\![raise,On_Lip]Fallo por causa desconocida\![raise,On_Lip]\w3・\w3・\w3・\w3。\e"
 	}
 }
+
 
 // Inicio de actualizacion de red
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnUpdateBegin
 OnUpdateBegin
 {
-	ChangeSurface(20)
-	"\0\s[20]\![raise,On_Lip]Iniciando actualizacion de red.\![raise,On_Lip]\w9\n/
+	"\0\![raise,On_CS,20]\s[20]\![raise,On_Lip]Iniciando actualizacion de red.\![raise,On_Lip]\w9\n/
 	\![raise,On_Lip]Por proteccion del visualizador me retirare temporalmente.\![raise,On_Lip]\w9\w6\![embed,OnAllReset,0]\w9\e"
 }
+
 
 // Preparacion de actualizacion de red completada
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnUpdateReady
@@ -153,41 +155,46 @@ OnUpdateReady
 	"\0Iniciando descarga de archivos.\e"
 }
 
+
 // Finalizacion de actualizacion de red
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnUpdateComplete
 OnUpdateComplete
 {
+	// No habia archivos para actualizar
 	if reference0 == "none"
 	{
-		// No habia archivos para actualizar
 		"\0\s[0]Despues de verificar parece que no hay archivos para actualizar.\w9\w9\n"
 	}
+
+	// La actualizacion se completo realmente
 	else
 	{
-		// La actualizacion se completo realmente
 		"\0\s[0]La actualizacion de red se completo con exito.\w9\w9\n"
 	}
 	--
 	"Restaurando el visualizador. Por favor espere un momento.\![raise,OnUpdateEndProc]\e"
 }
 
+
 // Fallo en actualizacion de red
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnUpdateFailure
 OnUpdateFailure
 {
+	// Timeout
 	if reference0 == "timeout"
 	{
-		// Timeout
 		"\0\s[0]Se agoto el tiempo de espera."
 	}
+
+	// El valor MD5 no coincidio
 	elseif reference0 == "md5 miss"
 	{
-		// El valor MD5 no coincidio
 		"\0\s[0]El valor MD5 parece ser diferente."
 	}
+
+	// Fallo por otras razones
 	else
 	{
-		// Fallo por otras razones
 		"\0\s[0]Parece ser %reference0."
 	}
 	--
@@ -197,110 +204,120 @@ OnUpdateFailure
 	OnUpdateEndProc
 }
 
+
 // Procesamiento de finalizacion de actualizacion de red
 OnUpdateEndProc
 {
 	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "create", sakurahwnd, SHIORI3FW.ShellPath, 0, 0, "update")
 }
 
+
 // Inicio de descarga de actualizacion de red
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnUpdate.OnDownloadBegin
 OnUpdate.OnDownloadBegin
 {
-	"\0\s[0]Descargando archivo '%reference0'.\e"
+	"\0\![raise,On_CS,0]\s[0]Descargando archivo '%reference0'.\e"
 }
+
 
 // Inicio de verificacion MD5 de actualizacion de red
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnUpdate.OnMD5CompareBegin
 OnUpdate.OnMD5CompareBegin
 {
-	"\0\s[0]Iniciando verificacion de valor MD5.\e"
+	"\0\![raise,On_CS,0]\s[0]Iniciando verificacion de valor MD5.\e"
 }
+
 
 // Coincidencia MD5 de actualizacion de red
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnUpdate.OnMD5CompareComplete
 OnUpdate.OnMD5CompareComplete
 {
-	"\0\s[0]Se confirmo la coincidencia del valor MD5.\e"
+	"\0\![raise,On_CS,0]\s[0]Se confirmo la coincidencia del valor MD5.\e"
 }
+
 
 // No coincidencia MD5 de actualizacion de red
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnUpdate.OnMD5CompareFailure
 OnUpdate.OnMD5CompareFailure
 {
-	"\0\s[0]Se confirmo la no coincidencia del valor MD5.\e"
+	"\0\![raise,On_CS,0]\s[0]Se confirmo la no coincidencia del valor MD5.\e"
 }
+
 
 // Inicio de Headline Sense
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnHeadlinesenseBegin
 OnHeadlinesenseBegin
 {
-	ChangeSurface(0)
-	"\0\s[0]\![raise,On_Lip]Obteniendo headlines de %reference0.\![raise,On_Lip]\e"
+	"\0\![raise,On_CS,0]\s[0]\![raise,On_Lip]Obteniendo headlines de %reference0.\![raise,On_Lip]\e"
 }
+
 
 /////////////
 //  HEADLINES
 /////////////
 
-
 // Lectura de headlines
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnHeadlinesense.OnFind
 OnHeadlinesense.OnFind
 {
-	// Primera frase
+	// Primera pagina
 	if reference2 == "First" || reference2 == "First and Last"
 	{
-		// Primera pagina
-		ChangeSurface(0)
-		"\0\b2\s[0]\![raise,On_Lip]Estos son los headlines de %reference0.\![raise,On_Lip]"
+		"\0\![raise,On_CS,0]\b2\s[0]\![raise,On_Lip]Estos son los headlines de %reference0.\![raise,On_Lip]"
 	}
+
+	// Pagina intermedia
 	elseif reference2 == "Next"
 	{
-		// Pagina intermedia
-		ChangeSurface(0)
-		"\0\b2\s[0]\![raise,On_Lip]Continuacion de los headlines de %reference0.\![raise,On_Lip]"
+		"\0\![raise,On_CS,0]\b2\s[0]\![raise,On_Lip]Continuacion de los headlines de %reference0.\![raise,On_Lip]"
 	}
+
+	// Ultima pagina
 	elseif reference2 == "Last"
 	{
-		// ultima pagina
-		ChangeSurface(0)
-		"\0\b2\s[0]\![raise,On_Lip]Estos son los ultimos headlines de %reference0.\![raise,On_Lip]"
+		"\0\![raise,On_CS,0]\b2\s[0]\![raise,On_Lip]Estos son los ultimos headlines de %reference0.\![raise,On_Lip]"
 	}
-	--
+
+
 	// Cuerpo del headline
+	--
 	"\n\n%reference3\n\n"
 	--
+
+	///////////
 	// Opciones
+	///////////
+
+	// Si hay siguiente pagina
 	if reference2 == "First" || reference2 == "Next"
 	{
-		// Si hay siguiente pagina
 		"\q0[][Siguiente pagina]/
 		\q1[%reference1][Ir al sitio]/
 		\q2[HEADLINECANCEL][Cancelar]\e"
 	}
+
+	// Si no hay siguiente pagina
 	else
 	{
-		// Si no hay siguiente pagina
 		"\q0[%reference1][Ir al sitio]/
 		\q1[HEADLINECANCEL][Cancelar]\e"
 	}
 }
 
+
 // No hubo actualizacion de headlines
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnHeadlinesenseComplete
 OnHeadlinesenseComplete
 {
-	ChangeSurface(0)
-	"\0\s[0]\![raise,On_Lip]Parece que no hay actualizaciones en %reference0.\![raise,On_Lip]\e"
+	"\0\![raise,On_CS,0]\s[0]\![raise,On_Lip]Parece que no hay actualizaciones en %reference0.\![raise,On_Lip]\e"
 }
+
 
 // Fallo en Headline Sense
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnHeadlinesenseFailure
 OnHeadlinesenseFailure
 {
-	ChangeSurface(11)
-	"\0\s[11]\![raise,On_Lip]Fallo el Headline Sense.\![raise,On_Lip]\n\n\![raise,On_Lip]La razon parece ser"
+	"\0\![raise,On_CS,11]\\s[11]\![raise,On_Lip]Fallo el Headline Sense.\![raise,On_Lip]\n\n\![raise,On_Lip]La razon parece ser"
 	--
 	if reference0 == "can't download"
 	{
@@ -317,6 +334,7 @@ OnHeadlinesenseFailure
 	--
 	"\e"
 }
+
 
 // Manejo de clic en enlace
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnAnchorSelectEx
@@ -335,32 +353,31 @@ OnAnchorSelectEx
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnUpdatedataCreating
 OnUpdatedataCreating
 {
-	ChangeSurface(0)
-	"\0\s[0]\![raise,On_Lip]Creando archivo de datos de actualizacion.\![raise,On_Lip]\e"
+	"\0\![raise,On_CS,0]\s[0]\![raise,On_Lip]Creando archivo de datos de actualizacion.\![raise,On_Lip]\e"
 }
+
 
 // Finalizacion de creacion de updates2.dau
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnUpdatedataCreated
 OnUpdatedataCreated
 {
-	ChangeSurface(0)
-	"\0\s[0]\![raise,On_Lip]Se ha completado la creacion del archivo de datos de actualizacion.\![raise,On_Lip]\e"
+	"\0\![raise,On_CS,0]\s[0]\![raise,On_Lip]Se ha completado la creacion del archivo de datos de actualizacion.\![raise,On_Lip]\e"
 }
+
 
 // Inicio de creacion de NAR
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnNarCreating
 OnNarCreating
 {
-	ChangeSurface(0)
-	"\0\s[0]\![raise,On_Lip]Creando archivo nar.\![raise,On_Lip]\e"
+	"\0\![raise,On_CS,0]\s[0]\![raise,On_Lip]Creando archivo nar.\![raise,On_Lip]\e"
 }
+
 
 // Finalizacion de creacion de NAR
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnNarCreated
 OnNarCreated
 {
-	ChangeSurface(0)
-	"\0\s[0]\![raise,On_Lip]He creado el archivo nar '%reference1' para '%reference0'!.\![raise,On_Lip]\e"
+	"\0\![raise,On_CS,0]\s[0]\![raise,On_Lip]He creado el archivo nar '%reference1' para '%reference0'!.\![raise,On_Lip]\e"
 }
 
 
@@ -372,16 +389,15 @@ OnNarCreated
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnSNTPBegin
 OnSNTPBegin
 {
-	ChangeSurface(0)
-	"\0\s[0]\![raise,On_Lip]Voy a sincronizar el reloj, conectando a %reference0.\![raise,On_Lip]\e"
+	"\0\![raise,On_CS,0]\s[0]\![raise,On_Lip]Voy a sincronizar el reloj, conectando a %reference0.\![raise,On_Lip]\e"
 }
+
 
 // Exito en obtencion de hora, inicio de comparacion
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnSNTPCompare
 OnSNTPCompare
 {
-	ChangeSurface(0)
-	"\0\s[0]\![raise,On_Lip]/
+	"\0\![raise,On_CS,0]\s[0]\![raise,On_Lip]/
 	Hora real %reference1[0]/%reference1[1]/%reference1[2] %reference1[3]:%reference1[4]:%reference1[5]\w2\n/
 	Hora PC %reference2[0]/%reference2[1]/%reference2[2] %reference2[3]:%reference2[4]:%reference2[5]\w2\n/
 	\![raise,On_Lip]\n"
@@ -398,25 +414,25 @@ OnSNTPCompare
 	}
 }
 
+
 // Ejecucion de sincronizacion de reloj
 OnSNTPEXECUTE
 {
-	ChangeSurface(0)
-	"\0\s[0]\![raise,On_Lip]He sincronizado la hora.\![raise,On_Lip]\6\e"
+	"\0\![raise,On_CS,0]\s[0]\![raise,On_Lip]He sincronizado la hora.\![raise,On_Lip]\6\e"
 }
+
 
 // Cancelacion de sincronizacion de reloj
 OnSNTPCANCEL
 {
-	ChangeSurface(26)
-	"\0\s[26]\![raise,On_Lip]Cancelando.\![raise,On_Lip]\e"
+	"\0\![raise,On_CS,0]\s[26]\![raise,On_Lip]Cancelando.\![raise,On_Lip]\e"
 }
+
 
 // Fallo en sincronizacion de reloj
 OnSNTPFailure
 {
-	ChangeSurface(14)
-	"\0\s[14]\![raise,On_Lip]Fallo la sincronizacion del reloj.\![raise,On_Lip]\e"
+	"\0\![raise,On_CS,14]\s[14]\![raise,On_Lip]Fallo la sincronizacion del reloj.\![raise,On_Lip]\e"
 }
 
 
@@ -442,38 +458,33 @@ OnDisplayChange
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnURLDropping
 OnURLDropping
 {
-	ChangeSurface(0)
-	"\0\s[0]\![raise,On_Lip]Obteniendo datos de %reference0.\![raise,On_Lip]\e"
+	"\0\![raise,On_CS,0]\s[0]\![raise,On_Lip]Obteniendo datos de %reference0.\![raise,On_Lip]\e"
 }
 
 // Detectar MATERIA al inicio
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnEmbryoExist
 OnEmbryoExist
 {
-	ChangeSurface(0)
-	"\0\s[0]\![raise,On_Lip]Ya esta ejecutandose 'Ukagaka'.\![raise,On_Lip]\e"
+	"\0\![raise,On_CS,0]\s[0]\![raise,On_Lip]Ya esta ejecutandose 'Ukagaka'.\![raise,On_Lip]\e"
 }
 
 // Detectar Nekodorif al inicio
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnNekodorifExist
 OnNekodorifExist
 {
-	ChangeSurface(8)
-	"\0\s[8]Ah!\w5 Nekodorif esta\w3・\w3・\w3・!!\e"
+	"\0\![raise,On_CS,8]\s[8]Ah!\w5 Nekodorif esta\w3・\w3・\w3・!!\e"
 }
 
 // Inicio de protector de pantalla
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnScreenSaverStart
 OnScreenSaverStart
 {
-	ChangeSurface(0)
-	"\0\s[0]\![raise,On_Lip]El protector de pantalla ha comenzado!.\![raise,On_Lip]\e"
+	"\0\![raise,On_CS,0]\s[0]\![raise,On_Lip]El protector de pantalla ha comenzado!.\![raise,On_Lip]\e"
 }
 
 // Fin de protector de pantalla
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnScreenSaverEnd
 OnScreenSaverEnd
 {
-	ChangeSurface(17)
-	"\0\s[17]\![raise,On_Lip]Bienvenido de vuelta, %username.\![raise,On_Lip]\e"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Bienvenido de vuelta, %username.\![raise,On_Lip]\e"
 }

@@ -121,6 +121,15 @@ ChangeSurface
 	}
 }
 
+// Cambiar de ropa aleatoriamente en cada booteo (sin repetir)
+GenerateRandomCloth
+{
+	_nowcloth = bodycloth
+	while _nowcloth == bodycloth
+	{
+		bodycloth = RAND(6)
+	}
+}
 
 OnChoiceSelect_ToggleSpecialModel
 {
@@ -623,7 +632,6 @@ GetTimeSlot
 	}
 }
 
-//**** Funciones Generales para Creacion de Yasi *****************************************************************
 //---- Obtener ExtensionÅyArgumento:Ruta del ArchivoÅzÅyRetorno:exito/Extension o Fallo/-1Åz -------------------
 
 //---- Convertir Expresion a Numero RealÅyArgumento:ExpresionÅzÅyRetorno:Expresion Numerica RealÅz ---------------------------------

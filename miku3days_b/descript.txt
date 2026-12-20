@@ -1,9 +1,9 @@
 type,balloon
 name,MIKU3Day's Default
-craftman,yasi
-craftmanw,yasi
-craftmanurl,http://www.mydimension.jp/
-
+craftman,ryanag
+craftmanw,ryanag
+craftmanurl,https://mystuff-ag.vercel.app/
+homeurl,https://raw.githubusercontent.com/RyanAg06/HatsuneMiku3Days-Ukagaka/master/
 updateurl,http://www.mydimension.jp/ukagaka/update/miku3days_b/
 
 origin.x,23

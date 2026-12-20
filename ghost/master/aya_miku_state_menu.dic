@@ -1,11 +1,19 @@
 
-
-
-// Estado Miku
+/////////////////
+// 		 ToolTips
+/////////////////
 ToolTip_MIKUSTATE {"Ver estado de animo de Miku"}
+
+
+//////////////
+// Estado Miku
+//////////////
+
 OnChoiceSelect_MIKUSTATE
 {
 	menucount = 0
+
+	// Informacion del estado de Miku
 	"\0\![raise,On_Lip]Estado de Miku\n\n/
 	Confianza: %trust\n/
 	Actitud: %attitude\n/
@@ -13,6 +21,8 @@ OnChoiceSelect_MIKUSTATE
 	Veces acariciado: %totalstrokes\n/
 	Conversaciones: %totalconversations\n/
 	Tiempo jugado: %hoursplayed:%minutesplayed:%secondsplayed\n"
+
+	// Cambiar dialogo segun nivel de confianza
 	--
 	if trust <= 10
 	{

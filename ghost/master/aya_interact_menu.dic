@@ -1,7 +1,8 @@
 
+/////////////////
+// 		 ToolTips
+/////////////////
 
-
-// INTERACTUAR
 ToolTip_OpenInteractMenu {"Menu de acciones"}
 ToolTip_TALK {"Que me cuentas?"}
 ToolTip_STROKE {"Acariciar cabeza"}
@@ -14,9 +15,17 @@ ToolTip_TOUCHLEG {"Esto tampoco debe estar aqui jeje"}
 ToolTip_OpenGamesMenu {"Jugar algun minijuego"}
 ToolTip_OpenDanceMenu {"Baila junto con Miku :D"}
 ToolTip_WATCH {"Mira fijamente a Miku para ver como reacciona"}
+
+
+//////////////////////////
+//	   Menu de Interaccion
+//////////////////////////
+
 OnChoiceSelect_OpenInteractMenu
 {
 	menucount = 0
+
+	// Dialogos random
 	--
     "\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Que te gustaria hacer hoy?. \![raise,On_Lip]\n"
     "\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Dime, en que quieres que pasemos el rato?. \![raise,On_Lip]\n"
@@ -35,6 +44,8 @@ OnChoiceSelect_OpenInteractMenu
     "\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Que bien que quieras pasar tiempo conmigo!. \![raise,On_Lip]\n"
     "\0\![raise,On_CS,35]\s[35]\![raise,On_Lip]Perdon, estaba medio dormida \w3ÅE\w3ÅE\w3ÅE en que andabamos?. \![raise,On_Lip]\n"
 	--
+
+	// Opciones
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Conversar')),TALK]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Acariciar')),STROKE]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Tocar')),OpenTouchMenu]"
@@ -46,7 +57,6 @@ OnChoiceSelect_OpenInteractMenu
 		"%(DispMenu)\![*]\q[%(MenuItemHalf('Bailar')),OpenDanceMenu]"
 	}
 	--
-
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Observar')),WATCH]\n\n\n\n"
 
 	// Cerrar
@@ -56,11 +66,16 @@ OnChoiceSelect_OpenInteractMenu
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenMainMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
-OnChoiceSelect_TALK {IncreaseTalks}
-OnChoiceSelect_STROKE {IncreaseStrokes("Head")}
+
+
+/////////////////////
+//	   Menu de Toques
+/////////////////////
 OnChoiceSelect_OpenTouchMenu
 {
 	menucount = 0
+
+	// Dialogos random
 	--
     "\0\![raise,On_CS,5]\s[5]\![raise,On_Lip]Elige con cuidado donde quieres tocar, por favor. \![raise,On_Lip]\n"
     "\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Puedes tocar donde quieras, pero con delicadeza. \![raise,On_Lip]\n"
@@ -79,11 +94,15 @@ OnChoiceSelect_OpenTouchMenu
     "\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]No se si deberia dejarte, pero adelante, solo una vez. \![raise,On_Lip]\n"
     "\0\![raise,On_CS,5]\s[5]\![raise,On_Lip]Solo no vayas a tocar donde no debes, de acuerdo?. \![raise,On_Lip].\n"
 	--
+
+	// Opciones
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Cabello')),TOUCHHAIR]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Cabeza')),TOUCHHEAD]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Busto')),TOUCHBUST]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Mano')),TOUCHHAND]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Pierna')),TOUCHLEG]\n\n\n"
+
+	// Cerrar
 	--
 	menucount = 0
 	--
@@ -270,6 +289,11 @@ OnChoiceSelect_TOUCHLEG
 	dailystrokes ++
 	totalstrokes ++
 }
+
+
+/////////////////////
+//	   Menu de Juegos
+/////////////////////
 OnChoiceSelect_OpenGamesMenu
 {
 	menucount = 0
@@ -286,6 +310,17 @@ OnChoiceSelect_OpenGamesMenu
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenInteractMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
+
+
+// Hablar con Miku
+OnChoiceSelect_TALK {IncreaseTalks}
+
+
+// Acariciar Miku
+OnChoiceSelect_STROKE {IncreaseStrokes("Head")}
+
+
+// Observar Miku
 OnChoiceSelect_WATCH
 {
 	menucount = 0
@@ -297,31 +332,40 @@ OnChoiceSelect_WATCH
 	_animation = 0
 
 	// Cargar animaciones aleatorias
-	if _rand == 0 {
+	if _rand == 0
+	{
 		_animation = 1 // Estiramiento
 	}
-	elseif _rand == 1 {
+	elseif _rand == 1
+	{
 		_animation = 5 // Avergonzada
 	}
-	elseif _rand == 2 {
+	elseif _rand == 2
+	{
 		_animation = 17 // Sonrisa
 	}
-	elseif _rand == 3 && state == "angry" {
+	elseif _rand == 3 && state == "angry"
+	{
 		_animation = 29 // Apartar mirada
 	}
-	elseif _rand == 4 {
+	elseif _rand == 4
+	{
 		_animation = 35 // Bostezar
 	}
-	elseif _rand == 5 {
+	elseif _rand == 5
+	{
 		_animation = 36 // Confundida
 	}
-	elseif _rand == 6 {
+	elseif _rand == 6
+	{
 		_animation = 40 // Arreglar cabello izquierdo
 	}
-	elseif _rand == 7 {
+	elseif _rand == 7
+	{
 		_animation = 41 // Arreglar cabello agitando
 	}
-	elseif _rand == 8 {
+	elseif _rand == 8
+	{
 		_animation = 42 // Balancear en espera
 	}
 

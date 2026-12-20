@@ -53,17 +53,16 @@ DispMenu
 
 
 
-
+/////////////////
 // MENU PRINCIPAL
-ToolTip_CANCEL {"Nada, olvidalo..."}
-ToolTip_EXIT {"Salir del menu"}
+/////////////////
+
 OnChoiceSelect_OpenMainMenu {OpenMainMenu}
 OpenMainMenu
 {
-	// Mostrar menu
     menucount = 0
-	"\0\![raise,On_CS,0]\s[0]"
 
+	// Dialogos random
 	--
 	"\![raise,On_Lip]Hola %username_san, que necesitas?. \![raise,On_Lip]\n"
 	"\![raise,On_Lip]%username_san, que sucede?. \![raise,On_Lip]\n"
@@ -72,7 +71,7 @@ OpenMainMenu
 	"\![raise,On_Lip]Ah, %username_san! Me asustaste un poquito, pero ya estoy lista. \![raise,On_Lip]\n"
 	"\![raise,On_Lip]Estaba esperandote %username_san \w3・\w3・\w3・que necesitas?. \![raise,On_Lip]\n"
 	"\![raise,On_Lip]Presente! Dime que necesitas %username_san. \![raise,On_Lip]\n"
-	"\![raise,On_Lip]Mmm, justo me estaba estirando \w3・\w3・\w3・dime %username_san. \![raise,On_Lip]\n"
+	"\![raise,On_Lip]\![raise,On_CS,1]\s[1]Mmm, justo me estaba estirando \w3・\w3・\w3・dime %username_san. \![raise,On_Lip]\n"
 	"\![raise,On_Lip]Perdon, casi me quedo dormida \w3・\w3・\w3・que sucede?. \![raise,On_Lip]\n"
 	"\![raise,On_Lip]A tus ordenes %username_san. \![raise,On_Lip]\n"
 	"\![raise,On_Lip]Hehe, otra vez por aqui? Me alegra, que necesitas?. \![raise,On_Lip]\n"
@@ -100,7 +99,7 @@ OpenMainMenu
 	"\![raise,On_Lip]Siempre es un gusto que me llames %username_san, que sucede?. \![raise,On_Lip]\n"
 	--
 
-	// Menu de opciones
+	// Opciones
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Interactuar')),OpenInteractMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Armario')),OpenClosetMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Ver Logros')),OpenAchievementsMenu]/
@@ -116,11 +115,19 @@ OpenMainMenu
 	// Cerrar
 	"\n\n\n%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
+
+
+// Opcion de cancelar
+ToolTip_CANCEL {"Nada, olvidalo..."}
 OnChoiceSelect_CANCEL
 {
 	ChangeSurface(36)
 	"\0\s[36]Eh?\e"
 }
+
+
+// Opcion de Salir
+ToolTip_EXIT {"Salir del menu"}
 OnChoiceSelect_EXIT
 {
 	ChangeSurface(20)
@@ -128,11 +135,18 @@ OnChoiceSelect_EXIT
 }
 
 
+//////////////////////////////
+//		Evento InputBox
+//////////////////////////////
 
-
+// Abrir InputBox
 // https://ssp.shillest.net/ukadoc/manual/list_shiori_event.html#OnUserInput
 OnUserInput
 {
+	// Necesario cambiar el modo del InputBox para 
+	// entrar a cada caso diferente
+
+
 	// Cambiar nombre del Usuario
 	if input_mode == "name"
 	{
@@ -187,6 +201,7 @@ OnUserInput
 	}
 
 
+	// Cambiar volumen de una cancion
 	// https://ssp.shillest.net/ukadoc/manual/list_sakura_script.html#_!_sound,option_
 	elseif input_mode == "changevolume"
 	{
@@ -195,9 +210,12 @@ OnUserInput
 	}
 }
 
+
+// Precionar X en InputBox (Cancelar)
+// https://ukatech.shillest.net/ukadoc-spec/list_shiori_event.html#OnUserInputCancel
 OnUserInputCancel
 {
-	// Sin nombre todavia: no dejar escapar
+	// Si no esocge un nombre, repetir pregunta
 	if input_mode == "name" && username == "Usuario"
 	{
 		"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]No puedo seguir sin saber tu nombre \w3. \w3. \w3. dime como te llamo.\![raise,On_Lip]\n\![open,inputbox,OnUserInput,-1]"
@@ -210,8 +228,11 @@ OnUserInputCancel
 }
 
 
+////////////////////////////
+//		Eventos de Seleccion
+////////////////////////////
 
-
+// Crear una funcion con el nombre y llamarla
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnChoiceSelect
 OnChoiceSelect
 {
@@ -219,9 +240,11 @@ OnChoiceSelect
 }
 
 
+// Se acabo de tiempo
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnChoiceTimeout
 OnChoiceTimeout
 {
+	// Dialogos random
 	--
 	"\0\s[36]・\w3・\w3・\w3? \e"
 	"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Eh? \w3Te quedaste callado \w3. \w3. \w3. no vas a elegir nada?. \![raise,On_Lip]\e"
@@ -239,4 +262,17 @@ OnChoiceTimeout
 	"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Tomate tu tiempo, yo no tengo prisa. \![raise,On_Lip]\e"
 	"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Mmm? \w3Seguro que no querias nada?. \![raise,On_Lip]\e"
 	--
+}
+
+
+// Ejecutar tras pasar 30s del ultimo globo
+// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnSurfaceRestore
+OnSurfaceRestore
+{
+	// Salir si esta bailando
+	if danceflag == 1 {return}
+
+	// Regresar a posicion estatica
+	ChangeSurface(0)
+	""
 }

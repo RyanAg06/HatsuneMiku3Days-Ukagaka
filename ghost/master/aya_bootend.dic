@@ -1,47 +1,52 @@
 
+/////////////////////////////////
+//         Primer Inicio
+//	  Inicializacion de Variables
+/////////////////////////////////
+
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnFirstBoot
 OnFirstBoot
 {
-	// Inicializacion de variables
-	username         = "Usuario"
-	firstboot_complete = 0  // Aun no ha configurado su nombre
-	stroke           = 0	// Para deteccion de caricias
-	dailystrokes     = 0	// Contador de caricias diarias
-	mikireflag       = 0	// Para procesamiento de corte
-	communicateratio = 10	// Tasa de inicio de comunicacion [%]
-	meganeflag		 = 0	// Bandera de gafas
-	bodycloth        = 0    // Conjunto de Ropa (Shell)
-	danceflag		 = 0	// Bandera para ver si esta bailando
-	topmost			 = 0	// Bandera de mostrar siempre al frente
-	fpsflag			 = 0    // Bandera para mostrar FPS
-	cameraflag		 = 0	// Bandera de Camara
-	sizemiku 		 = 0	// Tamano de Miku
-	lightmanual		 = 0	// Mostrar manual de luz
-	attitude	     = 80   // Nivel de felicidad
-	trust        	 = 0    // Confianza
-	debugmenu		 = 0    // Modo Debug
-	actualday		 = day  // Obtener dia actual
-	second_song      = 0    // Segundero para la musica
-	minute_song      = 0	// Minutero para la musica
-	current_volume 	 = 100  // Volumen de musica inicial
-	author_song      = ""   // Autor de la cancion
-	duration_song    = ""   // Duracion de la cancion
-	totalconversations = 0  // Numero total de conversaciones
-	dailyconversations = 0  // Conversaciones del dia
-	totalstrokes     = 0    // Numero total de caricias
-	dailystrokes	 = 0    // Caricias del dia
-	watchcounter     = 0    // Obsercaciones acumuladas
-	hitcounter       = 0    // Golpes acumulados
-	bustcounter      = 0	// Toques en el busto acumulados
-	interruptioncounter = 0 // Veces que has interrumpido a Miku
-	secondsplayed    = 0    // Segundos transcurridos
-	minutesplayed    = 0	// Minutos jugados
-	hoursplayed      = 0	// Horas jugadas
-	show_dances      = 1    // Mostrar bailes
-	input_mode       = "name" 	// Bandera para ver que editar
-	state            = "happy"  // Estado de Miku
-	custom_model 	 = 0		// Bandera de custom model
-	path_custom_model = "leon"	// Nombre de la carpeta del modelo
+	username         = "Usuario"    // Nombre por defecto
+	firstboot_complete = 0  		// Aun no ha configurado su nombre
+	stroke           = 0			// Para deteccion de caricias
+	dailystrokes     = 0			// Contador de caricias diarias
+	mikireflag       = 0			// Para procesamiento de corte
+	communicateratio = 10			// Tasa de inicio de comunicacion [%]
+	meganeflag		 = 0			// Bandera de gafas
+	bodycloth        = 0    		// Conjunto de Ropa (Shell)
+	danceflag		 = 0			// Bandera para ver si esta bailando
+	randomCloth      = 1			// Poner ropa diferente en cada boot
+	topmost			 = 1			// Bandera de mostrar siempre al frente
+	fpsflag			 = 0    		// Bandera para mostrar FPS
+	cameraflag		 = 0			// Bandera de Camara
+	sizemiku 		 = 0			// Tamano de Miku
+	lightmanual		 = 0			// Mostrar manual de luz
+	attitude	     = 80   		// Nivel de felicidad
+	trust        	 = 0    		// Confianza
+	debugmenu		 = 0    		// Modo Debug
+	actualday		 = day  		// Obtener dia actual
+	second_song      = 0    		// Segundero para la musica
+	minute_song      = 0			// Minutero para la musica
+	current_volume 	 = 100  		// Volumen de musica inicial
+	author_song      = ""   		// Autor de la cancion
+	duration_song    = ""   		// Duracion de la cancion
+	totalconversations = 0  		// Numero total de conversaciones
+	dailyconversations = 0  		// Conversaciones del dia
+	totalstrokes     = 0    		// Numero total de caricias
+	dailystrokes	 = 0    		// Caricias del dia
+	watchcounter     = 0    		// Obsercaciones acumuladas
+	hitcounter       = 0    		// Golpes acumulados
+	bustcounter      = 0			// Toques en el busto acumulados
+	interruptioncounter = 0 		// Veces que has interrumpido a Miku
+	secondsplayed    = 0    		// Segundos transcurridos
+	minutesplayed    = 0			// Minutos jugados
+	hoursplayed      = 0			// Horas jugadas
+	show_dances      = 1    		// Mostrar bailes
+	input_mode       = "name" 		// Bandera para ver que editar
+	state            = "happy"  	// Estado de Miku
+	custom_model 	 = 0			// Bandera de custom model
+	path_custom_model = "leon"		// Nombre de la carpeta del modelo
 	name_custom_model = "miku.pmx"  // Nombre del modelo 
 	cloths_used      = (0, 0, 0, 0, 0, 0) // Bandera de ropas usadas
 	songs_listen    = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) // Bandera de canciones escuchadas
@@ -88,7 +93,7 @@ OnFirstBoot
 	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "create", sakurahwnd, SHIORI3FW.ShellPath, 0, 0, "firstboot")
 }
 
-// Redireccion de OnFirstBoot
+// Redireccion de OnFirstBoot, primer mensaje de bienvenida y pedir nombre
 On_FB
 {
 	Y.CSAS("uka3d_suf",43)
@@ -106,12 +111,14 @@ On_FB
 	Antes de empezar \w3. \w3. \w3. como te llamo?\![raise,On_Lip]\n\![open,inputbox,OnUserInput,-1]\![leave,nouserbreakmode]"
 }
 
+// Crear instancia de Uka3D
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnBoot
 OnBoot
 {
 	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "create", sakurahwnd, SHIORI3FW.ShellPath, 0, 0, 0 )
 }
 
+// Configurar Uka3D
 // https://seesaawiki.jp/uka3d/d/Event#Boot
 On3DBoot
 {
@@ -122,13 +129,6 @@ On3DBoot
 	// Generar estado de animo aleatorio cada dia
 	if actualday != day
 	{
-		// Cambiar de ropa aleatoriamente cada dia (bugueado aun)
-		// _nowcloth = bodycloth
-		// while _nowcloth == bodycloth
-		// {
-		// 	bodycloth = RAND(6)
-		// }
-
 		actualday = day
 		dailystrokes = 0
 		dailyconversations = 0
@@ -136,19 +136,17 @@ On3DBoot
 	}
 
 
-
-
-
 	// Verificar si estan bailes activados
-	// CheckDances
 	_dmy = CheckDances
 
 
+	// Cargar ropa random
+	if randomCloth == 1
+	{
+		GenerateRandomCloth
+	}
 
-
-
-
-	// Cambio de Shell
+	// Aplicar ropa
 	if bodycloth >= 0 && bodycloth <= 5
 	{
 		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "character", "set", bodycloth)
@@ -159,10 +157,7 @@ On3DBoot
 	}
 
 
-
-
-
-	// Cambio de accesorios
+	// Lentes
 	if meganeflag == 1
 	{	
 		// Si tiene ropa Sakura quitarlos
@@ -178,9 +173,6 @@ On3DBoot
 	}
 
 
-
-
-
 	// Modo Debug
 	if fpsflag == 1
 	{
@@ -190,9 +182,6 @@ On3DBoot
 	{
 		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "debuginfo", "false" )
 	}
-
-
-
 
 
 	// Control de Camara
@@ -206,10 +195,7 @@ On3DBoot
 	}
 
 
-
-
-
-	// Configurar Tamano de Miku
+	// Configurar tamano de Miku
 	if sizemiku >= 0 && sizemiku <= 2
 	{
 		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll","camera","set","num",sizemiku,0)
@@ -218,9 +204,6 @@ On3DBoot
 	{
 		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll","camera","set","num",0,0)
 	}
-
-
-
 
 
 	// Modo siempre enfrente
@@ -233,111 +216,112 @@ On3DBoot
 		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "control", "topmost", "false" )
 	}
 
-
 	
 	// Inicio de primer arranque
 	if reference0 == 'firstboot'
 	{
 		On_FB
 	}
-	elseif reference0 == 'change'
-	{
-		_timeslot = GetTimeSlot
-		if _timeslot == "Madrugada" || _timeslot == "Manana"
-		{ 
-			ChangeSurface(39)
-			"\0\s[39]Buenos dias, %username.\e"
-		}
-		elseif _timeslot == "Mediodia" || _timeslot == "Dia"
-		{
-			ChangeSurface(39)
-			"\0\s[39]Buenas tardes, %username.\e"
-		}
-		else
-		{
-			ChangeSurface(39)
-			"\0\s[39]Buenas noches, %username.\e"
-		}
-	}
+
+
+	// Regresar despues de actualizacion
 	elseif reference0 == 'update'
 	{
-		ChangeSurface(0)
-		"\0\s[0]\![raise,On_Lip]He vuelto normalmente.\![raise,On_Lip]\e"
+		if firstboot_complete == 0 {firstboot_complete = 1}
+		"\0\![raise,On_CS,0]\s[0]\![raise,On_Lip]He vuelto normalmente.\![raise,On_Lip]\e"
 	}
+
+
+	// Cambiar shell desde menu
 	elseif reference0 == 'shellchange'
 	{
-		ChangeSurface(5)
-		"\0\s[5]\![raise,On_Lip]Me he cambiado. Me queda bien?\![raise,On_Lip]\w3・\s3・\w3・\w3\e"
+		if firstboot_complete == 0 {firstboot_complete = 1}
+		"\0\![raise,On_CS,5]\s[5]\![raise,On_Lip]Me he cambiado. Me queda bien?\![raise,On_Lip]\w3・\s3・\w3・\w3\e"
 	}
+
+
+	// Regresar despues de desaparecer
 	elseif reference0 == 'vanished'
 	{
-		ChangeSurface(36)
-		"\0\s[36]\![raise,On_Lip]Otra vez,\![raise,On_Lip]\w3\![raise,On_Lip]otra era ha pasado\![raise,On_Lip]\w3・\w3・\w3・\w3.\e"
+		if firstboot_complete == 0 {firstboot_complete = 1}
+		"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Otra vez,\![raise,On_Lip]\w3\![raise,On_Lip]otra era ha pasado\![raise,On_Lip]\w3・\w3・\w3・\w3.\e"
 	}
+
+
+	// Arranque normal
 	else
 	{
+		if firstboot_complete == 0 {firstboot_complete = 1}
+
+		// Obtener momento del dia
 		_timeslot = GetTimeSlot
 
-		if _timeslot == "Madrugada"
-		{
-			"\0\![raise,On_CS,35]\s[36]\w9\w6Mmm~\w3・\w3・\w3・\w3・\w3・\w3・\w6\w9?Ah! \w9\w9\w9\n/
-			\![wait,syncobject,uka3d_suf,39]\![raise,On_CS,39]\s[39]Buenos dias, %username!\e"
-		}
-		elseif _timeslot == "Manana"
-		{
-			// Inicio en la Manana
-			Y.CSAS("uka3d_suf", 39)
-			"\0\s[39]Buenos dias, %username.\n\![wait,syncobject,uka3d_suf,5000]/
-			\![raise,On_CS,17]\s[17]\![raise,On_Lip]Espero que hoy sea un buen dia prometo no distraerte・\w3・\w3・\w3 demasiado\![raise,On_Lip]\e"
-		}
-		elseif _timeslot == "Mediodia"
-		{
-			// Inicio al mediodia
-			Y.CSAS("uka3d_suf", 39)
-			"\0\s[39]Buenas tardes, %username. \![raise,On_Lip]Ya almorzaste?\![raise,On_Lip]\e"
-		}
-		elseif _timeslot == "Dia"
-		{
-			// Inicio durante el dia
-			Y.CSAS("uka3d_suf", 39)
-			"\0\s[39]Buenas tardes, %username.\n\n\![wait,syncobject,uka3d_suf,5000]/
-			\![raise,On_CS,17]\s[17]\![raise,On_Lip]Va bien tu trabajo?\![raise,On_Lip]\e"
-		}
-		elseif _timeslot == "Noche"
-		{
-			// Inicio en la noche
-			Y.CSAS("uka3d_suf", 39)
-			"\0\s[39]Buenas noches, %username. \![raise,On_Lip]Ya cenaste?\![raise,On_Lip]\n\![wait,syncobject,uka3d_suf,5000]/
-			\![raise,On_CS,17]\s[17]\![raise,On_Lip]Aunque estes ocupado, por favor come algo.\![raise,On_Lip]\e"
-		}
-		else
-		{
-			// Inicio en la madrugada
-			Y.CSAS("uka3d_suf", 39)
-			"\0\s[39]Buenas noches, %username.\n\![wait,syncobject,uka3d_suf,5000]/
-			\![raise,On_CS,36]\s[36]Sigues trabajando?\e"
-		}
+        // Mandar mensaje segun el momento del dia
+        --
+        if _timeslot == "Manana" || _timeslot == "Madrugada"
+        {
+            --
+                "\0\![raise,On_CS,35]\s[35]\w9\w6Mmm~\w3・\w3・\w3・\w3・\w3・\w3・\w6\w9?Ah! \w9\w9\w9\n\![wait,syncobject,uka3d_suf,39]\![raise,On_CS,39]\s[39]Buenos dias, %username!.\e"
+                "\0\![raise,On_CSAS,uka3d_suf,39]\s[39]Buenos dias, %username.\n\![wait,syncobject,uka3d_suf,5000]\![raise,On_CS,17]\s[17]\![raise,On_Lip]Espero que hoy sea un buen dia prometo no distraerte・\w3・\w3・\w3 demasiado.\![raise,On_Lip]\e"
+                "\0\![raise,On_CS,35]\s[35]\![raise,On_Lip]Aaah \w3. \w3. \w3. buenos dias, %username! Todavia me estoy despertando.\![raise,On_Lip]\e"
+                "\0\![raise,On_CSAS,uka3d_suf,39]\s[39]Buenos dias, %username.\n\![wait,syncobject,uka3d_suf,5000]\![raise,On_CS,17]\s[17]\![raise,On_Lip]Dormiste bien? Yo estuve cargando energia toda la noche.\![raise,On_Lip]\e"
+                "\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Buenos dias! Hoy es un gran dia para estar juntos, no crees?.\![raise,On_Lip]\e"
+                "\0\![raise,On_CSAS,uka3d_suf,39]\s[39]Buenos dias, %username.\n\![wait,syncobject,uka3d_suf,5000]\![raise,On_CS,42]\s[42]\![raise,On_Lip]Ya desayunaste? No empieces el dia con el estomago vacio.\![raise,On_Lip]\e"
+                "\0\![raise,On_CS,40]\s[40]\![raise,On_Lip]Un momento, me acomodo el cabello \w3. \w3. \w3. listo! Buenos dias, %username!.\![raise,On_Lip]\e"
+                "\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Mira quien llego temprano! Buenos dias, %username.\![raise,On_Lip]\e"
+                "\0\![raise,On_CSAS,uka3d_suf,39]\s[39]Buenos dias, %username.\n\![wait,syncobject,uka3d_suf,5000]\![raise,On_CS,20]\s[20]\![raise,On_Lip]Un nuevo dia empieza \w3. \w3. \w3. hagamos que sea genial.\![raise,On_Lip]\e"
+                "\0\![raise,On_CS,5]\s[5]\![raise,On_Lip]Ah! Ya estas aqui! Todavia no estoy lista \w3. \w3. \w3. buenos dias, %username.\![raise,On_Lip]\e"
+            --
+        }
+        elseif _timeslot == "Mediodia" || _timeslot == "Dia"
+        {
+            --
+                "\0\![raise,On_CSAS,uka3d_suf,39]\s[39]Buenas tardes, %username. \![raise,On_Lip]Ya almorzaste?.\![raise,On_Lip]\e"
+                "\0\![raise,On_CSAS,uka3d_suf,39]\s[39]Buenas tardes, %username.\n\n\![wait,syncobject,uka3d_suf,5000]\![raise,On_CS,17]\s[17]\![raise,On_Lip]Va bien tu trabajo?.\![raise,On_Lip]\e"
+                "\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Buenas tardes, %username! Ya comiste algo rico hoy?.\![raise,On_Lip]\e"
+                "\0\![raise,On_CSAS,uka3d_suf,39]\s[39]Buenas tardes, %username.\n\![wait,syncobject,uka3d_suf,5000]\![raise,On_CS,17]\s[17]\![raise,On_Lip]No te olvides de tomar agua y descansar los ojos un ratito.\![raise,On_Lip]\e"
+                "\0\![raise,On_CS,1]\s[1]\![raise,On_Lip]Mmm \w3. \w3. \w3. perdon, estaba estirandome. Buenas tardes, %username!.\![raise,On_Lip]\e"
+                "\0\![raise,On_CSAS,uka3d_suf,39]\s[39]Buenas tardes, %username.\n\![wait,syncobject,uka3d_suf,5000]\![raise,On_CS,26]\s[26]\![raise,On_Lip]Ya te hacia falta un descanso, verdad? Aqui estoy.\![raise,On_Lip]\e"
+                "\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Buenas tardes, %username \w3. \w3. \w3. te estaba esperando! Como va tu dia?.\![raise,On_Lip]\e"
+                "\0\![raise,On_CSAS,uka3d_suf,39]\s[39]Buenas tardes, %username.\n\![wait,syncobject,uka3d_suf,5000]\![raise,On_CS,36]\s[36]\![raise,On_Lip]Como va todo hoy? Se ve complicado?.\![raise,On_Lip]\e"
+                "\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]La tarde es perfecta para escuchar un poco de musica, quieres?.\![raise,On_Lip]\e"
+                "\0\![raise,On_CS,35]\s[35]\![raise,On_Lip]Ahhh \w3. \w3. \w3. buenas tardes, %username! Me dio un poquito de sueno.\![raise,On_Lip]\e"
+            --
+        }
+        else // Noche
+        {
+            --
+                "\0\![raise,On_CSAS,uka3d_suf,39]\s[39]Buenas noches, %username. \![raise,On_Lip]Ya cenaste?\![raise,On_Lip]\n\![wait,syncobject,uka3d_suf,5000]\![raise,On_CS,17]\s[17]\![raise,On_Lip]Aunque estes ocupado, por favor come algo.\![raise,On_Lip]\e"
+                "\0\![raise,On_CSAS,uka3d_suf,39]\s[39]Buenas noches, %username.\n\![wait,syncobject,uka3d_suf,5000]\![raise,On_CS,36]\s[36]Sigues trabajando?.\e"
+                "\0\![raise,On_CSAS,uka3d_suf,39]\s[39]Buenas noches, %username.\n\![wait,syncobject,uka3d_suf,5000]\![raise,On_CS,17]\s[17]\![raise,On_Lip]Que bueno verte a esta hora.\![raise,On_Lip]\e"
+                "\0\![raise,On_CS,35]\s[35]\![raise,On_Lip]Buenas noches, %username \w3. \w3. \w3. ya casi es hora de dormir, no?.\![raise,On_Lip]\e"
+                "\0\![raise,On_CSAS,uka3d_suf,39]\s[39]Buenas noches, %username.\n\![wait,syncobject,uka3d_suf,5000]\![raise,On_CS,36]\s[36]\![raise,On_Lip]Todavia despierto? Cuidado con trasnochar.\![raise,On_Lip]\e"
+                "\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Buenas noches, %username! La noche es buen momento para una cancion, quieres?.\![raise,On_Lip]\e"
+                "\0\![raise,On_CSAS,uka3d_suf,39]\s[39]Buenas noches, %username.\n\![wait,syncobject,uka3d_suf,5000]\![raise,On_CS,20]\s[20]\![raise,On_Lip]Que tal tu dia? Cuentame, tengo tiempo.\![raise,On_Lip]\e"
+                "\0\![raise,On_CS,5]\s[5]\![raise,On_Lip]Ah! Ya es de noche? Se me paso el tiempo \w3. \w3. \w3. buenas noches, %username.\![raise,On_Lip]\e"
+                "\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Buenas noches, %username \w3. \w3. \w3. no trabajes demasiado tarde, eh?.\![raise,On_Lip]\e"
+            --
+        }
+        --
 	}
 
+	// Desbloquear logro si son entre las 1-3 am
 	if hour >= 1 && hour <= 3 {UnlockAchievement(1)}
 }
 
+
+// Al cerrar el Ghost
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnClose
 OnClose
 {
-	// Obtener momento del dia
-	_timeslot = GetTimeSlot
-
-
-
-	// Verificar si estaba bailando, detener musica y baile
+	// Si estaba bailando, detener musica y baile
 	if danceflag == 1 {StopDance}
 
-	// Animacion de Adios
-	Y.CSAS("uka3d_suf", 4)
-	"\0\s[4]"
+	// Animacion de adios
+	"\0\![raise,On_CSAS,uka3d_suf,4]\s[4]"
 
-
+	// Obtener momento del dia
+	_timeslot = GetTimeSlot
 
 	// Mandar mensaje segun el momento del dia
     --
@@ -384,7 +368,7 @@ OnClose
         "\![raise,On_Lip]Un respiro lejos de la pantalla te hara muy bien, ve. \![raise,On_Lip]"
         --
     }
-    else
+    else // Noche
     {
         --
         "\![raise,On_Lip]Gracias por trabajar hasta tarde.\![raise,On_Lip]\w6\n\![raise,On_Lip]Buenas noches. \![raise,On_Lip]"
@@ -411,47 +395,57 @@ OnClose
 	"\![wait,syncobject,uka3d_suf,10000]\w9\w9\![embed,OnUnload,0]\-\e"
 }
 
+
+// Presionar icono de SSP
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnWindowStateRestore
 OnWindowStateRestore
 {
-	ChangeSurface(0)
-	"\0\s[0]\![raise,On_Lip]He vuelto desde los huecos de la memoria!\![raise,On_Lip]\e"
+	"\0\![raise,On_CS]\s[0]\![raise,On_Lip]He vuelto desde los huecos de la memoria!\![raise,On_Lip]\e"
 }
 
+
+// Cambiar a otro Ghost
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnGhostChanging 
 OnGhostChanging
 {
 	"\0"
 	--
+
+	// Cambio manual
 	if reference1 == "manual"
 	{
-		// Cambio manual
-		Y.CSAS("uka3d_suf", 4)
-		"\s[4]\![raise,On_Lip]Por favor, saluda a %reference0 de mi parte.\![raise,On_Lip]\![wait,syncobject,uka3d_suf,10000]\w5"
+		"\![raise,On_CSAS,uka3d_suf,4]\s[4]\![raise,On_Lip]Por favor, saluda a %reference0 de mi parte.\![raise,On_Lip]\![wait,syncobject,uka3d_suf,10000]\w5"
 	}
+
+	// Cambio automatico
 	else
 	{
-		// Cambio automatico
-		ChangeSurface(17)
-		"\s[17]\![raise,On_Lip]Bueno, %reference0 quiere aparecer, asi que me retiro.\![raise,On_Lip]\w9\w9\w9"
+		"\![raise,On_CS,17]\s[17]\![raise,On_Lip]Bueno, %reference0 quiere aparecer, asi que me retiro.\![raise,On_Lip]\w9\w9\w9"
 	}
 	--
+
+	// Desaparecer
 	"\![embed,OnUnload,0]\w1\-\e"
 }
 
+
+// Crear instancia de Uka3D
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnGhostChanged
 OnGhostChanged
 {
 	FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "create", sakurahwnd, SHIORI3FW.ShellPath, 0, 0, "change" )
 }
 
+
+// Cambiar de Shell
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnShellChanging
 OnShellChanging
 {
-	ChangeSurface(5)
-	"\0\s[5]\![raise,On_Lip]Voy a cambiarme un momento.\![raise,On_Lip]\w9\w9\![embed,OnAllReset,0]\w9\e"
+	"\0\![raise,On_CS,5]\s[5]\![raise,On_Lip]Voy a cambiarme un momento.\![raise,On_Lip]\w9\w9\![embed,OnAllReset,0]\w9\e"
 }
 
+
+// Crear instancia de Uka3D
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnShellChanged
 OnShellChanged
 {

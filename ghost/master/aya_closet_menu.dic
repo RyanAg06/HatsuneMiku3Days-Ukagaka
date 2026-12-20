@@ -1,15 +1,26 @@
 
+/////////////////
+// 		 ToolTips
+/////////////////
 
-
-// ARMARIO
 ToolTip_OpenMainMenu {"Volver a menu principal"}
 ToolTip_OpenClosetMenu {"Cambiar apariencia de Miku"}
 ToolTip_OpenClothMenu {"Ver conjuntos de ropa"}
 ToolTip_CHANGE_ACCESORY {"Haz que Miku use gafas"}
+ToolTip_GLASSESON {"Pontelo"}
+ToolTip_GLASSESOFF {"Quitatelo :v"}
 ToolTip_ToggleSpecialModel{"Usar modelo especial, (Solo para default)"}
+
+
+//////////////////////
+//	   Menu de Armario
+//////////////////////
+
 OnChoiceSelect_OpenClosetMenu
 {
 	menucount = 0
+
+	// Dialogos random
 	--
 	"\0\![raise,On_CS,39]\s[39]\![raise,On_Lip]Pasa, pasa! Este es mi armario. \![raise,On_Lip]\n"
 	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Adelante! Hoy tengo ganas de lucir algo nuevo. \![raise,On_Lip]\n"
@@ -26,19 +37,39 @@ OnChoiceSelect_OpenClosetMenu
 	"\0\![raise,On_CS,20]\s[20]\![raise,On_Lip]Cada prenda tiene su historia, casi todas son de conciertos. \![raise,On_Lip]\n"
 	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Bienvenido a mi camerino! Digo, armario \w3. \w3. \w3. es casi lo mismo. \![raise,On_Lip]\n"
 	--
+
+	// Opciones
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar de ropa')),OpenClothMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Gafas')),CHANGE_ACCESORY]"
+
+	// Mostrar opcines ropa especial si desbloqueo el logro
 	--
-	if achievements[10] == 1 {"%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar atuendo especial')),ToggleSpecialModel]\n\n\n\n"}
-	else {"\n\n\n\n\n"}
+	if achievements[10] == 1
+	{
+		"%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar atuendo especial')),ToggleSpecialModel]\n\n\n\n"
+	}
+	else
+	{
+		"\n\n\n\n\n"
+	}
+
+	// Cerrar
 	menucount = 0
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenMainMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
+
+
+///////////////////
+//	   Menu de Ropa
+///////////////////
+
 OnChoiceSelect_OpenClothMenu
 {
 	menucount = 0
+
+	// Dialogos random
 	--
 	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Que deberia ponerme? se ve que tu tienes buen gusto. \![raise,On_Lip]\n"
 	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Mmm, que deberia ponerme hoy? no me decido. \![raise,On_Lip]\n"
@@ -56,6 +87,8 @@ OnChoiceSelect_OpenClothMenu
 	"\0\![raise,On_CS,29]\s[29]\![raise,On_Lip]Cualquiera esta bien \w3. \w3. \w3. bueno, no, quiero que me quede perfecto. \![raise,On_Lip]\n"
 	"\0\![raise,On_CS,32]\s[32]\![raise,On_Lip]Para cada cancion, una ropa distinta! cual estrenamos hoy?. \![raise,On_Lip]\n"
 	--
+
+	// Opciones
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Dejar que Miku Decida...')),CLOTH(99)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Default Miku')),CLOTH(00)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('White Miku')),CLOTH(01)]/
@@ -63,6 +96,8 @@ OnChoiceSelect_OpenClothMenu
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Summer Miku')),CLOTH(03)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Rolling Miku')),CLOTH(04)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('School Miku')),CLOTH(05)]\n\n"
+
+	// Cerrar
 	--
 	menucount = 0
 	--
@@ -71,6 +106,7 @@ OnChoiceSelect_OpenClothMenu
 }
 OnChoiceSelect_CLOTH
 {
+	// Obtener ID de la ropa seleccionada
 	_option = TOINT(SUBSTR("%reference0",6,7))
 
 	// Salir si es la misma ropa
@@ -109,9 +145,10 @@ OnChoiceSelect_CLOTH
 		--
 		case bodycloth
 		{
+			// Default Miku
+			// Dialogos random
 			when 0
 			{
-				// Default Miku
 				--
 				"\![raise,On_CS,26]\![raise,On_Lip]Asi que te gustaria verme bailar eh?\![raise,On_Lip]\w9\w9\n/
 				\![raise,On_CS,0]\![raise,On_Lip]De acuerdo, te mostrare mis mejores pasos.\![raise,On_Lip]\w5\n"
@@ -129,7 +166,9 @@ OnChoiceSelect_CLOTH
 				\![raise,On_CS,0]\![raise,On_Lip]Aunque he cambiado de ropa muchas veces, siempre vuelvo a este.\![raise,On_Lip]\w5\n"
 				--
 			}
+
 			// White Miku
+			// Dialogos random
 			when 1
 			{
 				--
@@ -149,7 +188,9 @@ OnChoiceSelect_CLOTH
 				\![raise,On_CS,17]\![raise,On_Lip]Pureza, simplicidad\w3・\w3・\w3・o tal vez solo me gusta como se ve.\![raise,On_Lip]\w5\n"
 				--
 			}
+
 			// Winter Miku
+			// Dialogos random
 			when 2
 			{
 				--
@@ -169,7 +210,9 @@ OnChoiceSelect_CLOTH
 				\![raise,On_CS,0]\![raise,On_Lip]Este abrigo me mantendra calientita mientras estoy contigo.\![raise,On_Lip]\w5\n"
 				--
 			}
+
 			// Summer Miku
+			// Dialogos random
 			when 3
 			{
 				--
@@ -189,7 +232,9 @@ OnChoiceSelect_CLOTH
 				\![raise,On_CS,26]\![raise,On_Lip]Buena razon para quedarme mejor aqui contigo.\![raise,On_Lip]\w5\n"
 				--
 			}
+
 			// Rolling Girl Miku
+			// Dialogos random
 			when 4
 			{
 				--
@@ -209,7 +254,9 @@ OnChoiceSelect_CLOTH
 				\![raise,On_CS,0]\![raise,On_Lip]Es de mis conjuntos favoritos para los dias relajados.\![raise,On_Lip]\w5\n"
 				--
 			}
+
 			// School Miku
+			// Dialogos random
 			when 5
 			{
 				--
@@ -242,60 +289,93 @@ OnChoiceSelect_CLOTH
 		"\0\![raise,On_CC,%bodycloth]\![raise,On_AC,0,0]\c\![raise,On_CS,5]\s[5]\e"
 	}
 }
+
+
+////////////////////
+//	  Menu de Lentes
+////////////////////
+
 OnChoiceSelect_CHANGE_ACCESORY
 {
 	menucount = 0
+
+	// Dialogos random
 	--
-	"\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Que hago con las gafas? \![raise,On_Lip]\n"
-	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Mmm, las gafas \w3. \w3. \w3. me las pongo o me las quito? \![raise,On_Lip]\n"
-	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Gafas, eh? dime, me veo mas lista con ellas? \![raise,On_Lip]\n"
-	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Con gafas me veo como una estrella intelectual, no crees? \![raise,On_Lip]\n"
-	"\0\![raise,On_CS,8]\s[8]\![raise,On_Lip]Oh! Las gafas! que quieres que haga con ellas? \![raise,On_Lip]\n"
-	"\0\![raise,On_CS,20]\s[20]\![raise,On_Lip]Gafas puestas, gafas fuera \w3. \w3. \w3. tu decides \![raise,On_Lip]\n"
-	"\0\![raise,On_CS,40]\s[40]\![raise,On_Lip]Dejame acomodarme el cabello primero \w3. \w3. \w3. listo! Y las gafas? \![raise,On_Lip]\n"
-	"\0\![raise,On_CS,41]\s[41]\![raise,On_Lip]Un detalle nuevo para mi look, que dices? \![raise,On_Lip]\n"
-	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Un accesorio nunca esta de mas! me las pongo? \![raise,On_Lip]\n"
-	"\0\![raise,On_CS,5]\s[5]\![raise,On_Lip]Eh? Las gafas? Es que me da algo de pena como me quedan \![raise,On_Lip]\n"
-	"\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Con gafas o sin gafas, sigo siendo yo \w3. \w3. \w3. tu eliges \![raise,On_Lip]\n"
-	"\0\![raise,On_CS,32]\s[32]\![raise,On_Lip]Hasta en el escenario las gafas dan estilo! Que prefieres? \![raise,On_Lip]\n"
-	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Jeje, con gafas parezco una profesora, que tal? \![raise,On_Lip]\n"
-	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Ahora que lo pienso, para que necesito yo gafas? bueno, me gustan \![raise,On_Lip]\n"
-	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Ponerlas o quitarlas \w3. \w3. \w3. ambas me quedan bien, y lo sabes \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Que hago con las gafas?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Mmm, las gafas \w3. \w3. \w3. me las pongo o me las quito?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Gafas, eh? dime, me veo mas lista con ellas?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Con gafas me veo como una estrella intelectual, no crees?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,8]\s[8]\![raise,On_Lip]Oh! Las gafas! que quieres que haga con ellas?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,20]\s[20]\![raise,On_Lip]Gafas puestas, gafas fuera \w3. \w3. \w3. tu decides. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,40]\s[40]\![raise,On_Lip]Dejame acomodarme el cabello primero \w3. \w3. \w3. listo! Y las gafas?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,41]\s[41]\![raise,On_Lip]Un detalle nuevo para mi look, que dices?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Un accesorio nunca esta de mas! me las pongo?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,5]\s[5]\![raise,On_Lip]Eh? Las gafas? Es que me da algo de pena como me quedan. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Con gafas o sin gafas, sigo siendo yo \w3. \w3. \w3. tu eliges. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,32]\s[32]\![raise,On_Lip]Hasta en el escenario las gafas dan estilo! Que prefieres?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Jeje, con gafas parezco una profesora, que tal?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Ahora que lo pienso, para que necesito yo gafas? bueno, me gustan. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Ponerlas o quitarlas \w3. \w3. \w3. ambas me quedan bien, y lo sabes. \![raise,On_Lip]\n"
 	--
+
+	// Opciones
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Poner gafas')),GLASSESON]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Quitar gafas')),GLASSESOFF]\n\n\n\n\n"
+
+	// Cerrar
 	--
 	menucount = 0
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenClosetMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
+
+// Poner lentes
 OnChoiceSelect_GLASSESON
 {
+	// Poner lentes
 	if meganeflag == 0
 	{
-		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "acce", "set", 0, 1 )
+		meganeflag = 1
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "acce", "set", 0, 1)
+
+		// Dialogos random
+		--
 		"\0\s[0]Click!\e"
 		"\0\s[0]Transformacion!\e"
-		meganeflag = 1
+		--
 	}
+
+	// Lentes ya puestos
 	else
 	{
+		--
 		"\0\s[0]\![raise,On_Lip]Umm\![raise,On_Lip]\w1・\w1・\w1・\w9\w6\![raise,On_Lip]Gafas gafas\![raise,On_Lip]\w3・\w3・\w3・\w3。\w9\n/
-		\s[14]\![raise,On_CS,14]\![raise,On_Lip]Lo siento \![raise,On_Lip]\w4\![raise,On_Lip]no encuentro las gafas.\![raise,On_Lip]\w3・\w3・\w3・\w3。\e"
+		\![raise,On_CS,14]\![raise,On_Lip]\s[14]Lo siento \![raise,On_Lip]\w4\![raise,On_Lip]no encuentro las gafas.\![raise,On_Lip]\w3・\w3・\w3・\w3。\e"
+		--
 	}
 }
+
+// Quitar lentes
 OnChoiceSelect_GLASSESOFF
 {
+	// Quitar lentes
 	if meganeflag == 1
 	{
-		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "acce", "set", 0, 0 )
-		"\0\s[0]Phew...\e"
 		meganeflag = 0
+		FUNCTIONEX("saori\uka3d\uka3d_proxy.dll", "acce", "set", 0, 0 )
+
+		// Dialogos random
+		--
+		"\0\s[0]Phew...\e"
+		--
 	}
+
+	// Lentes ya quitados
 	else
 	{
-		ChangeSurface(26)
-		"\0\s[26]\![raise,On_Lip]M-%username...\![raise,On_Lip]\w9\w3\n\![raise,On_Lip]Quizas necesite unas gafas nuevas?.\![raise,On_Lip]\e"
+		--
+		"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]M-%username...\![raise,On_Lip]\w9\w3\n\![raise,On_Lip]Quizas necesite unas gafas nuevas?.\![raise,On_Lip]\e"
+		--
 	}
 }

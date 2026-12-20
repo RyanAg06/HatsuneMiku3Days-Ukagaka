@@ -6,13 +6,15 @@
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnAITalk
 OnAiTalk
 {
+	// Hablar con otro fantasma con una probabilidad de communicateratio %
 	if RAND(100) < communicateratio
 	{
-		// Hablar con otro fantasma con una probabilidad de communicateratio %
 		StartCommunicate
 	}
 	else
 	{
+
+		// Interactuar con el usuario
 		if mikireflag == 0
 		{
 			if CHAIN.IDName == ""
@@ -24,9 +26,10 @@ OnAiTalk
 				ChainTalk
 			}
 		}
+
+		// Durante el corte realizar dialogo de corte
 		else
 		{
-			// Durante el corte realizar dialogo de corte
 			MikireTalk
 		}
 	}
@@ -36,7 +39,6 @@ OnAiTalk
 //////////////////////////
 //	   Animacion aleatoria
 //////////////////////////
-
 
 RandomTalk0
 {
@@ -118,6 +120,9 @@ RandomTalk0
 }
 
 
+///////////////////////
+// 		TIEMPO
+///////////////////////
 
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnSecondChange
 OnSecondChange
@@ -165,10 +170,7 @@ OnSecondChange
 	mikireflag = reference1
 }
 
-//////////////////////////////////////////
-//     Avisar al usuario si ya paso 1 hora
-//////////////////////////////////////////
-
+// Avisar al usuario si ya paso 1 hora
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnMinuteChange
 OnMinuteChange
 {
@@ -179,8 +181,14 @@ OnMinuteChange
 	if minute == 0
 	{
 		// Aviso de Hora
-		if hour12 == 1 { "\0\![raise,On_Lip]Es la 1.\w9\![raise,On_Lip]" }
-		else { "\0\![raise,On_Lip]Son las %hour12.\w9\![raise,On_Lip]" }
+		if hour12 == 1 || hour12 == 13
+		{
+			"\0\![raise,On_Lip]Es la 1.\w9\![raise,On_Lip]"
+		}
+		else
+		{
+			"\0\![raise,On_Lip]Son las %hour12.\w9\![raise,On_Lip]"
+		}
 
 		// Mensaje adicional en horas especificas
 		--
@@ -337,22 +345,7 @@ EndMikireTalk
 {
 }
 
-// El primer diialogo aleatorio despues del corte sera sobre el corte. Esto se implementa en cadena 
+// El primer dialogo aleatorio despues del corte sera sobre el corte. Esto se implementa en cadena 
 mikirego
 {{CHAIN
 }}CHAIN
-
-////////////////////////////////////////////////
-// 		Ejecutar tras pasar 30s del ultimo globo
-////////////////////////////////////////////////
-
-// https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnSurfaceRestore
-OnSurfaceRestore
-{
-	// Salir si esta bailando
-	if danceflag == 1 {return}
-
-	// Regresar a posicion estatica
-	ChangeSurface(0)
-	""
-}

@@ -1,10 +1,20 @@
 
+/////////////////
+// 		 ToolTips
+/////////////////
+
 ToolTip_OpenAchievementsMenu {"Desbloquea logros para obtener atuendo especial"}
 
-// Mostrar menu de logros
+
+//////////////////
+//  Menu de Logros
+//////////////////
+
 OnChoiceSelect_OpenAchievementsMenu
 {
     menucount = 0
+
+    // Dialogos random
 	--
     "\0\![raise,On_CS,17]\![raise,On_Lip]Veamos cuantos logros llevas \w2 ・\w2 ・\w2 ・。 \![raise,On_Lip]\n"
     "\0\![raise,On_CS,8]\![raise,On_Lip]Ah, la lista de logros \w2 ・\w2 ・\w2 ・ me da curiosidad ver como vas. \![raise,On_Lip]\n"
@@ -20,7 +30,6 @@ OnChoiceSelect_OpenAchievementsMenu
 
     // Recorrer lista de logros
     _achievements_options = ""
-
     for _i = 0; _i < ARRAYSIZE(achievements); _i++
     {
         // Obtener informacion de los logros
@@ -39,7 +48,7 @@ OnChoiceSelect_OpenAchievementsMenu
         _achievements_options += "\q[%(MenuItemHalf(_title)),%_func]"
     }
 
-    // Mostrar mensaje completo
+    // Mostrar informacion del logro
     "%_achievements_options\f[default]"
 
     // Cerrar
@@ -50,10 +59,11 @@ OnChoiceSelect_OpenAchievementsMenu
     %(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
 
-// Mostrar detalles del logro
+
+// Detalles del logro seleccionado
 OnChoiceSelect_ViewAchievement
 {
-    // Obtener ID
+    // Obtener ID del logro
     _id = TOINT(SUBSTR("%reference0",16,18))
 
     // Obtener informacion del logro

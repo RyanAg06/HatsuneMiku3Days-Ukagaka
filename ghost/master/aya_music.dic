@@ -1,5 +1,9 @@
 
-// Lectura del nombre de la cancion
+/////////////////////////
+//		Eventos de musica
+/////////////////////////
+
+// Informacion sobre la cancion reproduciendo actualmente
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event_ex.html#OnMusicPlay
 OnMusicPlay
 {
@@ -24,6 +28,7 @@ OnMusicPlay
 			"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Mmm, no se si la conozco \w3. \w3. \w3. dice\![raise,On_Lip]\n\![raise,On_Lip]%(reference0).\![raise,On_Lip]\e"
 			--
 		}
+
 		// Artista y titulo
 		else
 		{
@@ -46,22 +51,10 @@ OnMusicPlay
 }
 
 
-// Menu de Musica
-OpenDetailsDanceMenu
-{
-	menucount = 0
-	"\0Menu de Baile\n\n/
-	Cancion actual: %current_song\n/
-	Autor: %author_song\n/
-	Duracion: %minute_song:%second_song / %duration_song\n/
-	Volumen: %current_volume\n/
-	\![*]\q[%(MenuItemHalf('Cambiar Volumen')),CHANGEVOLUME]\n"
-	--
-	menucount = 0
-	--
-	"%(DispMenu)\![*]\q[%(MenuItemHalf('Detener Baile')),StopDance]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Continuar')),UWU]\e"
-}
+///////////////////////
+// 		Menu de Bailes
+///////////////////////
+
 OnChoiceSelect_OpenDanceMenu
 {
 	// Si quiere bailar con ropa que no es la Default
@@ -72,23 +65,41 @@ OnChoiceSelect_OpenDanceMenu
 		return
 	}
 
-	// Mostrar menu de baile si tiene la ropa correcta
 	menucount = 0
-	--
-	"\0\![raise,On_Lip]Menu de Baile \![raise,On_Lip]\n"
-	--
-	"%(DispMenu)\![*]\q[%(MenuItemHalf('Levan Polkka')),DANCE(50)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('My Time')),DANCE(51)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Gwiyomi Dance')),DANCE(52)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Gangnam Style')),DANCE(53)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Billie Jean')),DANCE(54)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Say So')),DANCE(55)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Nico Nico Nii')),DANCE(56)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Triple Baka')),DANCE(57)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Dance of Corpse')),DANCE(58)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Freely Tomorrow')),DANCE(59)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Around the World')),DANCE(60)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Aishite')),DANCE(61)]\n"
+
+	// Dialogos random
+    --
+    "\0\![raise,On_CS,32]\s[32]\![raise,On_Lip]Hora del show! Elige una cancion y yo pongo la coreografia. \![raise,On_Lip]\n"
+    "\0\![raise,On_CS,1]\s[1]\![raise,On_Lip]Dejame estirarme un poquito antes de bailar \w3. \w3. \w3. lista! cual quieres?. \![raise,On_Lip]\n"
+    "\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Vamos a bailar! tengo ganas de mover todo el cuerpo. \![raise,On_Lip]\n"
+    "\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Crees que puedes seguirme el ritmo? escoge una cancion. \![raise,On_Lip]\n"
+    "\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Oh! Quieres verme bailar? dime cual cancion. \![raise,On_Lip]\n"
+    "\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Ya me estoy balanceando \w3. \w3. \w3. solo falta que elijas la cancion. \![raise,On_Lip]\n"
+    "\0\![raise,On_CS,32]\s[32]\![raise,On_Lip]Lista para el escenario! que tema tocamos hoy?. \![raise,On_Lip]\n"
+    "\0\![raise,On_CS,40]\s[40]\![raise,On_Lip]Un momento, me arreglo el cabello para salir a escena \w3. \w3. \w3. listo!. \![raise,On_Lip]\n"
+    "\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Mmm, hay tantas canciones \w3. \w3. \w3. cual me queda mejor? elige tu. \![raise,On_Lip]\n"
+    "\0\![raise,On_CS,5]\s[5]\![raise,On_Lip]Eh? Quieres que baile para ti? Me da un poco de pena \w3. \w3. \w3. pero bueno. \![raise,On_Lip]\n"
+    "\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Sube el volumen y elige tu favorita! yo me encargo del resto. \![raise,On_Lip]\n"
+    "\0\![raise,On_CS,20]\s[20]\![raise,On_Lip]Respiro hondo \w3. \w3. \w3. lista para dar lo mejor. cual sera?. \![raise,On_Lip]\n"
+    "\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Cuidado, que cuando empiezo a bailar no hay quien me pare. \![raise,On_Lip]\n"
+    "\0\![raise,On_CS,32]\s[32]\![raise,On_Lip]Desde las clasicas hasta las mas locas, tengo de todo! elige una. \![raise,On_Lip]\n"
+    --
+
+    // Opciones
+    "%(DispMenu)\![*]\q[%(MenuItemHalf('Levan Polkka')),DANCE(50)]/
+    %(DispMenu)\![*]\q[%(MenuItemHalf('My Time')),DANCE(51)]/
+    %(DispMenu)\![*]\q[%(MenuItemHalf('Gwiyomi Dance')),DANCE(52)]/
+    %(DispMenu)\![*]\q[%(MenuItemHalf('Gangnam Style')),DANCE(53)]/
+    %(DispMenu)\![*]\q[%(MenuItemHalf('Billie Jean')),DANCE(54)]/
+    %(DispMenu)\![*]\q[%(MenuItemHalf('Say So')),DANCE(55)]/
+    %(DispMenu)\![*]\q[%(MenuItemHalf('Nico Nico Nii')),DANCE(56)]/
+    %(DispMenu)\![*]\q[%(MenuItemHalf('Triple Baka')),DANCE(57)]/
+    %(DispMenu)\![*]\q[%(MenuItemHalf('Dance of Corpse')),DANCE(58)]/
+    %(DispMenu)\![*]\q[%(MenuItemHalf('Freely Tomorrow')),DANCE(59)]/
+    %(DispMenu)\![*]\q[%(MenuItemHalf('Around the World')),DANCE(60)]/
+    %(DispMenu)\![*]\q[%(MenuItemHalf('Aishite')),DANCE(61)]\n"
+
+	// Cerrar
 	--
 	menucount = 0
 	--
@@ -97,7 +108,7 @@ OnChoiceSelect_OpenDanceMenu
 }
 OnChoiceSelect_DANCE
 {
-	// Obtener numero de la cancion
+	// Obtener ID de la cancion
 	_option = TOINT(SUBSTR("%reference0",6,7))
 
 	// Activar bandera de cancion para desbloqueo de logro
@@ -207,6 +218,31 @@ OnChoiceSelect_CHANGEVOLUME
 {
 	input_mode = "changevolume"
 	"\0\![open,sliderinput,ID,-1,%(current_volume),1,100]\e"
+}
+
+
+/////////////////
+// Menu de Musica
+/////////////////
+
+OpenDetailsDanceMenu
+{
+	menucount = 0
+
+	// Estadisticas
+	"\0Menu de Baile\n\n/
+	Cancion actual: %current_song\n/
+	Autor: %author_song\n/
+	Duracion: %minute_song:%second_song / %duration_song\n/
+	Volumen: %current_volume\n/
+	\![*]\q[%(MenuItemHalf('Cambiar Volumen')),CHANGEVOLUME]\n"
+
+	// Cerrar
+	--
+	menucount = 0
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Detener Baile')),StopDance]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Continuar')),UWU]\e"
 }
 OnChoiceSelect_StopDance {StopDance}
 OnSoundStop {if danceflag == 1 {StopDance} }

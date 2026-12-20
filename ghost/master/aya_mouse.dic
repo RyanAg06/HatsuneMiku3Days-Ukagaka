@@ -1,4 +1,7 @@
 
+/////////////////////////
+//       Eventos de Mouse
+/////////////////////////
 
 // Reaccion a caricias
 // https://ukagakadreamteam.github.io/ukadoc/manual/list_shiori_event.html#OnMouseMove
@@ -59,28 +62,28 @@ OnMouseDoubleClick
 			// Golpear en la cara
 			if reference4 == "Face"
 			{
-				ChangeSurface(3)
-
 				hitcounter++
 				if hitcounter >= 10 {UnlockAchievement(13)}
+
+				// Dialogo random
 				--
-				"\0\s[3]\![raise,On_Lip]Auuh..\![raise,On_Lip]\e"
-				"\0\s[3]\![raise,On_Lip]:c\![raise,On_Lip]\e"
-				"\0\s[3]\![raise,On_Lip]Eso no es muy gentil de tu parte.\![raise,On_Lip]\e"
-				"\0\s[3]\![raise,On_Lip]Ay! Eso dolio!.\![raise,On_Lip]\e"
-				"\0\s[3]\![raise,On_Lip]Oye! mi carita no es un tambor.\![raise,On_Lip]\e"
-				"\0\s[3]\![raise,On_Lip]Auch \w3. \w3. \w3. por que me pegas?.\![raise,On_Lip]\e"
-				"\0\s[3]\![raise,On_Lip]Eso fue cruel, sabes?.\![raise,On_Lip]\e"
-				"\0\s[3]\![raise,On_Lip]Waaah! Mi cara!.\![raise,On_Lip]\e"
-				"\0\s[3]\![raise,On_Lip]Hmph. Eso no se hace. Ni en broma.\![raise,On_Lip]\e"
-				"\0\s[3]\![raise,On_Lip]Que te hice yo? Auuh...\![raise,On_Lip]\e"
-				"\0\s[3]\![raise,On_Lip]Mi maquillaje! Bueno, no tengo, pero igual duele.\![raise,On_Lip]\e"
-				"\0\s[3]\![raise,On_Lip]Pense que eramos amigos \w3. \w3. \w3. auch.\![raise,On_Lip]\e"
-				"\0\s[3]\![raise,On_Lip]Si sigues asi voy a cantarte con voz desafinada.\![raise,On_Lip]\e"
-				"\0\s[3]\![raise,On_Lip]Eso me dejo viendo estrellitas \w3. \w3. \w3. y no son de concierto.\![raise,On_Lip]\e"
-				"\0\s[3]\![raise,On_Lip]No fue gracioso, mi cara no es un boton.\![raise,On_Lip]\e"
-				"\0\s[3]\![raise,On_Lip]Uf, y yo que estaba tan tranquila \w3. \w3. \w3. auuh.\![raise,On_Lip]\e"
-				"\0\s[3]\![raise,On_Lip]Mi cabecita da vueltas \w3. \w3. \w3. por favor, ya no.\![raise,On_Lip]\e"
+				"\0\![raise,On_CS,3]\s[3]\![raise,On_Lip]Auuh..\![raise,On_Lip]\e"
+				"\0\![raise,On_CS,3]\s[3]\![raise,On_Lip]:c\![raise,On_Lip]\e"
+				"\0\![raise,On_CS,3]\s[3]\![raise,On_Lip]Eso no es muy gentil de tu parte.\![raise,On_Lip]\e"
+				"\0\![raise,On_CS,3]\s[3]\![raise,On_Lip]Ay! Eso dolio!.\![raise,On_Lip]\e"
+				"\0\![raise,On_CS,3]\s[3]\![raise,On_Lip]Oye! mi carita no es un tambor.\![raise,On_Lip]\e"
+				"\0\![raise,On_CS,3]\s[3]\![raise,On_Lip]Auch \w3. \w3. \w3. por que me pegas?.\![raise,On_Lip]\e"
+				"\0\![raise,On_CS,3]\s[3]\![raise,On_Lip]Eso fue cruel, sabes?.\![raise,On_Lip]\e"
+				"\0\![raise,On_CS,3]\s[3]\![raise,On_Lip]Waaah! Mi cara!.\![raise,On_Lip]\e"
+				"\0\![raise,On_CS,3]\s[3]\![raise,On_Lip]Hmph. Eso no se hace. Ni en broma.\![raise,On_Lip]\e"
+				"\0\![raise,On_CS,3]\s[3]\![raise,On_Lip]Que te hice yo? Auuh...\![raise,On_Lip]\e"
+				"\0\![raise,On_CS,3]\s[3]\![raise,On_Lip]Mi maquillaje! Bueno, no tengo, pero igual duele.\![raise,On_Lip]\e"
+				"\0\![raise,On_CS,3]\s[3]\![raise,On_Lip]Pense que eramos amigos \w3. \w3. \w3. auch.\![raise,On_Lip]\e"
+				"\0\![raise,On_CS,3]\s[3]\![raise,On_Lip]Si sigues asi voy a cantarte con voz desafinada.\![raise,On_Lip]\e"
+				"\0\![raise,On_CS,3]\s[3]\![raise,On_Lip]Eso me dejo viendo estrellitas \w3. \w3. \w3. y no son de concierto.\![raise,On_Lip]\e"
+				"\0\![raise,On_CS,3]\s[3]\![raise,On_Lip]No fue gracioso, mi cara no es un boton.\![raise,On_Lip]\e"
+				"\0\![raise,On_CS,3]\s[3]\![raise,On_Lip]Uf, y yo que estaba tan tranquila \w3. \w3. \w3. auuh.\![raise,On_Lip]\e"
+				"\0\![raise,On_CS,3]\s[3]\![raise,On_Lip]Mi cabecita da vueltas \w3. \w3. \w3. por favor, ya no.\![raise,On_Lip]\e"
 				--
 			}
 

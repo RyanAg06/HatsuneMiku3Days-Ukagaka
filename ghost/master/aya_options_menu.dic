@@ -1,6 +1,9 @@
 
 
-// OPCIONES
+/////////////////
+// ToolTips
+/////////////////
+
 ToolTip_OpenOptionsMenu {"Ajustes de Miku"}
 ToolTip_CHANGETOPMOST {"Mostrar a Miku siempre enfrente o mostrar normalmente"}
 ToolTip_CHANGENAME {"Cambia el nombre en que Miku se dirige a ti"}
@@ -11,10 +14,18 @@ ToolTip_CAMERAMANUAL {"Consultar el manual de controles para la camara"}
 ToolTip_OpenSizeMenu {"Cambia el tamano de Miku en caso que sea muy grande"}
 ToolTip_CHANGEDEBUG {"Al activarlo podras cambiar variables, logros y probar otras funciones de desarrollador"}
 ToolTip_RESETMIKU {"Comenzaras de nuevo, necesario para ganar logros despues de activar Debug"}
+
+
+/////////////////////
+//      Menu Opciones
+/////////////////////
+
 OnChoiceSelect_OpenOptionsMenu
 {
+	// Mensajes
 	_topmost_text = ""
 	_debug_text = ""
+	_random_cloth_text = ""
 
 	// Mensaje Topmost
 	if topmost == 1
@@ -36,7 +47,19 @@ OnChoiceSelect_OpenOptionsMenu
 		_debug_text = "Activar Debug"
 	}
 
+	// Mensaje Cambio Ropa
+	if randomCloth == 1
+	{
+		_random_cloth_text = "Des. Cambio de Ropa"
+	}
+	else
+	{
+		_random_cloth_text = "Act. Cambio de Ropa"
+	}
+
 	menucount = 0
+
+	// Dialogos random
 	--
 	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Quieres ajustar algo? dime y lo dejo a tu gusto. \![raise,On_Lip]\n"
 	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Mmm, a ver que se puede cambiar por aqui \w3. \w3. \w3.\![raise,On_Lip]\n"
@@ -54,36 +77,81 @@ OnChoiceSelect_OpenOptionsMenu
 	"\0\![raise,On_CS,5]\s[5]\![raise,On_Lip]Eh? Quieres cambiar cosas de mi? me da algo de pena. \![raise,On_Lip]\n"
 	"\0\![raise,On_CS,29]\s[29]\![raise,On_Lip]Mejor no toques el reinicio si no estas seguro, eh?. \![raise,On_Lip]\n"
 	--
+
+	// Opciones
 	"%(DispMenu)\![*]\q[%(MenuItemHalf(_topmost_text)),CHANGETOPMOST]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar Nombre')),CHANGENAME]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Frecuencia de Habla')),OpenTalkIntervalMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Configurar Camara')),OpenCameraMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Cambiar Tamano de Miku')),OpenSizeMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf(_debug_text)),CHANGEDEBUG]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf(_random_cloth_text)),CHANGERANDOMCLOTH]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Restablecer Miku')),RESETMIKU]\n\n"
+
+	// Cerrar
 	--
 	menucount = 0
 	--
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenMainMenu]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
-OnChoiceSelect_CHANGENAME
+
+
+//////////////////////////////
+//      Menu cambiar el tamano
+//////////////////////////////
+
+OnChoiceSelect_OpenSizeMenu
 {
-	input_mode = "name"
-	"\0Como te llamas?\![open,inputbox,OnUserInput]\e"
+	menucount = 0
+
+	// Dialogo
+	--
+	"\0\![raise,On_Lip]Selecicona el tamano para tu Miku \![raise,On_Lip]\n"
+	--
+
+	// Opciones
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Chiquita')),SIZE(2)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Mediana')),SIZE(1)]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Grande')),SIZE(0)]\n\n\n\n"
+
+	// Cerrar
+	--
+	menucount = 0
+	--
+	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenOptionsMenu]/
+	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
 }
+OnChoiceSelect_SIZE
+{
+	// Cambiar tamano de miku
+	_option = TOINT(SUBSTR("%reference0",5,1))
+	ChangeSize(_option)
+}
+
+
+////////////////////////////////
+//      Menu frecuencia de habla
+////////////////////////////////
+
 OnChoiceSelect_OpenTalkIntervalMenu
 {
 	menucount = 0
+
+	// Dialogo
 	--
 	"\0\![raise,On_Lip]Acaso es porque hablo demasiado? \![raise,On_Lip]\n"
 	--
+
+	// Opciones
 	"%(DispMenu)\![*]\q[%(MenuItemHalf('Silencio')),TALKINTERVAL(0000)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('1 Minuto')),TALKINTERVAL(0060)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('5 Minutos')),TALKINTERVAL(0300)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('15 Minutos')),TALKINTERVAL(0900)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('30 Minutos')),TALKINTERVAL(1800)]/
 	%(DispMenu)\![*]\q[%(MenuItemHalf('1 Hora')),TALKINTERVAL(3600)]\n\n\n"
+
+	// Cerrar
 	--
 	menucount = 0
 	--
@@ -92,27 +160,57 @@ OnChoiceSelect_OpenTalkIntervalMenu
 }
 OnChoiceSelect_TALKINTERVAL
 {
+	// Obtener tiempo de intervalo y cambiar valor
 	_talk_time = TOINT(SUBSTR("%reference0",13,17))
 	aitalkinterval = _talk_time / 60
 
+	// Desactivar
 	if aitalkinterval == 0
 	{
-		ChangeSurface(20)
-		"\0\s[20]Haaah~\w3・\w3・\w3・\w3。\w6\n/
+		"\0\![raise,On_CS,20]\s[20]Haaah~\w3・\w3・\w3・\w3。\w6\n/
 		\![raise,On_Lip]Entendido me quedare en silencio.\nHablame si necesitas algo.\![raise,On_Lip]\n\n\n\n\n/
 		%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenTalkIntervalMenu]/
 		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
 	}
+
+	// Activar
 	else
 	{
-		ChangeSurface(17)
-		"\0\s[17]\![raise,On_Lip]Entendido %username_san, frecuencia de habla cambiado a %aitalkinterval min.\![raise,On_Lip]\n\n\n\n\n\n/
+		"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Entendido %username_san, frecuencia de habla cambiado a %aitalkinterval min.\![raise,On_Lip]\n\n\n\n\n\n/
 		%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenTalkIntervalMenu]/
 		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
 	}
 }
+
+
+// Cambiar nombre
+OnChoiceSelect_CHANGENAME
+{
+	input_mode = "name"
+
+	// Dialogos random
+	--
+	"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Como te llamas?.\![raise,On_Lip]\![open,inputbox,OnUserInput]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Quieres cambiar tu nombre? Dime, como te llamo ahora?. \![raise,On_Lip]\![open,inputbox,OnUserInput]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Mmm, %(username) ya no te gusta? dime tu nombre nuevo. \![raise,On_Lip]\![open,inputbox,OnUserInput]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,26]\s[26]Un nombre nuevo, eh? me gusta que te reinventes. Cual es?. \![raise,On_Lip]\![open,inputbox,OnUserInput]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,42]\s[42]Oh! Cambio de identidad? dime como quieres que te llame. \![raise,On_Lip]\![open,inputbox,OnUserInput]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,20]\s[20]Escribe tu nombre aqui y lo guardo con mucho cuidado. \![raise,On_Lip]\![open,inputbox,OnUserInput]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,42]\s[42]Como te gustaria que te llame de ahora en adelante?. \![raise,On_Lip]\![open,inputbox,OnUserInput]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,5]\s[5]Eh? Quieres que te llame distinto? esta bien \w3. \w3. \w3. dime como. \![raise,On_Lip]\![open,inputbox,OnUserInput]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Presentate otra vez, que quiero saber tu nombre. \![raise,On_Lip]\![open,inputbox,OnUserInput]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,26]\s[26]Jeje, ya me aprendi %(username), pero dime el nuevo. \![raise,On_Lip]\![open,inputbox,OnUserInput]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Ay, me equivoque con tu nombre? corrigeme, por favor. \![raise,On_Lip]\![open,inputbox,OnUserInput]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,17]\s[17]Todo nombre tiene su encanto, cual quieres que use?. \![raise,On_Lip]\![open,inputbox,OnUserInput]\e"
+	"\0\![raise,On_Lip]\![raise,On_CS,29]\s[29]Es que a veces no se como llamarte \w3. \w3. \w3. ayudame con tu nombre. \![raise,On_Lip]\![open,inputbox,OnUserInput]\e"
+	--
+}
+
+
+// Cambiar visibilidad siempre enfrente
 OnChoiceSelect_CHANGETOPMOST
 {
+	// Activar
 	if topmost == 0
 	{
 		topmost = 1
@@ -121,6 +219,8 @@ OnChoiceSelect_CHANGETOPMOST
 		%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenOptionsMenu]/
 		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
 	}
+
+	// Desactivar
 	else
 	{
 		topmost = 0
@@ -130,28 +230,12 @@ OnChoiceSelect_CHANGETOPMOST
 		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
 	}
 }
-OnChoiceSelect_OpenSizeMenu
-{
-	menucount = 0
-	--
-	"\0\![raise,On_Lip]Selecicona el tamano para tu Miku \![raise,On_Lip]\n"
-	--
-	"%(DispMenu)\![*]\q[%(MenuItemHalf('Chiquita')),SIZE(2)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Mediana')),SIZE(1)]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Grande')),SIZE(0)]\n\n\n\n"
-	--
-	menucount = 0
-	--
-	"%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenOptionsMenu]/
-	%(DispMenu)\![*]\q[%(MenuItemHalf('Nada')),CANCEL]\e"
-}
-OnChoiceSelect_SIZE
-{
-	_option = TOINT(SUBSTR("%reference0",5,1))
-	ChangeSize(_option)
-}
+
+
+// Opciones de Depuracion
 OnChoiceSelect_CHANGEDEBUG
 {
+	// Desactivar
 	if debugmenu == 1
 	{
 		debugmenu = 0
@@ -159,12 +243,40 @@ OnChoiceSelect_CHANGEDEBUG
 		%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenOptionsMenu]/
 		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
 	}
+
+	// Activar
 	else
 	{
 		input_mode = "debug"
 		"\0\![raise,On_Lip]\![raise,On_CS,36]\s[36]Estas seguro de activarlo?\nEscribe YES para activarlo o presiona X para cancelar. \![raise,On_Lip]\![open,inputbox,OnUserInput]\e"
 	}
 }
+
+
+// Cambio de ropa al iniciar
+OnChoiceSelect_CHANGERANDOMCLOTH
+{
+	// Desactivar
+	if randomCloth == 1
+	{
+		randomCloth = 0
+		"\0\![raise,On_Lip]De acuerdo, no me cambiare cada que me inicie  \![raise,On_Lip].\n\n\n\n\n\n\n/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenOptionsMenu]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
+	}
+
+	// Activar
+	else
+	{
+		randomCloth = 1
+		"\0\![raise,On_Lip]Como ordenes, me cambiare de ropa cada que nos veamos \![raise,On_Lip].\n\n\n\n\n\n\n/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Volver')),OpenOptionsMenu]/
+		%(DispMenu)\![*]\q[%(MenuItemHalf('Cerrar')),EXIT]\e"
+	}
+}
+
+
+// Resetear datos de Miku
 OnChoiceSelect_RESETMIKU
 {
 	input_mode = "resetmiku"

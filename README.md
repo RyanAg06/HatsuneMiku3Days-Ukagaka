@@ -139,8 +139,6 @@ El modelo MMD del shell incluido es **Lat Miku Ver2.31**, de Lat. Para mas detal
 
 **Redistribucion.** Se puede redistribuir el archivo `.nar` sin alterar la composicion de archivos ni su contenido, dentro del alcance de la Licencia de Personajes Piapro y de las licencias descritas en el `readme.txt` de cada archivo incluido. Confirma cada `readme.txt`. En general, esta prohibido redistribuirlo con cambios en la composicion o el contenido. Si algo no esta claro, contacta a yasi a traves de los enlaces de la seccion [Creditos](#creditos).
 
-**Archivos de diccionario (`.dic`, etc.).** Para usar o modificar los archivos de diccionario del ghost no es necesario mencionar a yasi como fuente de la modificacion, y en general esta permitido. Sin embargo, si se usan en un personaje que corresponda a los Personajes Piapro, se aplica la Licencia de Personajes Piapro, asi que ten cuidado. Si el resultado de la modificacion se usa en un personaje que no sea de Piapro, esa limitacion no se aplica.
-
 ## Descargo de responsabilidad
 
 El creador del ghost no asume ninguna responsabilidad por los datos que puedan ocurrir debido al uso de este ghost o de los archivos incluidos en el.

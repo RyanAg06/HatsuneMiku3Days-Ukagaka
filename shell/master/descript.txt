@@ -2,9 +2,9 @@ charset,Shift_JIS
 name,デフォルト
 type,shell
 
-craftman,yasi
-craftmanw,yasi
-craftmanurl,http://www.mydimension.jp/
+craftman,ryanag
+craftmanw,ryanag
+craftmanurl,https://mystuff-ag.vercel.app/
 
 //Definicion del Globo
 sakura.balloon.offsetx,220
