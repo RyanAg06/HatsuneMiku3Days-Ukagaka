@@ -80,7 +80,7 @@ On_kero.recommendsites
 // Etiqueta para boton de actualizaciones
 On_updatebutton.caption
 {
-	"Search update"
+	"Check for updates"
 }
 
 // Etiqueta para boton de Eliminar Miku

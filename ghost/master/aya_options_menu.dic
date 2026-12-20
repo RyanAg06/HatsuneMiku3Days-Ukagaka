@@ -105,9 +105,22 @@ OnChoiceSelect_OpenSizeMenu
 {
 	menucount = 0
 
-	// Dialogo
+	// Dialogos random
 	--
-	"\0\![raise,On_Lip]Selecicona el tamano para tu Miku \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Mmm, que tan grande me quieres en tu escritorio?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Puedo ser chiquita, mediana o grande, lo que te acomode mas!. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Cuidado, si me haces grande voy a ocupar mucho espacio, jeje. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,8]\s[8]\![raise,On_Lip]Oh! Vas a cambiarme de tamano? avisame antes de que me asuste. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Dime el tamano ideal y me ajusto sin problema. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,40]\s[40]\![raise,On_Lip]Un momento, me acomodo el cabello \w3. \w3. \w3. lista! que tamano quieres?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,5]\s[5]\![raise,On_Lip]Si me haces muy grande me da algo de pena, no crees?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,20]\s[20]\![raise,On_Lip]Con cualquier tamano sigo siendo yo \w3. \w3. \w3. tu eliges. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Chiquita para no estorbar, grande para lucirme. cual prefieres?. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,32]\s[32]\![raise,On_Lip]Como en un concierto: desde lejos pequena, de cerca enorme! elige. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]No me veo bien o no me ves bien? ajusta mi tamano a ver. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Quieres tenerme chiquita en una esquina? jeje, tambien puedo. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Decide tu, que yo me adapto a tu pantalla. \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Mientras eliges, me balanceo un poquito \w3. \w3. \w3. \![raise,On_Lip]\n"
 	--
 
 	// Opciones
@@ -138,9 +151,23 @@ OnChoiceSelect_OpenTalkIntervalMenu
 {
 	menucount = 0
 
-	// Dialogo
+	// Dialogos random
 	--
-	"\0\![raise,On_Lip]Acaso es porque hablo demasiado? \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Acaso es porque hablo demasiado? \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,5]\s[5]\![raise,On_Lip]Eh? Hablo mucho? Perdon \w3. \w3. \w3. dime cada cuanto quieres que hable \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Mmm, quieres que hable mas o menos? Tu decides \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,14]\s[14]\![raise,On_Lip]Si quieres silencio, puedo quedarme callada \w3. \w3. \w3. aunque me costara \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Elige cada cuanto quieres escucharme, yo me adapto \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Jeje, ya te canse con mi charla? ajustemos eso \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,29]\s[29]\![raise,On_Lip]No te preocupes, puedo hablar menos \w3. \w3. \w3. o mas, si prefieres \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,42]\s[42]\![raise,On_Lip]Cada cuanto quieres que te hable? Elige tu ritmo \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,20]\s[20]\![raise,On_Lip]Un poco de silencio tambien esta bien \w3. \w3. \w3. dime cuanto \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,11]\s[11]\![raise,On_Lip]Ay, no me ignores del todo, eh? Elige un intervalo \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Oh! Quieres cambiar mi frecuencia de habla? Dime \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,17]\s[17]\![raise,On_Lip]Si hablo poco te acompano en silencio, si hablo mucho te hago reir \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,32]\s[32]\![raise,On_Lip]Cuando no hablo, a veces tarareo por dentro \w3. \w3. \w3. tu eliges \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,36]\s[36]\![raise,On_Lip]Te interrumpo mucho mientras trabajas? Ajusta cada cuanto hablo \![raise,On_Lip]\n"
+	"\0\![raise,On_CS,26]\s[26]\![raise,On_Lip]Prometo portarme bien, solo dime cada cuanto hablo \![raise,On_Lip]\n"
 	--
 
 	// Opciones

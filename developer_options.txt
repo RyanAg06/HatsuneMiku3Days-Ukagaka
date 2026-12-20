@@ -1,0 +1,16 @@
+.git/,noupdate,nonar
+.github/,noupdate,nonar
+.gitignore,noupdate,nonar
+.gitattributes,noupdate,nonar
+developer_options.txt,noupdate,nonar
+updates2.dau,noupdate,nonar
+updates.txt,noupdate,nonar
+ghost/master/Log.txt,noupdate,nonar
+ghost/master/yaya_variable.cfg,noupdate,nonar
+ghost/master/yaya_variable.cfg.ays,noupdate,nonar
+ghost/master/profile/,noupdate,nonar
+shell/master/profile/,noupdate,nonar
+shell/master/uka3d/default/miku044.vmd,noupdate
+shell/master/uka3d/default/miku044.vmd.bak,noupdate,nonar
+shell/master/uka3d/leon/miku044.vmd,noupdate
+shell/master/uka3d/leon/miku044.vmd.bak,noupdate,nonar

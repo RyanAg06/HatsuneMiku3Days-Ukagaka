@@ -190,6 +190,9 @@ OnMinuteChange
 			"\0\![raise,On_Lip]Son las %hour12.\w9\![raise,On_Lip]"
 		}
 
+		// Verificar logro
+		if hour >= 1 && hour <= 3 {UnlockAchievement(1)}
+
 		// Mensaje adicional en horas especificas
 		--
 		case hour
