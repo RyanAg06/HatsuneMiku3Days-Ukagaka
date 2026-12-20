@@ -29,4 +29,4 @@ dic, aya_music.dic			    // Diccionario compatible con WINAMP
 // Al activar esta opcion, se cifraran tus archivos de guardado.
 // [Precaucion] Una vez activada, aunque la desactives, los archivos permaneceran cifrados hasta que los elimines.
 //------------------------------------------------------------------------------
-// save.encode,on
+save.encode,on

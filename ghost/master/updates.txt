@@ -28,7 +28,7 @@ file,ghost/master/readme_yaya.txtd24dd25eb46431bc45079ff2e0c429aesize=2762dat
 file,ghost/master/system_config.txtaa7ebb89913a9baced0989879a7054eesize=805date=2026-12-18T23:58:45
 file,ghost/master/thumbnail.pngda3acb017a4e155fe3578dfff81acb6esize=12490date=2015-01-20T02:35:38
 file,ghost/master/yaya.dlla7496e2bb45f47449ae031aa41009d76size=337408date=2015-01-18T06:38:07
-file,ghost/master/yaya.txt12201ac7b303f83d12793d4ee0015daasize=1615date=2026-12-18T23:58:45
+file,ghost/master/yaya.txtc932923dde4fac7693c67dc5a60067e8size=1612date=2026-12-20T00:52:36
 file,ghost/master/yaya_config.txt4cd113d167a601bca54e76a1d5f124easize=3466date=2026-12-18T23:58:45
 file,ghost/master/saori/uka3d/config.iniaba7b549a68fbc889fa8d62701c4f05dsize=16date=2026-12-18T23:58:45
 file,ghost/master/saori/uka3d/readme.mdb869f29645817997b8c270de19ff7b31size=13611date=2026-12-18T23:58:45
@@ -147,7 +147,6 @@ file,shell/master/uka3d/default/miku040.vmdbc901674b549a0c180e540df8bcc0798siz
 file,shell/master/uka3d/default/miku041.vmd311a75a716161e5902e2f1fea8fa0ba1size=34584date=2015-01-18T06:38:10
 file,shell/master/uka3d/default/miku042.vmd89dd1f5a8f276f15a9e13b3abe452d6bsize=19710date=2015-01-18T06:38:10
 file,shell/master/uka3d/default/miku043.vmdf0d9640817377a3968a7ece0c19da91csize=62889date=2015-01-18T06:38:10
-file,shell/master/uka3d/default/miku044.vmd0f2b6472c07ff38e865768d2033d8af9size=1282580date=2026-12-18T23:58:46
 file,shell/master/uka3d/default/miku045.vmd017d4ca9e7e3a5e9b2559d34a883e734size=1889842date=2026-06-02T20:55:22
 file,shell/master/uka3d/default/miku046.vmd4e21ff91e1063874b33645a4175cf68bsize=828423date=2026-06-02T20:55:22
 file,shell/master/uka3d/default/miku047.vmd96fa779bc2938fc82906b045e939df09size=1217881date=2026-06-02T20:55:22
@@ -229,7 +228,6 @@ file,shell/master/uka3d/leon/miku040.vmdbc901674b549a0c180e540df8bcc0798size=3
 file,shell/master/uka3d/leon/miku041.vmd311a75a716161e5902e2f1fea8fa0ba1size=34584date=2026-12-18T23:58:46
 file,shell/master/uka3d/leon/miku042.vmd89dd1f5a8f276f15a9e13b3abe452d6bsize=19710date=2026-12-18T23:58:46
 file,shell/master/uka3d/leon/miku043.vmdf0d9640817377a3968a7ece0c19da91csize=62889date=2026-12-18T23:58:46
-file,shell/master/uka3d/leon/miku044.vmd0f2b6472c07ff38e865768d2033d8af9size=1282580date=2026-12-18T23:58:46
 file,shell/master/uka3d/leon/miku045.vmd017d4ca9e7e3a5e9b2559d34a883e734size=1889842date=2026-12-18T23:58:46
 file,shell/master/uka3d/leon/miku046.vmd4e21ff91e1063874b33645a4175cf68bsize=828423date=2026-12-18T23:58:46
 file,shell/master/uka3d/leon/miku047.vmd96fa779bc2938fc82906b045e939df09size=1217881date=2026-12-18T23:58:46
