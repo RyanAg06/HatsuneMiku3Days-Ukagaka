@@ -228,7 +228,7 @@ On3DBoot
 	elseif reference0 == 'update'
 	{
 		if firstboot_complete == 0 {firstboot_complete = 1}
-		"\0\![raise,On_CS,0]\s[0]\![raise,On_Lip]He vuelto normalmente.\![raise,On_Lip]\e"
+		"\0\![raise,On_CS,39]\s[39]\![raise,On_Lip]He vuelto normalmente.\![raise,On_Lip]\e"
 	}
 
 
